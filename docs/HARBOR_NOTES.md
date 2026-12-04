@@ -1,6 +1,6 @@
 # Harbor 0.25.0 notes
 
-Checked on 2026-12-04 against the package installed in `wishlist/.venv` (`harbor==0.25.0`, Python 3.12). The host `PATH` also has Harbor 0.27.0 at `C:\Users\kanik\.local\bin\harbor.exe`. Every command in this project uses the venv binary.
+Checked on 2026-12-04 against the package installed in `wishlist/.venv` (`harbor==0.25.0`, Python 3.12). The host `PATH` also had Harbor 0.27.0 installed separately. Every command in this project uses the venv binary.
 
 The current docs at docs.harborframework.com matched this package on the points below. Where a template comment disagreed with the code, the code was followed.
 

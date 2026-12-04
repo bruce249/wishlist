@@ -5,12 +5,11 @@ Wishlist mines the Click issue tracker for features real users asked for that we
 ## Quickstart
 
 ```
-py -3.12 -m venv .venv
 make setup
 make all
 ```
 
-`make setup` installs the pins in `requirements.lock`, including Harbor 0.25.0, into `.venv`. Do not upgrade that install to Harbor 0.27. `make all` runs `replay`, then `validate`, then `report`. Replay and validate read committed files. They do not need API keys.
+`make setup` creates `.venv` with Python 3.12 and installs the pins in `requirements.lock`, including Harbor 0.25.0. Do not upgrade that install to Harbor 0.27. `make all` runs `replay`, then `validate`, then `report` (which also regenerates `demo/index.html`). Replay and validate read committed files and need no API keys. Open `demo/index.html` in a browser for the interactive judge walkthrough.
 
 The primary path is the host. `docker/Dockerfile.pipeline` is the optional container. A Linux pipeline container does not share the Windows virtualenv, and Harbor 0.25 bind-mounts the host path, which is not the same absolute path inside that container. Host `make` is the path that was checked.
 
@@ -18,10 +17,17 @@ The primary path is the host. `docker/Dockerfile.pipeline` is the optional conta
 
 ```
 wishlist/
+  README.md
+  TECHNICAL.md
+  VALIDATION.md
+  MANUAL_FIXES.md
+  DEMO_SCRIPT.md
   Makefile
+  pyproject.toml
   requirements.lock
   configs/click.toml
   data/issues_snapshot.json
+  demo/index.html
   factory/
   cache/llm/
   tasks/
@@ -32,7 +38,7 @@ wishlist/
   templates/
 ```
 
-`tasks/` holds the 5 Harbor packages. `results/` holds baseline, gates, mutation, clarity, Harbor, variation, the manifest, and the fresh-clone transcript. `cache/llm/` holds recorded model replies.
+`tasks/` holds the 5 Harbor packages. `results/` holds baseline, gates, mutation, clarity, Harbor, variation, the manifest, and the fresh-clone transcript. `cache/llm/` holds recorded model replies. `demo/index.html` is the self-contained interactive walkthrough generated from `results/`.
 
 ## Results
 
@@ -99,7 +105,7 @@ Models in `configs/click.toml`:
 - `blind_c`: `deepseek-ai/DeepSeek-V3.2`
 - `analyst`: `Qwen/Qwen3-Coder-480B-A35B-Instruct`
 
-Cost ledger `results/cost_ledger.jsonl`: 937 calls, cost 0.373. Calls by role: {"analyst": 25, "blind_a": 16, "blind_b": 17, "blind_c": 16, "reference_implementer": 3, "spec_writer": 1, "triage": 859}.
+Cost ledger `results/cost_ledger.jsonl`: 937 calls, total cost `$0.3730`. Calls by role: triage: 859, analyst: 25, blind_b: 17, blind_a: 16, blind_c: 16, reference_implementer: 3, spec_writer: 1.
 
 ## Replay
 

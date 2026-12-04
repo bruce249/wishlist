@@ -8,8 +8,7 @@ pytest = "9.0.2"
 # python:3.12-slim does not ship a pager. Click's echo_via_pager tests call less.
 apt_packages = ["git", "less"]
 
-# Models stay empty until the allowed ids and API keys are provided.
-# K is the number of blind implementers in S7, which does not start until v1-valid.
+# K is the number of blind implementers in S7 (clarity gate).
 K = 3
 
 [models]

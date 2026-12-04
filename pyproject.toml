@@ -1,0 +1,14 @@
+[project]
+name = "wishlist-factory"
+version = "0.1.0"
+description = "Coding Task Factory that mines real, unbuilt Click feature requests into validated Harbor tasks."
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "harbor==0.25.0",
+    "huggingface_hub==2.5.0",
+    "pydantic==2.14.4",
+]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"

@@ -1,6 +1,6 @@
 # Demo script
 
-A person records this. The factory does not record the video. Budget about 3 to 4 minutes. Open `demo/index.html` in a browser first; left and right move through the sections below.
+A person records this. The factory does not record the video. Budget about 3 to 4 minutes. Open `demo/index.html` in a browser first; left and right (or keys `1`–`7`) move through the sections below.
 
 1. **0:00 The problem.** Coding benchmarks need realistic, verifiable feature tasks. Ours come from Click users' own unbuilt feature requests.
 2. **0:30 Run.** Run `make replay` in a terminal and show the stages scrolling by: mine, triage, spec, reference, tests, gates. Say what the command actually prints: it replays `cache/llm` with no API keys, checks `results/manifest.json`, and records that hand-written task files do not byte-match the cache.

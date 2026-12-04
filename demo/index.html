@@ -1,723 +1,1571 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wishlist — judge walkthrough</title>
+<title>Wishlist — Coding Task Factory · Judge Walkthrough</title>
 <style>
-  :root {
-    --bg: #efece4;
-    --paper: #f7f5f0;
-    --ink: #1a1814;
-    --muted: #4e4940;
-    --rule: #cfc8ba;
-    --green: #143d28;
-    --green-bg: #e4efe7;
-    --rust: #6e3018;
-    --rust-bg: #f4e6dc;
-    --header: #1a1814;
-    --header-ink: #f4f0e6;
-    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
-    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  :root, [data-theme="dark"] {
+    --bg: #0b0f17;
+    --bg-elev: #111827;
+    --bg-card: #151e30;
+    --bg-code: #090d14;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.32);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --rose: #f43f5e;
+    --rose-soft: rgba(244, 63, 94, 0.15);
+    --violet: #a78bfa;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --mono: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f6f7f9;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-code: #0f172a;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.11);
+    --cyan: #0284c7;
+    --cyan-soft: rgba(2, 132, 199, 0.11);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --rose: #e11d48;
+    --rose-soft: rgba(225, 29, 72, 0.11);
+    --violet: #7c3aed;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; padding: 0; height: 100%; }
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.55;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
   }
   header {
-    background: var(--header);
-    color: var(--header-ink);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .hdr-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 8px 18px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 10px 20px;
-    flex: 0 0 auto;
+    gap: 10px;
   }
-  .brand { font-weight: 650; letter-spacing: 0.04em; font-size: 14px; }
-  .brand span { color: #c8c2b4; font-weight: 450; letter-spacing: 0; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
-  nav button, .pager button {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    justify-content: safe center;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
     background: transparent;
-    color: var(--header-ink);
     border: 1px solid transparent;
+    color: var(--muted);
     font: inherit;
-    font-size: 13px;
-    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 550;
+    padding: 5px 8px;
+    border-radius: 7px;
     cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  nav button .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  nav button:hover {
+    color: var(--ink);
+    background: rgba(148, 163, 184, 0.1);
   }
   nav button[aria-current="true"] {
-    border-color: #8d8778;
-    background: #2a2722;
+    color: var(--ink);
+    background: var(--bg-card);
+    border-color: var(--border-strong);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   }
-  nav button:hover, .pager button:hover { border-color: #8d8778; }
-  .pager { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; }
-  .pager button { min-width: 32px; }
-  main { flex: 1; overflow: auto; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 40px; }
-  .panel { display: block; }
-  body.js .panel { display: none; }
-  body.js .panel.active { display: block; }
+  nav button[aria-current="true"] .num { color: var(--emerald); opacity: 1; }
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .icon-btn:hover { border-color: var(--border-strong); }
+  .pos {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 40px;
+    text-align: center;
+  }
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    width: 100%;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    transition: width 0.25s ease;
+  }
+  main { flex: 1; overflow-y: auto; }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 24px 36px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
   .kicker {
     font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
+    font-size: 11.5px;
     text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: 0.08em;
+    color: var(--emerald);
     margin: 0 0 6px;
+    font-weight: 600;
   }
-  h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.2; }
-  h2 { font-size: 15px; margin: 22px 0 8px; font-weight: 650; }
-  p { margin: 0 0 12px; }
-  a { color: var(--green); }
-  .lead { font-size: 18px; max-width: 68ch; }
-  .facts {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 0;
-    border-top: 1px solid var(--rule);
-    margin: 18px 0;
+  h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    margin: 0 0 10px;
   }
-  .facts div { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
-  .facts div:nth-child(odd) {
+  h2 {
+    font-size: 16px;
+    font-weight: 650;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0 0 12px; color: var(--muted); }
+  p strong, li strong { color: var(--ink); }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
     font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-    padding-top: 10px;
-  }
-  .closeq {
-    border-left: 3px solid var(--green);
-    padding: 4px 0 4px 14px;
-    margin: 16px 0 0;
-    font-size: 17px;
-  }
-  .note {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    padding: 10px 12px;
-    font-size: 14px;
+    font-size: 0.88em;
+    background: rgba(148, 163, 184, 0.14);
+    padding: 1px 5px;
+    border-radius: 5px;
     color: var(--ink);
   }
-  .cards {
+  .mono { font-family: var(--mono); }
+  .mono-strong { font-family: var(--mono); font-weight: 650; color: var(--ink); }
+  .muted { color: var(--muted); }
+
+  .hero-quote {
+    font-size: 16.5px;
+    color: var(--ink);
+    border-left: 3px solid var(--emerald);
+    padding: 8px 16px;
+    background: var(--emerald-soft);
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0 16px;
+    max-width: 78ch;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .kpi {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 750;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi-val.emerald { color: var(--emerald); }
+  .kpi-val.cyan { color: var(--cyan); }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .surface {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  /* Pipeline diagram */
+  .pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pipe-node {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    position: relative;
+  }
+  .pipe-node.highlight {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, var(--emerald-soft), var(--bg-elev));
+  }
+  .pipe-stage {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 650;
+    margin-bottom: 4px;
+  }
+  .pipe-name {
+    font-weight: 650;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .pipe-stat {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    background: var(--emerald);
+    color: #052e1e;
+    border: none;
+    font: inherit;
+    font-weight: 650;
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    font: inherit;
+    font-weight: 550;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); }
+
+  /* Task cards */
+  .task-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    margin: 12px 0 14px;
+    gap: 10px;
+    margin: 16px 0 18px;
   }
-  .card {
+  .task-card {
     text-align: left;
     font: inherit;
     color: inherit;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    padding: 10px 10px 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 13px 11px;
     cursor: pointer;
-    min-height: 100%;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
-  .card[aria-pressed="true"] {
-    border-color: var(--green);
-    box-shadow: inset 3px 0 0 var(--green);
+  .task-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
   }
-  .card:hover { border-color: #8d8778; }
-  .issue { font-family: var(--mono); font-size: 18px; font-weight: 650; }
-  .tid { font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-word; margin: 2px 0 6px; }
-  .meta { font-size: 13px; margin: 0 0 8px; }
-  .stats { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .stats th { text-align: left; font-weight: 550; color: var(--muted); padding: 1px 6px 1px 0; vertical-align: top; }
-  .stats td { font-family: var(--mono); padding: 1px 0; vertical-align: top; }
-  .task-detail { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px 16px; margin-top: 4px; }
-  body.js .task-detail { display: none; }
-  body.js .task-detail.active { display: block; }
-  .req { margin: 0; padding-left: 1.2em; }
-  .req li { margin: 0 0 6px; }
-  .paths { margin: 0; padding-left: 1.1em; }
-  .paths li { font-family: var(--mono); font-size: 12px; margin: 0 0 4px; word-break: break-all; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .reward-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
-  .reward {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    padding: 12px 14px;
+  .task-card[aria-pressed="true"] {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 1px var(--emerald), var(--shadow);
   }
-  .reward .num { font-family: var(--mono); font-size: 40px; line-height: 1; font-weight: 650; }
-  .reward.oracle .num { color: var(--green); }
-  .reward .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
-  table.data { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  table.data th, table.data td { border-bottom: 1px solid var(--rule); text-align: left; padding: 6px 8px 6px 0; vertical-align: top; }
-  table.data th { font-size: 12px; color: var(--muted); font-weight: 600; }
-  table.data td.num, table.data th.num { text-align: right; font-family: var(--mono); }
-  table.data td.path { font-family: var(--mono); font-size: 12px; word-break: break-all; }
-  .matrix { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
-  .matrix th, .matrix td {
-    border: 1px solid var(--rule);
-    padding: 8px 4px;
-    text-align: center;
+  .tc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .issue-pill {
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
   }
-  .matrix th { background: var(--paper); font-weight: 600; font-size: 12px; }
-  .matrix th.corner, .matrix th.rowh { text-align: left; padding-left: 8px; font-family: var(--sans); }
-  .matrix td.diag { background: var(--green-bg); color: var(--green); font-weight: 700; }
-  .matrix td.off { color: var(--ink); }
-  pre.diff {
-    background: #1a1814;
-    color: #f3efe6;
+  .kind-pill {
     font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tc-title { font-weight: 650; font-size: 13.5px; line-height: 1.3; color: var(--ink); }
+  .tc-mod { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .tc-bar-wrap { margin-top: 2px; }
+  .tc-bar-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .tc-bar-lbl strong { font-family: var(--mono); color: var(--ink); }
+  .bar-track {
+    height: 7px;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .bar-fill.emerald { background: var(--emerald); }
+  .bar-fill.cyan { background: var(--cyan); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: #64748b; }
+  .tc-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
+  .mini-stat { font-size: 11.5px; color: var(--muted); }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-muted { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+  .tc-harbor {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+  }
+  .dot-ok {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    display: inline-block;
+  }
+
+  /* Task inspector */
+  .inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .subtabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .subtabs button {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font: inherit;
     font-size: 12.5px;
-    line-height: 1.5;
-    padding: 12px 14px;
-    overflow: auto;
-    margin: 8px 0 0;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
   }
-  pre.diff .add { color: #b7e0c2; }
-  pre.diff .del { color: #f0b4a4; }
-  .callout {
-    background: var(--rust-bg);
-    border-left: 3px solid var(--rust);
-    padding: 8px 12px;
-    margin: 8px 0;
+  .subtabs button.active {
+    color: var(--ink);
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
   }
-  .ok {
-    background: var(--green-bg);
-    border-left: 3px solid var(--green);
-    padding: 8px 12px;
-    margin: 8px 0;
+  .req-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  .rates { display: flex; gap: 18px; align-items: baseline; margin: 8px 0 4px; }
-  .rates .big { font-family: var(--mono); font-size: 36px; font-weight: 650; line-height: 1; }
-  .rates .arrow { color: var(--muted); font-size: 22px; }
-  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-  .strip article { background: var(--paper); border: 1px solid var(--rule); padding: 12px; }
-  .strip h2 { margin: 0 0 6px; font-size: 14px; }
-  .src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  footer {
-    flex: 0 0 auto;
-    border-top: 1px solid var(--rule);
-    padding: 6px 20px;
+  .req-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: start;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .req-id {
     font-family: var(--mono);
     font-size: 12px;
-    color: var(--muted);
-    background: var(--bg);
+    font-weight: 700;
+    color: var(--cyan);
+    padding-top: 2px;
   }
-  button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  @media (max-width: 1100px) {
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .split, .reward-pair, .strip, .facts { grid-template-columns: 1fr; }
+
+  /* Diff / code block */
+  pre.code {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    overflow: auto;
+    max-height: 460px;
+    margin: 0;
+  }
+  .d-add { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); display: inline-block; width: 100%; }
+  .d-del { color: #fda4af; background: rgba(244, 63, 94, 0.12); display: inline-block; width: 100%; }
+  .d-hunk { color: #7dd3fc; font-weight: 600; }
+  .d-file { color: #cbd5e1; font-weight: 700; }
+
+  /* Harbor */
+  .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .split-2 > *, .grid-3 > * { min-width: 0; }
+  .reward-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .reward-card.nop { border-top: 3px solid var(--rose); }
+  .reward-card.oracle { border-top: 3px solid var(--emerald); }
+  .big-score {
+    font-family: var(--mono);
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1;
+    margin: 6px 0 10px;
+  }
+  .reward-card.nop .big-score { color: var(--rose); }
+  .reward-card.oracle .big-score { color: var(--emerald); }
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-code);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    margin: 10px 0 0;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    background: rgba(148, 163, 184, 0.16);
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: rgba(148, 163, 184, 0.28); }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.data th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  table.data td {
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .path-cell { font-size: 12px; color: var(--muted); word-break: break-all; }
+  .agent-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .agent-nop { background: var(--rose-soft); color: var(--rose); }
+  .agent-oracle { background: var(--emerald-soft); color: var(--emerald); }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .pill-pass { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* Mutation bars */
+  .mbar-row { margin-bottom: 12px; }
+  .mbar-label { font-size: 13px; margin-bottom: 5px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mbar-track {
+    height: 24px;
+    background: rgba(148, 163, 184, 0.14);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #059669, #10b981);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #052e1e;
+  }
+  .mbar-target {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--amber);
+    z-index: 2;
+  }
+  .surv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .surv-tabs button {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .surv-tabs button.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+    font-weight: 650;
+  }
+
+  /* Clarity */
+  .cbar-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .cbar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .cbar-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; }
+  .cbar-pair { display: flex; flex-direction: column; gap: 6px; }
+  .cbar-line { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; font-size: 11.5px; }
+  .cbar-tag { color: var(--muted); }
+  .round-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .round-title { font-size: 12.5px; font-weight: 650; color: var(--ink); margin-bottom: 8px; }
+  .impl-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 46px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+  .impl-score { text-align: right; color: var(--ink); font-weight: 650; }
+
+  /* Matrix */
+  table.matrix {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px;
+  }
+  table.matrix th {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 8px;
+    text-align: center;
+    color: var(--ink);
+  }
+  table.matrix th.m-rowh { text-align: left; white-space: nowrap; }
+  table.matrix td {
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.12s ease;
+  }
+  table.matrix td:hover { transform: scale(1.03); }
+  table.matrix td.m-diag {
+    background: var(--emerald-soft);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--emerald);
+  }
+  table.matrix td.m-off {
+    background: var(--bg-elev);
+    color: var(--muted);
+  }
+  .m-score { font-family: var(--mono); font-size: 18px; font-weight: 750; line-height: 1.1; }
+  .m-sub { font-family: var(--mono); font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+  .seg-bar {
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    margin: 10px 0 12px;
+  }
+  .seg { height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .role-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 52px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .callout-amber {
+    background: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  .callout-ok {
+    background: var(--emerald-soft);
+    border-left: 3px solid var(--emerald);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  .gate-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .gate-chip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    font-weight: 600;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elev);
+    padding: 9px 24px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  @media (max-width: 1180px) {
+    .brand-tag, nav button .num { display: none; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .task-grid, .cbar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split-2, .grid-3 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">WISHLIST <span>judge walkthrough</span></div>
-  <nav aria-label="Sections">
-    <button type="button" data-go="0">1 Problem</button>
-    <button type="button" data-go="1">2 Tasks</button>
-    <button type="button" data-go="2">3 Harbor</button>
-    <button type="button" data-go="3">4 Mutation</button>
-    <button type="button" data-go="4">5 Clarity</button>
-    <button type="button" data-go="5">6 Variation</button>
-    <button type="button" data-go="6">7 Limits</button>
-  </nav>
-  <div class="pager">
-    <button type="button" id="prev" aria-label="Previous section">←</button>
-    <span id="pos">1 / 7</span>
-    <button type="button" id="next" aria-label="Next section">→</button>
+  <div class="hdr-inner">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="6" stroke="#10b981" stroke-width="2"/>
+        <path d="M7 12.5L10.3 15.8L17.2 8.8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>WISHLIST</span>
+      <span class="brand-tag">Innodata Track 1</span>
+    </div>
+    <nav aria-label="Walkthrough sections">
+      <button type="button" data-go="0"><span class="num">01</span>Overview</button>
+      <button type="button" data-go="1"><span class="num">02</span>5 Tasks</button>
+      <button type="button" data-go="2"><span class="num">03</span>Harbor</button>
+      <button type="button" data-go="3"><span class="num">04</span>Mutation</button>
+      <button type="button" data-go="4"><span class="num">05</span>Clarity</button>
+      <button type="button" data-go="5"><span class="num">06</span>Variation</button>
+      <button type="button" data-go="6"><span class="num">07</span>Provenance</button>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="icon-btn" id="themeBtn" title="Toggle light/dark theme">Light</button>
+      <button type="button" class="icon-btn" id="prev" aria-label="Previous section">←</button>
+      <span class="pos" id="pos">1 / 7</span>
+      <button type="button" class="icon-btn" id="next" aria-label="Next section">→</button>
+    </div>
   </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:14.28%"></div></div>
 </header>
+
 <main id="main">
 <div class="wrap">
 
-<section class="panel active" id="sec-problem" aria-labelledby="h-problem">
-  <p class="kicker">01 · The problem</p>
-  <h1 id="h-problem">Five unbuilt Click features, each checked only against its spec.</h1>
-  <p class="lead">Coding benchmarks need realistic, verifiable feature tasks. These come from Click users' own unbuilt feature requests.</p>
-  <p>Wishlist mines the Click issue tracker for features real users asked for that were never built, then turns each accepted request into a Harbor task with a spec, a reference patch, and hidden tests. Every task is a feature Click users actually asked for, and every hidden test checks only what the spec says.</p>
-  <div class="facts">
-    <div>Base</div>
-    <div>Click 8.5.1, commit <span class="src">cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</span>. Baseline: 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 16.40s.</div>
-    <div>What is graded</div>
-    <div>A hidden test checks a rule the spec states. Feature tests fail on that base commit and on origin/main <span class="src">08b803cf32ceb2ae6a772c62d5da42757a897d44</span>.</div>
-    <div>Harbor</div>
-    <div>Acceptance is two nop rewards of 0.0 and two oracle rewards of 1.0. Issue 2361's log also keeps earlier development runs (nop 0.0667, oracle 0.0).</div>
-    <div>Mutation</div>
-    <div>Kill rates 1.0, 0.9474, 0.8889, 0.9655, 0.9375. Target 0.85. Lowest is 0.8889.</div>
-    <div>Clarity</div>
-    <div>Six spec gaps fixed (2 on issue 1431, 4 on issue 831). <span class="src">test_diffs</span> is empty on every task. Blind pass after, three decimal places: 0.190, 1.000, 0.083, 0.167, 0.389.</div>
+<!-- SECTION 1: OVERVIEW -->
+<section class="panel active" id="sec-0">
+  <p class="kicker">01 · Coding Task Factory · pallets/click 8.5.1</p>
+  <h1>Real unbuilt feature requests, turned into verified Harbor benchmarks.</h1>
+  <div class="hero-quote">
+    "Every task is a feature Click users actually asked for, and every hidden test checks only what the spec says."
   </div>
-  <p class="closeq">5 real feature requests, 5 validated Harbor tasks, every hidden test checks only what the spec says.</p>
-  <p class="src">Figures from results/validation_report.json, results/variation.json, results/clarity/*/clarity.json, results/mutation/*/mutants.json. Blind rates on the cards use the three-decimal form from README.md. Stored floats are in the task panel.</p>
-</section>
-
-<section class="panel" id="sec-tasks" aria-labelledby="h-tasks">
-  <p class="kicker">02 · The five tasks</p>
-  <h1 id="h-tasks">Each card is one issue. Click it for the spec and the Harbor logs.</h1>
-  <div class="cards" role="list">
-    <button type="button" class="card" data-task="api" aria-pressed="false">
-      <div class="issue">#2361</div>
-      <div class="tid">click-provide-public-api-for</div>
-      <p class="meta">context_or_envvar<br>src/click/utils.py</p>
-      <table class="stats">
-        <tr><th>req / tests</th><td>7 / 14</td></tr>
-        <tr><th>nop</th><td>0.0, 0.0667, 0.0, 0.0</td></tr>
-        <tr><th>oracle</th><td>0.0, 1.0, 1.0, 1.0</td></tr>
-        <tr><th>kill</th><td>1.0</td></tr>
-        <tr><th>blind</th><td>0.190 → 0.190</td></tr>
-        <tr><th>gaps</th><td>0</td></tr>
-      </table>
-    </button>
-    <button type="button" class="card" data-task="prompt" aria-pressed="false">
-      <div class="issue">#2875</div>
-      <div class="tid">click-customize-prompt-text</div>
-      <p class="meta">prompt<br>src/click/termui.py</p>
-      <table class="stats">
-        <tr><th>req / tests</th><td>7 / 15</td></tr>
-        <tr><th>nop</th><td>0.0, 0.0</td></tr>
-        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
-        <tr><th>kill</th><td>0.9474</td></tr>
-        <tr><th>blind</th><td>1.000 → 1.000</td></tr>
-        <tr><th>gaps</th><td>0</td></tr>
-      </table>
-    </button>
-    <button type="button" class="card" data-task="color" aria-pressed="false">
-      <div class="issue">#944</div>
-      <div class="tid">click-color-exception-messages</div>
-      <p class="meta">help_formatting<br>src/click/exceptions.py</p>
-      <table class="stats">
-        <tr><th>req / tests</th><td>6 / 12</td></tr>
-        <tr><th>nop</th><td>0.0, 0.0</td></tr>
-        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
-        <tr><th>kill</th><td>0.8889</td></tr>
-        <tr><th>blind</th><td>0.083 → 0.083</td></tr>
-        <tr><th>gaps</th><td>0</td></tr>
-      </table>
-    </button>
-    <button type="button" class="card" data-task="space" aria-pressed="false">
-      <div class="issue">#1431</div>
-      <div class="tid">click-completion-without-space</div>
-      <p class="meta">shell_completion<br>src/click/shell_completion.py</p>
-      <table class="stats">
-        <tr><th>req / tests</th><td>6 / 12</td></tr>
-        <tr><th>nop</th><td>0.0, 0.0</td></tr>
-        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
-        <tr><th>kill</th><td>0.9655</td></tr>
-        <tr><th>blind</th><td>0.028 → 0.167</td></tr>
-        <tr><th>gaps</th><td>2</td></tr>
-      </table>
-    </button>
-    <button type="button" class="card" data-task="parent" aria-pressed="true">
-      <div class="issue">#831</div>
-      <div class="tid">click-invoke-parent-options</div>
-      <p class="meta">testing_utility<br>src/click/testing.py</p>
-      <table class="stats">
-        <tr><th>req / tests</th><td>6 / 12</td></tr>
-        <tr><th>nop</th><td>0.0, 0.0</td></tr>
-        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
-        <tr><th>kill</th><td>0.9375</td></tr>
-        <tr><th>blind</th><td>0.083 → 0.389</td></tr>
-        <tr><th>gaps</th><td>4</td></tr>
-      </table>
-    </button>
-  </div>
-
-  <article class="task-detail" id="task-api" hidden>
-    <p class="kicker">Issue 2361 · context_or_envvar · src/click/utils.py</p>
-    <h2 style="margin-top:0">Configurable stdout/stderr via Context Variables</h2>
-    <p>Add context stdout and stderr overrides for click.echo. Source: <a href="https://github.com/pallets/click/issues/2361">pallets/click#2361</a>. Patched files: src/click/core.py, src/click/utils.py.</p>
-    <p>Stored blind pass rate 0.19047619047619047 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 25 killed, 0 survived, 1 equivalent, 26 total, kill rate 1.0.</p>
-    <h2>Requirements, from instruction.md</h2>
-    <ol class="req">
-      <li>R1. A new context setting named <code>stdout</code> allows specifying a <code>TextIO</code> instance to use for output instead of the default stdout.</li>
-      <li>R2. A new context setting named <code>stderr</code> allows specifying a <code>TextIO</code> instance to use for error output instead of the default stderr.</li>
-      <li>R3. When either <code>stdout</code> or <code>stderr</code> is set in the context, all calls to <code>click.echo</code>, <code>click.secho</code>, and similar output functions use those streams instead of the system defaults.</li>
-      <li>R4. If neither <code>stdout</code> nor <code>stderr</code> is set, <code>click.echo</code> keeps the stream selection it has today.</li>
-      <li>R5. Setting a non-TextIO object as <code>stdout</code> or <code>stderr</code> raises a <code>TypeError</code> with message <code>"stdout must be a TextIO instance"</code> or <code>"stderr must be a TextIO instance"</code>.</li>
-      <li>R6. <code>click.echo(..., file=some_file)</code> writes to <code>some_file</code> even when the context has <code>stdout</code> or <code>stderr</code> set.</li>
-      <li>R7. <code>click.echo(..., err=True)</code> writes to the context <code>stderr</code> when <code>file</code> is omitted and <code>stderr</code> is set. <code>click.secho</code> follows the same rules because it forwards <code>file</code> and <code>err</code> to <code>click.echo</code>.</li>
-    </ol>
-    <h2>Harbor logs</h2>
-    <ul class="paths">
-      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/result.json · nop 0.0</li>
-      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/result.json · nop 0.0667</li>
-      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/result.json · nop 0.0</li>
-      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/result.json · nop 0.0</li>
-      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/result.json · oracle 0.0</li>
-      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/result.json · oracle 1.0</li>
-      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/result.json · oracle 1.0</li>
-      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/result.json · oracle 1.0</li>
-    </ul>
-    <p class="src">Open tasks/click-provide-public-api-for/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
-  </article>
-
-  <article class="task-detail" id="task-prompt" hidden>
-    <p class="kicker">Issue 2875 · prompt · src/click/termui.py</p>
-    <h2 style="margin-top:0">Custom prompt text</h2>
-    <p>Add an opt-in builder for prompt and confirmation text. Source: <a href="https://github.com/pallets/click/issues/2875">pallets/click#2875</a>. Patched files: src/click/core.py, src/click/termui.py.</p>
-    <p>Stored blind pass rate 1.0 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 18 killed, 1 survived, 1 equivalent, 20 total, kill rate 0.9474.</p>
-    <h2>Requirements, from instruction.md</h2>
-    <ol class="req">
-      <li>R1. When <code>prompt_builder</code> is passed to <code>click.prompt</code>, the text shown to the user is exactly the string the builder returns.</li>
-      <li>R2. <code>click.prompt</code> calls the builder with six positional arguments, in this order: the prompt text, the prompt suffix, the <code>show_default</code> value, the <code>default</code> value, the <code>show_choices</code> value, and the <code>type</code>.</li>
-      <li>R3. <code>@click.option(..., prompt=True, prompt_builder=fn)</code> and <code>click.Option(..., prompt_builder=fn)</code> use that builder when the option prompts.</li>
-      <li>R4. The builder is not called when the option value is given on the command line, and it is not called when the value comes from the option's <code>envvar</code>.</li>
-      <li>R5. If the builder returns anything other than a <code>str</code>, Click raises <code>TypeError</code> with the message <code>prompt_builder must return a string</code>.</li>
-      <li>R6. <code>click.prompt(..., confirmation_prompt=True)</code> calls the builder a second time.</li>
-      <li>R7. <code>click.confirm(..., prompt_builder=fn)</code> calls the builder once before reading input.</li>
-    </ol>
-    <h2>Harbor logs</h2>
-    <ul class="paths">
-      <li>results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/result.json · nop 0.0</li>
-      <li>results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/result.json · nop 0.0</li>
-      <li>results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/result.json · oracle 1.0</li>
-      <li>results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/result.json · oracle 1.0</li>
-    </ul>
-    <p class="src">Open tasks/click-customize-prompt-text/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
-  </article>
-
-  <article class="task-detail" id="task-color" hidden>
-    <p class="kicker">Issue 944 · help_formatting · src/click/exceptions.py</p>
-    <h2 style="margin-top:0">Colored exception prefix</h2>
-    <p>Add an opt-in red prefix for Click exception messages. Source: <a href="https://github.com/pallets/click/issues/944">pallets/click#944</a>. Patched files: src/click/core.py, src/click/exceptions.py.</p>
-    <p>Stored blind pass rate 0.08333333333333333 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 24 killed, 3 survived, 2 equivalent, 29 total, kill rate 0.8889.</p>
-    <h2>Requirements, from instruction.md</h2>
-    <ol class="req">
-      <li>R1. <code>Context(color_errors=True)</code> and <code>context_settings={"color_errors": True}</code> on <code>click.command</code> or <code>click.group</code> make <code>ClickException.show</code> style only the <code>Error:</code> prefix in red.</li>
-      <li>R2. <code>color_errors=False</code> and an omitted <code>color_errors</code> leave the error line unstyled.</li>
-      <li>R3. <code>UsageError</code>, including a missing required option and a bad parameter, uses the same prefix rule.</li>
-      <li>R4. The prefix rule keeps working with the existing <code>show_envvar</code> hint and with the runner's <code>color</code> flag.</li>
-      <li>R5. A child context inherits <code>color_errors</code> from its parent when the child does not set it.</li>
-      <li>R6. A value that is not a bool, including the string <code>yes</code> and the integer <code>1</code>, raises <code>TypeError</code> with the message <code>color_errors must be a boolean</code>.</li>
-    </ol>
-    <h2>Harbor logs</h2>
-    <ul class="paths">
-      <li>results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/result.json · nop 0.0</li>
-      <li>results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/result.json · nop 0.0</li>
-      <li>results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/result.json · oracle 1.0</li>
-      <li>results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/result.json · oracle 1.0</li>
-    </ul>
-    <p class="src">Open tasks/click-color-exception-messages/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
-  </article>
-
-  <article class="task-detail" id="task-space" hidden>
-    <p class="kicker">Issue 1431 · shell_completion · src/click/shell_completion.py</p>
-    <h2 style="margin-top:0">Completion suggestions without a trailing space</h2>
-    <p>Let completion suggestions opt out of a trailing space. Source: <a href="https://github.com/pallets/click/issues/1431">pallets/click#1431</a>. Patched files: src/click/core.py, src/click/shell_completion.py.</p>
-    <p>Stored blind pass rate 0.027777777777777776 before, 0.16666666666666666 after (shown as 0.028 → 0.167). Spec gaps fixed: 2. Over-specified fixed: 0. Mutation 28 killed, 1 survived, 1 equivalent, 30 total, kill rate 0.9655.</p>
-    <h2>Requirements, from instruction.md</h2>
-    <ol class="req">
-      <li>R1. <code>CompletionItem</code> takes a keyword-only <code>add_space</code> argument that defaults to <code>True</code>.</li>
-      <li>R2. <code>click.option</code> and <code>click.Option</code> take <code>complete_add_space</code>, defaulting to <code>True</code>.</li>
-      <li>R3. Strings returned from an option's <code>shell_complete</code> function become <code>CompletionItem</code> values that use the option's <code>complete_add_space</code>.</li>
-      <li>R4. Help text stays attached when space is suppressed.</li>
-      <li>R5. The installed completion scripts recognize the prefix.</li>
-      <li>R6. A non-boolean <code>add_space</code> raises <code>TypeError</code> with the message <code>add_space must be a boolean</code>.</li>
-    </ol>
-    <h2>Harbor logs</h2>
-    <ul class="paths">
-      <li>results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/result.json · nop 0.0</li>
-      <li>results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/result.json · nop 0.0</li>
-      <li>results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/result.json · oracle 1.0</li>
-      <li>results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/result.json · oracle 1.0</li>
-    </ul>
-    <p class="src">Open tasks/click-completion-without-space/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
-  </article>
-
-  <article class="task-detail active" id="task-parent">
-    <p class="kicker">Issue 831 · testing_utility · src/click/testing.py</p>
-    <h2 style="margin-top:0">Invoke a subcommand with its parent options</h2>
-    <p>Let CliRunner invoke a subcommand with its parent group's options. Source: <a href="https://github.com/pallets/click/issues/831">pallets/click#831</a>. Patched files: src/click/testing.py. This is the task the demo script opens.</p>
-    <p>Stored blind pass rate 0.08333333333333333 before, 0.3888888888888889 after (shown as 0.083 → 0.389). Spec gaps fixed: 4. Over-specified fixed: 0. Mutation 15 killed, 1 survived, 1 equivalent, 17 total, kill rate 0.9375.</p>
-    <h2>Requirements, from instruction.md</h2>
-    <ol class="req">
-      <li>R1. <code>CliRunner.invoke(subcommand, args, parent=group, parent_args=...)</code> runs <code>group</code>, then <code>subcommand</code>.</li>
-      <li>R2. Omitting <code>parent_args</code> is the same as an empty list: the group's defaults apply.</li>
-      <li>R3. Parent options keep their existing <code>envvar</code> behavior, and other keyword arguments of <code>invoke</code> are still forwarded to <code>Command.main</code> of the group.</li>
-      <li>R4. A bad parent option fails before the subcommand callback runs.</li>
-      <li>R5. <code>parent_args</code> without <code>parent</code> raises <code>TypeError</code> with the message <code>parent is required when parent_args is set</code>.</li>
-      <li>R6. If <code>parent.get_command</code> never returns the same object as the command passed to <code>invoke</code>, the runner raises <code>click.UsageError</code> to the caller with the message <code>'{command.name}' is not a command on '{parent.name}'.</code></li>
-    </ol>
-    <h2>Harbor logs</h2>
-    <ul class="paths">
-      <li>results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json · nop 0.0</li>
-      <li>results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json · nop 0.0</li>
-      <li>results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json · oracle 1.0</li>
-      <li>results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json · oracle 1.0</li>
-    </ul>
-    <p class="src">Open tasks/click-invoke-parent-options/instruction.md, task.toml, tests/traceability.json (6 requirements, 12 tests), solution/solution.patch.</p>
-  </article>
-</section>
-
-<section class="panel" id="sec-harbor" aria-labelledby="h-harbor">
-  <p class="kicker">03 · Harbor</p>
-  <h1 id="h-harbor">Nop 0.0, then oracle 1.0.</h1>
-  <p>Walkthrough task <code>click-invoke-parent-options</code>, Harbor 0.25.0 from the project virtualenv. Recorded job rewards, not the nested trial files.</p>
-  <div class="reward-pair">
-    <div class="reward">
-      <div class="lbl">NOP</div>
-      <div class="num">0.0</div>
-      <p class="src">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json</p>
-      <p class="src">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json</p>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-lbl">Issues Mined</div>
+      <div class="kpi-val">1,828</div>
+      <div class="kpi-sub">528 candidates → 5 tasks</div>
     </div>
-    <div class="reward oracle">
-      <div class="lbl">ORACLE</div>
-      <div class="num">1.0</div>
-      <p class="src">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json</p>
-      <p class="src">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json</p>
+    <div class="kpi">
+      <div class="kpi-lbl">Harbor 0.25.0</div>
+      <div class="kpi-val emerald">5 / 5</div>
+      <div class="kpi-sub">2× nop 0.0 · 2× oracle 1.0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Mutation Kill</div>
+      <div class="kpi-val emerald">94.8%</div>
+      <div class="kpi-sub">110/116 non-equiv (target ≥85%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Spec Gaps Fixed</div>
+      <div class="kpi-val cyan">6</div>
+      <div class="kpi-sub">0 hidden tests weakened</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Cross-Task Leak</div>
+      <div class="kpi-val emerald">0.0</div>
+      <div class="kpi-sub">All 20 off-diagonal cells = 0.0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Total LLM Cost</div>
+      <div class="kpi-val">$0.373</div>
+      <div class="kpi-sub">937 cached calls · $8.00 cap</div>
     </div>
   </div>
-  <p class="src">harbor run -p tasks/click-invoke-parent-options -a nop -k 1 -o results/harbor/click-invoke-parent-options/nop --no-delete -y</p>
-  <p class="src">Same command with -a oracle. Errors on these four jobs: 0.</p>
-  <h2>Every recorded job reward</h2>
-  <table class="data">
-    <thead>
-      <tr><th>Task</th><th>Agent</th><th class="num">Reward</th><th>Result directory</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0667</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/</td></tr>
-      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/</td></tr>
-      <tr><td>click-customize-prompt-text</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/</td></tr>
-      <tr><td>click-customize-prompt-text</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/</td></tr>
-      <tr><td>click-customize-prompt-text</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/</td></tr>
-      <tr><td>click-customize-prompt-text</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/</td></tr>
-      <tr><td>click-color-exception-messages</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/</td></tr>
-      <tr><td>click-color-exception-messages</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/</td></tr>
-      <tr><td>click-color-exception-messages</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/</td></tr>
-      <tr><td>click-color-exception-messages</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/</td></tr>
-      <tr><td>click-completion-without-space</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/</td></tr>
-      <tr><td>click-completion-without-space</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/</td></tr>
-      <tr><td>click-completion-without-space</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/</td></tr>
-      <tr><td>click-completion-without-space</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/</td></tr>
-      <tr><td>click-invoke-parent-options</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/</td></tr>
-      <tr><td>click-invoke-parent-options</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/</td></tr>
-      <tr><td>click-invoke-parent-options</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/</td></tr>
-      <tr><td>click-invoke-parent-options</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/</td></tr>
-    </tbody>
-  </table>
-  <p class="note">The 0.0667 nop and the 0.0 oracle on click-provide-public-api-for are earlier development runs. Later nop runs on that task are 0.0 and later oracle runs are 1.0. <code>make validate</code> requires two nop rewards of 0.0 and two oracle rewards of 1.0. The other four tasks have exactly those two pairs.</p>
+
+  <div class="surface">
+    <h2>End-to-End Pipeline Architecture (S0 → S10)</h2>
+    <p>Every stage writes deterministic artifacts to disk. Base commit <code class="mono">cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code> (2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 16.40s). Upstream absence verified on <code>origin/main</code> <code>08b803cf</code>.</p>
+    <div class="pipe-grid">
+      <div class="pipe-node">
+        <div class="pipe-stage">S0 · BASELINE</div>
+        <div class="pipe-name">Pin Click 8.5.1</div>
+        <div class="pipe-stat">2,434 pass · 24 win-skip</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-stage">S1 · MINE</div>
+        <div class="pipe-name">GitHub Snapshot</div>
+        <div class="pipe-stat">1,828 issues · 1,921 PRs</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-stage">S2 · TRIAGE</div>
+        <div class="pipe-name">Diversity Select</div>
+        <div class="pipe-stat">528 → 7 → 5 unbuilt</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-stage">S3–S5 · BUILD</div>
+        <div class="pipe-name">Spec + Patch + Tests</div>
+        <div class="pipe-stat">32 reqs · 65 tests</div>
+      </div>
+      <div class="pipe-node highlight">
+        <div class="pipe-stage">S6 · 7 GATES</div>
+        <div class="pipe-name">G1–G7 + Mutation</div>
+        <div class="pipe-stat">3× stable · ≥88.9% kill</div>
+      </div>
+      <div class="pipe-node highlight">
+        <div class="pipe-stage">S7 · CLARITY</div>
+        <div class="pipe-name">K=3 Blind Audit</div>
+        <div class="pipe-stat">2 families · +6 gaps</div>
+      </div>
+      <div class="pipe-node highlight">
+        <div class="pipe-stage">S8–S10 · HARBOR</div>
+        <div class="pipe-name">Package &amp; Report</div>
+        <div class="pipe-stat">55 files · SHA-256</div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button type="button" class="btn-primary" data-jump="1">Explore the 5 Tasks →</button>
+      <button type="button" class="btn-secondary" data-jump="2">View Harbor Matrix</button>
+      <button type="button" class="btn-secondary" data-jump="4">See Worked Clarity Example</button>
+    </div>
+  </div>
 </section>
 
-<section class="panel" id="sec-mutation" aria-labelledby="h-mutation">
-  <p class="kicker">04 · Mutation</p>
-  <h1 id="h-mutation">One survivor. Every kill rate stays above 0.85.</h1>
-  <div class="split">
-    <div>
-      <p><code>click-customize-prompt-text</code> mutant <code>m04</code>. Operator <code>revert_hunk</code>. File <code>src/click/core.py</code>. Killed false. Equivalent false. Killing test null.</p>
-      <p>Description: revert hunk 4 @@ -3531,7 +3534,7 @@ class Option(Parameter): in src/click/core.py. Note: feature and regression suites passed.</p>
-      <p class="callout">The mutant drops <code>prompt_builder</code> on the confirmation call. <code>confirm(self.prompt, default, prompt_builder=self.prompt_builder)</code> becomes <code>confirm(self.prompt, default)</code>. No additional test was added to kill it.</p>
-      <pre class="diff">--- a/src/click/core.py
-+++ b/src/click/core.py
-@@ -3535,5 +3535,5 @@
-             else:
-                 default = bool(default)
-<span class="del">-            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)</span>
-<span class="add">+            return confirm(self.prompt, default)</span></pre>
-      <p class="src">Nearby mutant m02, revert hunk 2 @@ -2999,6 +3000,7 @@ class Option(Parameter): in src/click/core.py, is killed by tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt.</p>
+<!-- SECTION 2: 5 TASKS -->
+<section class="panel" id="sec-1">
+  <p class="kicker">02 · Interactive Task Explorer</p>
+  <h1>Five distinct Click feature tasks. Click any card to inspect.</h1>
+  <div class="task-grid" role="list">
+    
+        <button type="button" class="task-card" data-task-idx="0" aria-pressed="false">
+          <div class="tc-top">
+            <span class="issue-pill">#2361</span>
+            <span class="kind-pill">context_or_envvar</span>
+          </div>
+          <div class="tc-title">Context stdout/stderr overrides</div>
+          <div class="tc-mod">src/click/utils.py</div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-lbl"><span>Mutation kill</span><strong>100.0%</strong></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:100.0%"></div></div>
+          </div>
+          <div class="tc-foot">
+            <span class="mini-stat">7 req · 14 tests</span>
+            <span class="badge badge-muted">0.190 → 0.190</span>
+          </div>
+          <div class="tc-harbor">
+            <span class="dot-ok"></span>nop 0.0 · oracle 1.0
+          </div>
+        </button>
+        <button type="button" class="task-card" data-task-idx="1" aria-pressed="false">
+          <div class="tc-top">
+            <span class="issue-pill">#2875</span>
+            <span class="kind-pill">prompt</span>
+          </div>
+          <div class="tc-title">Custom prompt text builder</div>
+          <div class="tc-mod">src/click/termui.py</div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-lbl"><span>Mutation kill</span><strong>94.7%</strong></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:94.7%"></div></div>
+          </div>
+          <div class="tc-foot">
+            <span class="mini-stat">7 req · 15 tests</span>
+            <span class="badge badge-muted">1.000 → 1.000</span>
+          </div>
+          <div class="tc-harbor">
+            <span class="dot-ok"></span>nop 0.0 · oracle 1.0
+          </div>
+        </button>
+        <button type="button" class="task-card" data-task-idx="2" aria-pressed="false">
+          <div class="tc-top">
+            <span class="issue-pill">#944</span>
+            <span class="kind-pill">help_formatting</span>
+          </div>
+          <div class="tc-title">Colored exception prefix</div>
+          <div class="tc-mod">src/click/exceptions.py</div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-lbl"><span>Mutation kill</span><strong>88.9%</strong></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:88.9%"></div></div>
+          </div>
+          <div class="tc-foot">
+            <span class="mini-stat">6 req · 12 tests</span>
+            <span class="badge badge-muted">0.083 → 0.083</span>
+          </div>
+          <div class="tc-harbor">
+            <span class="dot-ok"></span>nop 0.0 · oracle 1.0
+          </div>
+        </button>
+        <button type="button" class="task-card" data-task-idx="3" aria-pressed="false">
+          <div class="tc-top">
+            <span class="issue-pill">#1431</span>
+            <span class="kind-pill">shell_completion</span>
+          </div>
+          <div class="tc-title">Completion without trailing space</div>
+          <div class="tc-mod">src/click/shell_completion.py</div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-lbl"><span>Mutation kill</span><strong>96.5%</strong></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:96.5%"></div></div>
+          </div>
+          <div class="tc-foot">
+            <span class="mini-stat">6 req · 12 tests</span>
+            <span class="badge badge-emerald">0.028 → 0.167</span>
+          </div>
+          <div class="tc-harbor">
+            <span class="dot-ok"></span>nop 0.0 · oracle 1.0 · +2 gaps
+          </div>
+        </button>
+        <button type="button" class="task-card" data-task-idx="4" aria-pressed="true">
+          <div class="tc-top">
+            <span class="issue-pill">#831</span>
+            <span class="kind-pill">testing_utility</span>
+          </div>
+          <div class="tc-title">Invoke subcommand with parent options</div>
+          <div class="tc-mod">src/click/testing.py</div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-lbl"><span>Mutation kill</span><strong>93.8%</strong></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:93.8%"></div></div>
+          </div>
+          <div class="tc-foot">
+            <span class="mini-stat">6 req · 12 tests</span>
+            <span class="badge badge-emerald">0.083 → 0.389</span>
+          </div>
+          <div class="tc-harbor">
+            <span class="dot-ok"></span>nop 0.0 · oracle 1.0 · +4 gaps
+          </div>
+        </button>
+  </div>
+  <div class="surface" id="taskInspector"></div>
+</section>
+
+<!-- SECTION 3: HARBOR -->
+<section class="panel" id="sec-2">
+  <p class="kicker">03 · Harbor 0.25.0 Validation Matrix</p>
+  <h1>Unmodified base scores 0.0. Reference solution scores 1.0.</h1>
+  <div class="cta-row" style="margin:0 0 14px" id="harborTaskPicker"></div>
+  <div class="split-2" style="margin-bottom:18px" id="harborHero"></div>
+  <div class="surface">
+    <h2>All Recorded Harbor Job Runs (24 Jobs)</h2>
+    <p>Acceptance requires at least two <code>nop</code> runs at <code>0.0</code> and two <code>oracle</code> runs at <code>1.0</code> with <code>0</code> errors. Early dev runs on <code>#2361</code> are kept in the log for transparency.</p>
+    <table class="data">
+      <thead>
+        <tr><th>Task</th><th>Agent</th><th>Reward</th><th>Job Directory</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-warn">0.0667 · early dev</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-warn">0.0 · early dev</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/</td></tr><tr><td><span class="mono-strong">#2361</span> <span class="muted">streams</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/</td></tr><tr><td><span class="mono-strong">#2875</span> <span class="muted">prompt</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/</td></tr><tr><td><span class="mono-strong">#2875</span> <span class="muted">prompt</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/</td></tr><tr><td><span class="mono-strong">#2875</span> <span class="muted">prompt</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/</td></tr><tr><td><span class="mono-strong">#2875</span> <span class="muted">prompt</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/</td></tr><tr><td><span class="mono-strong">#944</span> <span class="muted">color</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/</td></tr><tr><td><span class="mono-strong">#944</span> <span class="muted">color</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/</td></tr><tr><td><span class="mono-strong">#944</span> <span class="muted">color</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/</td></tr><tr><td><span class="mono-strong">#944</span> <span class="muted">color</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/</td></tr><tr><td><span class="mono-strong">#1431</span> <span class="muted">nospace</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/</td></tr><tr><td><span class="mono-strong">#1431</span> <span class="muted">nospace</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/</td></tr><tr><td><span class="mono-strong">#1431</span> <span class="muted">nospace</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/</td></tr><tr><td><span class="mono-strong">#1431</span> <span class="muted">nospace</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/</td></tr><tr><td><span class="mono-strong">#831</span> <span class="muted">parent</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/</td></tr><tr><td><span class="mono-strong">#831</span> <span class="muted">parent</span></td><td><span class="agent-pill agent-nop">nop</span></td><td><span class="pill pill-pass">0.0 · pass</span></td><td class="mono path-cell">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/</td></tr><tr><td><span class="mono-strong">#831</span> <span class="muted">parent</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/</td></tr><tr><td><span class="mono-strong">#831</span> <span class="muted">parent</span></td><td><span class="agent-pill agent-oracle">oracle</span></td><td><span class="pill pill-pass">1.0 · pass</span></td><td class="mono path-cell">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 4: MUTATION -->
+<section class="panel" id="sec-3">
+  <p class="kicker">04 · Gate G5 · AST Mutation Testing</p>
+  <h1>110 of 116 non-equivalent mutants killed (94.8%).</h1>
+  <div class="split-2">
+    <div class="surface">
+      <h2>Kill Rate per Task (Target ≥ 85%)</h2>
+      <p>Mutations are restricted to lines added or modified by each reference patch (hunk reverts, comparison flips, boolean swaps, negations, early returns, string literals).</p>
+      
+        <div class="mbar-row">
+          <div class="mbar-label">
+            <span class="mono-strong">#2361</span> streams
+            <span class="muted">(25/25 killed, 0 surv, 1 eq)</span>
+          </div>
+          <div class="mbar-track">
+            <div class="mbar-target" style="left:85%" title="85% target"></div>
+            <div class="mbar-fill" style="width:100.00%"><span>100.0%</span></div>
+          </div>
+        </div>
+        <div class="mbar-row">
+          <div class="mbar-label">
+            <span class="mono-strong">#2875</span> prompt
+            <span class="muted">(18/19 killed, 1 surv, 1 eq)</span>
+          </div>
+          <div class="mbar-track">
+            <div class="mbar-target" style="left:85%" title="85% target"></div>
+            <div class="mbar-fill" style="width:94.74%"><span>94.7%</span></div>
+          </div>
+        </div>
+        <div class="mbar-row">
+          <div class="mbar-label">
+            <span class="mono-strong">#944</span> color
+            <span class="muted">(24/27 killed, 3 surv, 2 eq)</span>
+          </div>
+          <div class="mbar-track">
+            <div class="mbar-target" style="left:85%" title="85% target"></div>
+            <div class="mbar-fill" style="width:88.89%"><span>88.9%</span></div>
+          </div>
+        </div>
+        <div class="mbar-row">
+          <div class="mbar-label">
+            <span class="mono-strong">#1431</span> nospace
+            <span class="muted">(28/29 killed, 1 surv, 1 eq)</span>
+          </div>
+          <div class="mbar-track">
+            <div class="mbar-target" style="left:85%" title="85% target"></div>
+            <div class="mbar-fill" style="width:96.55%"><span>96.5%</span></div>
+          </div>
+        </div>
+        <div class="mbar-row">
+          <div class="mbar-label">
+            <span class="mono-strong">#831</span> parent
+            <span class="muted">(15/16 killed, 1 surv, 1 eq)</span>
+          </div>
+          <div class="mbar-track">
+            <div class="mbar-target" style="left:85%" title="85% target"></div>
+            <div class="mbar-fill" style="width:93.75%"><span>93.8%</span></div>
+          </div>
+        </div>
+      <div class="callout-ok">
+        Every task clears the <strong>85%</strong> bar. Lowest rate is <strong>88.9%</strong> (<code>#944</code>); highest is <strong>100.0%</strong> (<code>#2361</code>).
+      </div>
     </div>
-    <div>
-      <table class="data">
-        <thead>
-          <tr><th>Task</th><th class="num">Killed</th><th class="num">Survived</th><th class="num">Equiv.</th><th class="num">Total</th><th class="num">Kill rate</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2361 streams</td><td class="num">25</td><td class="num">0</td><td class="num">1</td><td class="num">26</td><td class="num">1.0</td></tr>
-          <tr><td>2875 prompt</td><td class="num">18</td><td class="num">1</td><td class="num">1</td><td class="num">20</td><td class="num">0.9474</td></tr>
-          <tr><td>944 color</td><td class="num">24</td><td class="num">3</td><td class="num">2</td><td class="num">29</td><td class="num">0.8889</td></tr>
-          <tr><td>1431 nospace</td><td class="num">28</td><td class="num">1</td><td class="num">1</td><td class="num">30</td><td class="num">0.9655</td></tr>
-          <tr><td>831 parent</td><td class="num">15</td><td class="num">1</td><td class="num">1</td><td class="num">17</td><td class="num">0.9375</td></tr>
-        </tbody>
-      </table>
-      <p>Target 0.85 on non-equivalent mutants. The lowest stored rate is 0.8889. Six non-equivalent mutants still survive. No extra test was added for them.</p>
-      <ul class="req">
-        <li><code>m04</code> prompt, above: confirmation call omits <code>prompt_builder</code>.</li>
-        <li><code>m09</code> color, revert hunk 9 @@ -83,6 +109,8 @@ class UsageError: drops <code>self.color_errors = ctx.color_errors</code> in <code>src/click/exceptions.py</code>.</li>
-        <li><code>m25</code> color: flip False at src/click/exceptions.py:71, so the fallback becomes True.</li>
-        <li><code>m26</code> color: return None before the added statement in <code>UsageError.__init__</code> (src/click/exceptions.py:112).</li>
-        <li><code>m08</code> completion: revert hunk 8 @@ -145,6 +166,8 @@ _SOURCE_ZSH, dropping the zsh <code>completions_nospace</code> arrays in <code>src/click/shell_completion.py</code>.</li>
-        <li><code>m12</code> parent: swap <code>or</code> at src/click/testing.py:683, so <code>parent.name or ""</code> becomes <code>parent.name and ''</code>.</li>
+    <div class="surface">
+      <h2>Surviving Non-Equivalent Mutants (6)</h2>
+      <p>Select any survivor to inspect its exact diff from <code>results/mutation/*/mutants.json</code>.</p>
+      <div class="surv-tabs" id="survTabs"></div>
+      <div id="survDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CLARITY -->
+<section class="panel" id="sec-4">
+  <p class="kicker">05 · Novelty Layer · S7 Clarity Gate (K = 3 Blind Implementers)</p>
+  <h1>Six spec gaps fixed. Zero hidden tests weakened.</h1>
+  <p>Three independent blind implementations (2× <code>Qwen3-Coder-30B-A3B-Instruct</code>, 1× <code>DeepSeek-V3.2</code>) are written from <code>instruction.md</code> alone. Every failure is classified by <code>Qwen3-Coder-480B-A35B-Instruct</code>; an implementation error is invalid unless it quotes an exact spec sentence.</p>
+  <div class="cbar-grid">
+    
+        <div class="cbar-card">
+          <div class="cbar-head">
+            <div><span class="mono-strong">#2361</span> streams</div>
+            <span class="badge badge-muted">0 gaps</span>
+          </div>
+          <div class="cbar-pair">
+            <div class="cbar-line">
+              <span class="cbar-tag">Before</span>
+              <div class="bar-track"><div class="bar-fill slate" style="width:19.0%"></div></div>
+              <span class="mono">0.190</span>
+            </div>
+            <div class="cbar-line">
+              <span class="cbar-tag">After</span>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:19.0%"></div></div>
+              <span class="mono">0.190</span>
+            </div>
+          </div>
+        </div>
+        <div class="cbar-card">
+          <div class="cbar-head">
+            <div><span class="mono-strong">#2875</span> prompt</div>
+            <span class="badge badge-muted">0 gaps</span>
+          </div>
+          <div class="cbar-pair">
+            <div class="cbar-line">
+              <span class="cbar-tag">Before</span>
+              <div class="bar-track"><div class="bar-fill slate" style="width:100.0%"></div></div>
+              <span class="mono">1.000</span>
+            </div>
+            <div class="cbar-line">
+              <span class="cbar-tag">After</span>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:100.0%"></div></div>
+              <span class="mono">1.000</span>
+            </div>
+          </div>
+        </div>
+        <div class="cbar-card">
+          <div class="cbar-head">
+            <div><span class="mono-strong">#944</span> color</div>
+            <span class="badge badge-muted">0 gaps</span>
+          </div>
+          <div class="cbar-pair">
+            <div class="cbar-line">
+              <span class="cbar-tag">Before</span>
+              <div class="bar-track"><div class="bar-fill slate" style="width:8.3%"></div></div>
+              <span class="mono">0.083</span>
+            </div>
+            <div class="cbar-line">
+              <span class="cbar-tag">After</span>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:8.3%"></div></div>
+              <span class="mono">0.083</span>
+            </div>
+          </div>
+        </div>
+        <div class="cbar-card">
+          <div class="cbar-head">
+            <div><span class="mono-strong">#1431</span> nospace</div>
+            <span class="badge badge-emerald">+2 spec gaps</span>
+          </div>
+          <div class="cbar-pair">
+            <div class="cbar-line">
+              <span class="cbar-tag">Before</span>
+              <div class="bar-track"><div class="bar-fill slate" style="width:2.8%"></div></div>
+              <span class="mono">0.028</span>
+            </div>
+            <div class="cbar-line">
+              <span class="cbar-tag">After</span>
+              <div class="bar-track"><div class="bar-fill emerald" style="width:16.7%"></div></div>
+              <span class="mono">0.167</span>
+            </div>
+          </div>
+        </div>
+        <div class="cbar-card">
+          <div class="cbar-head">
+            <div><span class="mono-strong">#831</span> parent</div>
+            <span class="badge badge-emerald">+4 spec gaps</span>
+          </div>
+          <div class="cbar-pair">
+            <div class="cbar-line">
+              <span class="cbar-tag">Before</span>
+              <div class="bar-track"><div class="bar-fill slate" style="width:8.3%"></div></div>
+              <span class="mono">0.083</span>
+            </div>
+            <div class="cbar-line">
+              <span class="cbar-tag">After</span>
+              <div class="bar-track"><div class="bar-fill emerald" style="width:38.9%"></div></div>
+              <span class="mono">0.389</span>
+            </div>
+          </div>
+        </div>
+  </div>
+  <div class="split-2">
+    <div class="surface">
+      <h2>Worked Example: Issue #831 (<code>click-invoke-parent-options</code>)</h2>
+      <p>Blind pass rate rose from <strong>0.083</strong> → <strong>0.389</strong> after 4 spec gaps were closed. <code>DeepSeek-V3.2</code> jumped from <strong>1/12</strong> to <strong>12/12 (100%)</strong> without changing a single hidden test.</p>
+      
+        <div class="round-box">
+          <div class="round-title">Round 1 (before spec edits)</div>
+          
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_a</span> <span class="muted">Qwen3-Coder-30B-A3B-Instruct</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:8.3%"></div></div>
+              <div class="mono impl-score">1/12</div>
+            </div>
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_b</span> <span class="muted">Qwen3-Coder-30B-A3B-Instruct</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:8.3%"></div></div>
+              <div class="mono impl-score">1/12</div>
+            </div>
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_c</span> <span class="muted">DeepSeek-V3.2</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:8.3%"></div></div>
+              <div class="mono impl-score">1/12</div>
+            </div>
+        </div>
+        <div class="round-box">
+          <div class="round-title">Round 2 (after 4 spec sentences added)</div>
+          
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_a</span> <span class="muted">Qwen3-Coder-30B-A3B-Instruct</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:8.3%"></div></div>
+              <div class="mono impl-score">1/12</div>
+            </div>
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_b</span> <span class="muted">Qwen3-Coder-30B-A3B-Instruct</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:8.3%"></div></div>
+              <div class="mono impl-score">1/12</div>
+            </div>
+            <div class="impl-row">
+              <div class="impl-meta"><span class="mono">blind_c</span> <span class="muted">DeepSeek-V3.2</span></div>
+              <div class="bar-track"><div class="bar-fill emerald" style="width:100.0%"></div></div>
+              <div class="mono impl-score">12/12</div>
+            </div>
+        </div>
+      <div class="callout-ok">
+        Also improved: <strong>Issue #1431</strong> (<code>0.028 → 0.167</code>, +2 spec gaps). <code>DeepSeek-V3.2</code> rose from <code>1/12</code> to <code>6/12</code> after pinning shell script <code>nospace:</code> tokens in <code>instruction.md</code>.
+      </div>
+    </div>
+    <div class="surface">
+      <h2>Exact Spec Diff Added to <code>instruction.md</code></h2>
+      <p><code>test_diffs</code> is empty on all five tasks — every fix tightened the specification, never relaxed the grader.</p>
+      <pre class="code"><span class="d-file">--- a/tasks/click-invoke-parent-options/instruction.md</span>
+<span class="d-file">+++ b/tasks/click-invoke-parent-options/instruction.md</span>
+<span class="d-hunk">@@ -10,6 +10,14 @@</span>
+ R4. A bad parent option fails before the subcommand callback runs. `parent_args=[&quot;--nope&quot;]` on the R1 group exits 2 and the output contains `Error: No such option &#x27;--nope&#x27;.`. A group option `--config` with `required=True`, invoked with `parent` and no `parent_args`, exits 2, the output contains `Error: Missing option &#x27;--config&#x27;.`, and the subcommand does not run.
+ R5. `parent_args` without `parent` raises `TypeError` with the message `parent is required when parent_args is set`. The exception is raised to the caller and is not only stored on a `Result`. `parent` set to a `click.Command` that is not a `click.Group` raises `TypeError` with the message `parent must be a Group`, also to the caller.
+ R6. If `parent.get_command` never returns the same object as the command passed to `invoke`, the runner raises `click.UsageError` to the caller with the message `&#x27;{command.name}&#x27; is not a command on &#x27;{parent.name}&#x27;.`. A command object registered as both `zebra` and `alpha` uses the earliest name from `list_commands`. For the default group that order is sorted, so the name is `alpha`, and the subcommand&#x27;s `ctx.info_name` is `alpha`.
+<span class="d-add">+</span>
+<span class="d-add">+The runner must ensure that the group callback is executed before the subcommand, with `parent_args` applied to the group.</span>
+<span class="d-add">+</span>
+<span class="d-add">+The subcommand&#x27;s context must have `ctx.parent.command` pointing to the group and `ctx.info_name` set to the subcommand&#x27;s registered name.</span>
+<span class="d-add">+</span>
+<span class="d-add">+When `parent_args` is omitted, the group must be invoked with its default option values.</span>
+<span class="d-add">+</span>
+<span class="d-add">+If `parent_args` is a string, it must be split using the same shell-like rules used for `args`.</span>
+ 
+ ## Public interface
+ `parent` and `parent_args` are keyword-only arguments of `click.testing.CliRunner.invoke`. `parent` defaults to `None`. `parent_args` defaults to `None`. `CliRunner` stays importable from `click.testing` and from `click`.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: VARIATION -->
+<section class="panel" id="sec-5">
+  <p class="kicker">06 · Cross-Task Variation &amp; Behavioral Isolation</p>
+  <h1>5×5 execution matrix: 1.0 on the diagonal, 0.0 everywhere else.</h1>
+  <div class="surface">
+    <h2>Cross-Task Matrix (Apply Row Patch → Run Column Hidden Tests)</h2>
+    <p>Hover any cell to see exact pass/fail test counts from <code>results/variation.json</code>. Zero cross-task bleed across all 20 off-diagonal cells.</p>
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th class="m-rowh muted">Patch \ Hidden Tests</th>
+          <th><span class="mono">#2361</span><br><span class="muted">streams</span></th><th><span class="mono">#2875</span><br><span class="muted">prompt</span></th><th><span class="mono">#944</span><br><span class="muted">color</span></th><th><span class="mono">#1431</span><br><span class="muted">nospace</span></th><th><span class="mono">#831</span><br><span class="muted">parent</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th class="m-rowh"><span class="mono">#2361</span> streams</th><td class="m-diag" title="streams patch on streams tests: 14 passed, 0 failed"><div class="m-score">1.0</div><div class="m-sub">14/14</div></td><td class="m-off" title="streams patch on prompt tests: 0 passed, 15 failed"><div class="m-score">0.0</div><div class="m-sub">0/15</div></td><td class="m-off" title="streams patch on color tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="streams patch on nospace tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="streams patch on parent tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td></tr><tr><th class="m-rowh"><span class="mono">#2875</span> prompt</th><td class="m-off" title="prompt patch on streams tests: 0 passed, 14 failed"><div class="m-score">0.0</div><div class="m-sub">0/14</div></td><td class="m-diag" title="prompt patch on prompt tests: 15 passed, 0 failed"><div class="m-score">1.0</div><div class="m-sub">15/15</div></td><td class="m-off" title="prompt patch on color tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="prompt patch on nospace tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="prompt patch on parent tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td></tr><tr><th class="m-rowh"><span class="mono">#944</span> color</th><td class="m-off" title="color patch on streams tests: 0 passed, 14 failed"><div class="m-score">0.0</div><div class="m-sub">0/14</div></td><td class="m-off" title="color patch on prompt tests: 0 passed, 15 failed"><div class="m-score">0.0</div><div class="m-sub">0/15</div></td><td class="m-diag" title="color patch on color tests: 12 passed, 0 failed"><div class="m-score">1.0</div><div class="m-sub">12/12</div></td><td class="m-off" title="color patch on nospace tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="color patch on parent tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td></tr><tr><th class="m-rowh"><span class="mono">#1431</span> nospace</th><td class="m-off" title="nospace patch on streams tests: 0 passed, 14 failed"><div class="m-score">0.0</div><div class="m-sub">0/14</div></td><td class="m-off" title="nospace patch on prompt tests: 0 passed, 15 failed"><div class="m-score">0.0</div><div class="m-sub">0/15</div></td><td class="m-off" title="nospace patch on color tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-diag" title="nospace patch on nospace tests: 12 passed, 0 failed"><div class="m-score">1.0</div><div class="m-sub">12/12</div></td><td class="m-off" title="nospace patch on parent tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td></tr><tr><th class="m-rowh"><span class="mono">#831</span> parent</th><td class="m-off" title="parent patch on streams tests: 0 passed, 14 failed"><div class="m-score">0.0</div><div class="m-sub">0/14</div></td><td class="m-off" title="parent patch on prompt tests: 0 passed, 15 failed"><div class="m-score">0.0</div><div class="m-sub">0/15</div></td><td class="m-off" title="parent patch on color tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-off" title="parent patch on nospace tests: 0 passed, 12 failed"><div class="m-score">0.0</div><div class="m-sub">0/12</div></td><td class="m-diag" title="parent patch on parent tests: 12 passed, 0 failed"><div class="m-score">1.0</div><div class="m-sub">12/12</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="split-2">
+    <div class="surface">
+      <h2>Patch Footprint: File vs Function Overlap</h2>
+      <div class="callout-amber">
+        <strong>Honest trade-off:</strong> 6 task pairs sit at File Jaccard <code>0.3333</code> (above the <code>0.30</code> target) because Click centralizes <code>Context</code> and <code>Option</code> in <code>src/click/core.py</code>.
+      </div>
+      <p>At the function level, <strong>0 pairs</strong> exceed <code>0.30</code> — max Function Jaccard is <strong>0.0909</strong> (only <code>Context.__init__</code> shared between <code>#2361</code> and <code>#944</code>, and <code>Option.__init__</code> between <code>#2875</code> and <code>#1431</code> at <code>0.0769</code>).</p>
+    </div>
+    <div class="surface">
+      <h2>Requirement Type Mix (32 Requirements)</h2>
+      <p>Balanced coverage across interactions with existing Click features, output formatting, validation, parsing, and error handling.</p>
+      <div class="seg-bar"><div class="seg" style="width:43.75%;background:#38bdf8" title="interaction: 14"></div><div class="seg" style="width:28.12%;background:#10b981" title="output: 9"></div><div class="seg" style="width:15.62%;background:#f59e0b" title="validation: 5"></div><div class="seg" style="width:6.25%;background:#a78bfa" title="parsing: 2"></div><div class="seg" style="width:6.25%;background:#f43f5e" title="error: 2"></div></div>
+      <div class="legend"><span class="leg-item"><span class="leg-dot" style="background:#38bdf8"></span>interaction: <strong>14</strong></span><span class="leg-item"><span class="leg-dot" style="background:#10b981"></span>output: <strong>9</strong></span><span class="leg-item"><span class="leg-dot" style="background:#f59e0b"></span>validation: <strong>5</strong></span><span class="leg-item"><span class="leg-dot" style="background:#a78bfa"></span>parsing: <strong>2</strong></span><span class="leg-item"><span class="leg-dot" style="background:#f43f5e"></span>error: <strong>2</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: PROVENANCE & LIMITS -->
+<section class="panel" id="sec-6">
+  <p class="kicker">07 · Reproducibility, Cost &amp; Honest Disclosures</p>
+  <h1>Everything reproducible from disk, with every manual fix logged.</h1>
+  <div class="grid-3" style="margin-bottom:18px">
+    <div class="surface" style="margin:0">
+      <h2>Protected Git Tags</h2>
+      <p>Two immutable milestones protect the baseline and clarity stages:</p>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)">
+        <li><code>v1-valid</code> → <code>f6b2fc9</code> (5 Harbor tasks, 2× nop/oracle, G1–G7)</li>
+        <li><code>v2-clarity</code> → <code>bbf0fb1</code> (S7 clarity gate, 6 spec gaps fixed)</li>
       </ul>
-      <p class="src">Each note says the feature and regression suites passed. Issue 2361 has no surviving non-equivalent mutant.</p>
+    </div>
+    <div class="surface" style="margin:0">
+      <h2>Offline Replay &amp; Fresh Clone</h2>
+      <p><code>make setup &amp;&amp; make all</code> passed in a clean copy with no API keys (<code>results/fresh_clone_run.log</code>).</p>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)">
+        <li>Cache files verified: <strong>937</strong> (0 network calls)</li>
+        <li>Manifest SHA-256: <strong>55 files</strong> matched</li>
+      </ul>
+    </div>
+    <div class="surface" style="margin:0">
+      <h2>Honest Limitations</h2>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)">
+        <li>Hand-written patches &amp; edits logged in <code>MANUAL_FIXES.md</code> (<code>cache_byte_match: false</code>)</li>
+        <li>Host <code>make</code> is the verified path (Docker Desktop rejects Windows path as Linux <code>WORKDIR</code>)</li>
+        <li><code>templates/</code> awaits portal submission form</li>
+      </ul>
     </div>
   </div>
-</section>
-
-<section class="panel" id="sec-clarity" aria-labelledby="h-clarity">
-  <p class="kicker">05 · Clarity</p>
-  <h1 id="h-clarity">The fix was four spec sentences. The tests were not weakened.</h1>
-  <p>Worked example: <code>click-invoke-parent-options</code>, issue 831, the largest recorded spec-gap count (4). File <code>results/clarity/click-invoke-parent-options/clarity.json</code>.</p>
-  <div class="rates">
-    <div><div class="src">before</div><div class="big">0.083</div></div>
-    <div class="arrow">→</div>
-    <div><div class="src">after</div><div class="big">0.389</div></div>
+  <div class="surface">
+    <h2>Cost Ledger Breakdown (937 Calls · $0.3730 Total)</h2>
+    <p>Logged in <code>results/cost_ledger.jsonl</code> against the Hugging Face OpenAI-compatible router at temperature 0.</p>
+    <div class="role-row"><span class="mono">triage</span><div class="bar-track"><div class="bar-fill" style="width:91.7%;background:#38bdf8"></div></div><span class="mono">859</span></div><div class="role-row"><span class="mono">analyst</span><div class="bar-track"><div class="bar-fill" style="width:2.7%;background:#10b981"></div></div><span class="mono">25</span></div><div class="role-row"><span class="mono">blind_b</span><div class="bar-track"><div class="bar-fill" style="width:1.8%;background:#818cf8"></div></div><span class="mono">17</span></div><div class="role-row"><span class="mono">blind_a</span><div class="bar-track"><div class="bar-fill" style="width:1.7%;background:#a78bfa"></div></div><span class="mono">16</span></div><div class="role-row"><span class="mono">blind_c</span><div class="bar-track"><div class="bar-fill" style="width:1.7%;background:#f59e0b"></div></div><span class="mono">16</span></div><div class="role-row"><span class="mono">reference_implementer</span><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:#f43f5e"></div></div><span class="mono">3</span></div><div class="role-row"><span class="mono">spec_writer</span><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:#2dd4bf"></div></div><span class="mono">1</span></div>
   </div>
-  <p class="src">Stored floats: 0.08333333333333333 → 0.3888888888888889. Shown to three decimal places, as in README.md.</p>
-  <p>Round 1 blind pass rate 0.08333333333333333. First spec gap: <code>tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback</code>, label B, code <code>spec_gap</code>. <code>quote_in_spec</code> is false. Failed by blind_a, blind_b, and blind_c.</p>
-  <div class="callout">The runner must ensure that the group callback is executed before the subcommand, with <code>parent_args</code> applied to the group.</div>
-  <p>Round 1 observations on that test:</p>
-  <ul class="req">
-    <li>blind_a, Qwen/Qwen3-Coder-30B-A3B-Instruct: NameError: name 'Group' is not defined.</li>
-    <li>blind_b, Qwen/Qwen3-Coder-30B-A3B-Instruct: NameError: name 'Group' is not defined.</li>
-    <li>blind_c, deepseek-ai/DeepSeek-V3.2: UnboundLocalError: cannot access local variable 'Group' where it is not associated with a value.</li>
-  </ul>
-  <h2>Sentences inserted after R6</h2>
-  <p><code>spec_diffs</code> adds these four sentences to <code>instruction.md</code>. <code>test_diffs</code> is an empty string. Nothing in the hidden tests was relaxed.</p>
-  <pre class="diff"><span class="add">+ The runner must ensure that the group callback is executed before the subcommand, with `parent_args` applied to the group.</span>
-
-<span class="add">+ The subcommand's context must have `ctx.parent.command` pointing to the group and `ctx.info_name` set to the subcommand's registered name.</span>
-
-<span class="add">+ When `parent_args` is omitted, the group must be invoked with its default option values.</span>
-
-<span class="add">+ If `parent_args` is a string, it must be split using the same shell-like rules used for `args`.</span></pre>
-  <p>Round 2 hidden results: blind_a 1/12 (pass rate 0.08333333333333333), blind_b 1/12 (0.08333333333333333), blind_c 12/12 (1.0). The same first test still fails for blind_a.</p>
-  <h2>The other task that was actually fixed</h2>
-  <p><code>click-completion-without-space</code>, issue 1431: 2 spec gaps, 0 over-specified. Stored blind pass rate 0.027777777777777776 → 0.16666666666666666 (shown 0.028 → 0.167). <code>test_diffs</code> is empty. The added sentences require the bash and zsh scripts to include <code>compopt -o nospace</code> and <code>${type#nospace:}</code>, and the fish and PowerShell scripts to include <code>string match -q "nospace:*"</code>, <code>StartsWith('nospace:')</code>, and <code>Substring(8)</code>.</p>
-  <p class="ok">Six spec gaps fixed in total. The other three tasks fixed 0. Their stored rates stay 0.19047619047619047, 1.0, and 0.08333333333333333.</p>
-</section>
-
-<section class="panel" id="sec-variation" aria-labelledby="h-variation">
-  <p class="kicker">06 · Variation</p>
-  <h1 id="h-variation">Cross-task matrix. Off-diagonal cells are 0.0.</h1>
-  <p>Patch along the row, hidden tests down the column. Scores from <code>results/variation.json</code>. Diagonal target 1.0. Off-diagonal target 0.0. <code>off_diagonal_nonzero</code> is empty.</p>
-  <table class="matrix">
-    <thead>
-      <tr>
-        <th class="corner">Patch \ tests</th>
-        <th>2361<br>streams</th>
-        <th>2875<br>prompt</th>
-        <th>944<br>color</th>
-        <th>1431<br>nospace</th>
-        <th>831<br>parent</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th class="rowh">2361 streams</th>
-        <td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td>
-      </tr>
-      <tr>
-        <th class="rowh">2875 prompt</th>
-        <td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td>
-      </tr>
-      <tr>
-        <th class="rowh">944 color</th>
-        <td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td>
-      </tr>
-      <tr>
-        <th class="rowh">1431 nospace</th>
-        <td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td>
-      </tr>
-      <tr>
-        <th class="rowh">831 parent</th>
-        <td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="note">Six file-Jaccard pairs are 0.3333 and share only <code>src/click/core.py</code>. That overlap is a shared core.py edit, not the same feature. Function Jaccard max is 0.0909. Every cross-task off-diagonal cell is 0.0.</p>
-  <p class="src">File target was below 0.3. Those six pairs were left as they are. Function-overlap pairs at or above 0.3: 0. The 0.0909 pair is click-provide-public-api-for with click-color-exception-messages, intersecting only src/click/core.py:Context.__init__.</p>
-</section>
-
-<section class="panel" id="sec-limits" aria-labelledby="h-limits">
-  <p class="kicker">07 · Limits</p>
-  <h1 id="h-limits">What a judge should not have to infer.</h1>
-  <div class="strip">
-    <article>
-      <h2>Hand-written patches</h2>
-      <p>Instruction, test, and patch files that were written by hand are logged in <code>MANUAL_FIXES.md</code>, with the reason and the date. Clarity edits after tag v1-valid are logged there too. The tag was not moved.</p>
-    </article>
-    <article>
-      <h2>Replay checks the manifest</h2>
-      <p>Replay read 937 cache files, network_calls 0, api_keys_used false. <code>manifest_matches_tasks</code> is true. <code>cache_byte_match</code> is false: the cache does not hold the final task bytes. <code>results/manifest.json</code> is the sha256 of 55 files under <code>tasks/</code>.</p>
-    </article>
-    <article>
-      <h2>Host make passed</h2>
-      <p>Host <code>make</code> is the path that was checked. Harbor 0.25.0 lives in the project virtualenv. The optional Linux pipeline container does not share that virtualenv, and it was not the path that passed.</p>
-    </article>
+  <div class="hero-quote" style="margin-bottom:0">
+    5 real Click feature requests · 5 validated Harbor tasks · every hidden test checks only what the spec says.
   </div>
-  <p class="closeq">5 real feature requests, 5 validated Harbor tasks, every hidden test checks only what the spec says.</p>
 </section>
 
 </div>
 </main>
-<footer>← → or 1–7 move sections · click a task card · blind rates on cards are three decimal places · stored floats are in the open task</footer>
+
+<footer>
+  <span>Wishlist · Click 8.5.1 (cf19179e) · Harbor 0.25.0</span>
+  <span>Keys: ← → or 1–7 to navigate · All figures generated by python -m factory report</span>
+</footer>
+
 <script>
+const DATA = {"tasks": [{"task_id": "click-provide-public-api-for", "short": "streams", "title": "Context stdout/stderr overrides", "issue": "2361", "source": "https://github.com/pallets/click/issues/2361", "kind": "context_or_envvar", "module": "src/click/utils.py", "files": ["src/click/core.py", "src/click/utils.py"], "description": "Add context stdout and stderr overrides for click.echo.", "requirement_count": 7, "test_count": 14, "requirements": [{"id": "R1", "html": "A new context setting named <code>stdout<\/code> allows specifying a <code>TextIO<\/code> instance to use for output instead of the default stdout.", "type": "output"}, {"id": "R2", "html": "A new context setting named <code>stderr<\/code> allows specifying a <code>TextIO<\/code> instance to use for error output instead of the default stderr.", "type": "output"}, {"id": "R3", "html": "When either <code>stdout<\/code> or <code>stderr<\/code> is set in the context, all calls to <code>click.echo<\/code>, <code>click.secho<\/code>, and similar output functions use those streams instead of the system defaults.", "type": "interaction"}, {"id": "R4", "html": "If neither <code>stdout<\/code> nor <code>stderr<\/code> is set, <code>click.echo<\/code> keeps the stream selection it has today.", "type": "interaction"}, {"id": "R5", "html": "Setting a non-TextIO object as <code>stdout<\/code> or <code>stderr<\/code> raises a <code>TypeError<\/code> with message <code>&quot;stdout must be a TextIO instance&quot;<\/code> or <code>&quot;stderr must be a TextIO instance&quot;<\/code>.", "type": "validation"}, {"id": "R6", "html": "<code>click.echo(..., file=some_file)<\/code> writes to <code>some_file<\/code> even when the context has <code>stdout<\/code> or <code>stderr<\/code> set.", "type": "interaction"}, {"id": "R7", "html": "<code>click.echo(..., err=True)<\/code> writes to the context <code>stderr<\/code> when <code>file<\/code> is omitted and <code>stderr<\/code> is set. <code>click.secho<\/code> follows the same rules because it forwards <code>file<\/code> and <code>err<\/code> to <code>click.echo<\/code>.", "type": "interaction"}], "patch_added": 51, "patch_removed": 5, "patch_html": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..f0e9995 100644\n<span class=\"d-file\">--- a/src/click/core.py<\/span>\n<span class=\"d-file\">+++ b/src/click/core.py<\/span>\n<span class=\"d-hunk\">@@ -4,6 +4,7 @@ import collections.abc as cabc<\/span>\n import enum\n import errno\n import inspect\n<span class=\"d-add\">+import io<\/span>\n import os\n import sys\n import typing as t\n<span class=\"d-hunk\">@@ -336,6 +337,8 @@ class Context:<\/span>\n     auto_envvar_prefix: str | None\n     color: bool | None\n     show_default: bool | None\n<span class=\"d-add\">+    _stdout: t.TextIO | None<\/span>\n<span class=\"d-add\">+    _stderr: t.TextIO | None<\/span>\n     _close_callbacks: list[t.Callable[[], t.Any]]\n     _depth: int\n     _parameter_source: dict[str, ParameterSource]\n<span class=\"d-hunk\">@@ -506,6 +509,8 @@ class Context:<\/span>\n \n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n<span class=\"d-add\">+        self._stdout = None<\/span>\n<span class=\"d-add\">+        self._stderr = None<\/span>\n \n         self._close_callbacks = []\n         self._depth = 0\n<span class=\"d-hunk\">@@ -569,8 +574,37 @@ class Context:<\/span>\n \n         return exit_result\n \n<span class=\"d-add\">+    @staticmethod<\/span>\n<span class=\"d-add\">+    def _check_text_stream(name: str, value: t.TextIO | None) -&gt; None:<\/span>\n<span class=\"d-add\">+        if value is not None and not isinstance(value, io.TextIOBase):<\/span>\n<span class=\"d-add\">+            raise TypeError(f&quot;{name} must be a TextIO instance&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    @property<\/span>\n<span class=\"d-add\">+    def stdout(self) -&gt; t.TextIO | None:<\/span>\n<span class=\"d-add\">+        return self._stdout<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    @stdout.setter<\/span>\n<span class=\"d-add\">+    def stdout(self, value: t.TextIO | None) -&gt; None:<\/span>\n<span class=\"d-add\">+        self._check_text_stream(&quot;stdout&quot;, value)<\/span>\n<span class=\"d-add\">+        self._stdout = value<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    @property<\/span>\n<span class=\"d-add\">+    def stderr(self) -&gt; t.TextIO | None:<\/span>\n<span class=\"d-add\">+        return self._stderr<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    @stderr.setter<\/span>\n<span class=\"d-add\">+    def stderr(self, value: t.TextIO | None) -&gt; None:<\/span>\n<span class=\"d-add\">+        self._check_text_stream(&quot;stderr&quot;, value)<\/span>\n<span class=\"d-add\">+        self._stderr = value<\/span>\n<span class=\"d-add\">+<\/span>\n     @contextmanager\n<span class=\"d-del\">-    def scope(self, cleanup: bool = True) -&gt; cabc.Generator[Context]:<\/span>\n<span class=\"d-add\">+    def scope(<\/span>\n<span class=\"d-add\">+        self,<\/span>\n<span class=\"d-add\">+        cleanup: bool = True,<\/span>\n<span class=\"d-add\">+        *,<\/span>\n<span class=\"d-add\">+        stdout: t.TextIO | None = None,<\/span>\n<span class=\"d-add\">+        stderr: t.TextIO | None = None,<\/span>\n<span class=\"d-add\">+    ) -&gt; cabc.Generator[Context]:<\/span>\n         &quot;&quot;&quot;This helper method can be used with the context object to promote\n         it to the current thread local (see :func:`get_current_context`).\n         The default behavior of this is to invoke the cleanup functions which\n<span class=\"d-hunk\">@@ -598,6 +632,10 @@ class Context:<\/span>\n                         temporarily pushed in which case this can be disabled.\n                         Nested pushes automatically defer the cleanup.\n         &quot;&quot;&quot;\n<span class=\"d-add\">+        if stdout is not None:<\/span>\n<span class=\"d-add\">+            self.stdout = stdout<\/span>\n<span class=\"d-add\">+        if stderr is not None:<\/span>\n<span class=\"d-add\">+            self.stderr = stderr<\/span>\n         if not cleanup:\n             self._depth += 1\n         try:\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..efe8dad 100644\n<span class=\"d-file\">--- a/src/click/utils.py<\/span>\n<span class=\"d-file\">+++ b/src/click/utils.py<\/span>\n<span class=\"d-hunk\">@@ -285,10 +285,18 @@ def echo(<\/span>\n         Support colors on Windows if colorama is installed.\n     &quot;&quot;&quot;\n     if file is None:\n<span class=\"d-del\">-        if err:<\/span>\n<span class=\"d-del\">-            file = _default_text_stderr()<\/span>\n<span class=\"d-del\">-        else:<\/span>\n<span class=\"d-del\">-            file = _default_text_stdout()<\/span>\n<span class=\"d-add\">+        from .globals import get_current_context<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+        ctx = get_current_context(silent=True)<\/span>\n<span class=\"d-add\">+        if ctx is not None:<\/span>\n<span class=\"d-add\">+            override = ctx.stderr if err else ctx.stdout<\/span>\n<span class=\"d-add\">+            if override is not None:<\/span>\n<span class=\"d-add\">+                file = override<\/span>\n<span class=\"d-add\">+        if file is None:<\/span>\n<span class=\"d-add\">+            if err:<\/span>\n<span class=\"d-add\">+                file = _default_text_stderr()<\/span>\n<span class=\"d-add\">+            else:<\/span>\n<span class=\"d-add\">+                file = _default_text_stdout()<\/span>\n \n         # There are no standard streams attached to write to. For example,\n         # pythonw on Windows.", "gates": {"fail_summary": "14 failed in 0.02s", "pass_summary": "2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s", "upstream_main": "08b803cf", "upstream_detail": "14 of 14 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2361.", "repeats": 3}, "mutation": {"total": 26, "killed": 25, "survived": 0, "equivalent": 1, "kill_rate": 1.0, "killed_example": {"id": "m01", "operator": "revert_hunk", "file": "src/click/core.py", "description": "revert hunk 1 @@ -4,6 +4,7 @@ import collections.abc as cabc in src/click/core.py", "killing_test": "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo"}}, "clarity": {"before": 0.19047619047619047, "after": 0.19047619047619047, "spec_gaps_fixed": 0, "over_specified_fixed": 0, "rounds": [{"round": 1, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 4, "total": 14, "rate": 0.2857142857142857}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 4, "total": 14, "rate": 0.2857142857142857}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 0, "total": 14, "rate": 0.0}]}]}, "nop": [{"path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/result.json", "reward": "0.0667", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/result.json", "reward": "0.0", "n_errors": 0}], "oracle": [{"path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/result.json", "reward": "1.0", "n_errors": 0}]}, {"task_id": "click-customize-prompt-text", "short": "prompt", "title": "Custom prompt text builder", "issue": "2875", "source": "https://github.com/pallets/click/issues/2875", "kind": "prompt", "module": "src/click/termui.py", "files": ["src/click/core.py", "src/click/termui.py"], "description": "Add an opt-in builder for prompt and confirmation text.", "requirement_count": 7, "test_count": 15, "requirements": [{"id": "R1", "html": "When <code>prompt_builder<\/code> is passed to <code>click.prompt<\/code>, the text shown to the user is exactly the string the builder returns. Click does not append a suffix, a default, or a choice list after that string.", "type": "output"}, {"id": "R2", "html": "<code>click.prompt<\/code> calls the builder with six positional arguments, in this order: the prompt text, the prompt suffix, the <code>show_default<\/code> value, the <code>default<\/code> value, the <code>show_choices<\/code> value, and the <code>type<\/code>. The defaults are suffix <code>&quot;: &quot;<\/code>, <code>show_default=True<\/code>, <code>show_choices=True<\/code>, and <code>type=None<\/code>. A string passed as <code>show_default<\/code> is forwarded as that string, not as a formatted preview.", "type": "interaction"}, {"id": "R3", "html": "<code>@click.option(..., prompt=True, prompt_builder=fn)<\/code> and <code>click.Option(..., prompt_builder=fn)<\/code> use that builder when the option prompts. The text argument is the prompt text Click already uses for the option. With <code>prompt=True<\/code> and no custom prompt string, that text is the option name with underscores replaced by spaces and the first character capitalized (<code>color<\/code> becomes <code>Color<\/code>). The <code>type<\/code> argument is the option&#x27;s type object. The <code>show_choices<\/code> argument is the option&#x27;s <code>show_choices<\/code> value.", "type": "interaction"}, {"id": "R4", "html": "The builder is not called when the option value is given on the command line, and it is not called when the value comes from the option&#x27;s <code>envvar<\/code>.", "type": "interaction"}, {"id": "R5", "html": "If the builder returns anything other than a <code>str<\/code>, Click raises <code>TypeError<\/code> with the message <code>prompt_builder must return a string<\/code>. This holds for <code>click.prompt<\/code>, <code>click.confirm<\/code>, and an option prompt.", "type": "validation"}, {"id": "R6", "html": "<code>click.prompt(..., confirmation_prompt=True)<\/code> calls the builder a second time. That call&#x27;s text is <code>Repeat for confirmation<\/code>, its suffix is the same prompt suffix, <code>show_default<\/code> is <code>False<\/code>, <code>default<\/code> is <code>None<\/code>, <code>show_choices<\/code> is <code>True<\/code>, and <code>type<\/code> is <code>None<\/code>. When <code>confirmation_prompt<\/code> is a string, that string is the text of the second call.", "type": "interaction"}, {"id": "R7", "html": "<code>click.confirm(..., prompt_builder=fn)<\/code> calls the builder once before reading input. The <code>default<\/code> argument is <code>Y/n<\/code> when <code>default<\/code> is <code>True<\/code>, <code>y/N<\/code> when <code>default<\/code> is <code>False<\/code>, and <code>y/n<\/code> when <code>default<\/code> is <code>None<\/code>. The other arguments are the question text, the suffix (default <code>&quot;: &quot;<\/code>), the <code>show_default<\/code> flag (default <code>True<\/code>), <code>show_choices=True<\/code>, and <code>type=None<\/code>.", "type": "output"}], "patch_added": 34, "patch_removed": 5, "patch_html": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..2cfcedf 100644\n<span class=\"d-file\">--- a/src/click/core.py<\/span>\n<span class=\"d-file\">+++ b/src/click/core.py<\/span>\n<span class=\"d-hunk\">@@ -2964,6 +2964,7 @@ class Option(Parameter):<\/span>\n \n     prompt: str | None\n     confirmation_prompt: bool | str\n<span class=\"d-add\">+    prompt_builder: t.Callable[..., str] | None<\/span>\n     prompt_required: bool\n     hide_input: bool\n     hidden: bool\n<span class=\"d-hunk\">@@ -2999,6 +3000,7 @@ class Option(Parameter):<\/span>\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n<span class=\"d-add\">+        prompt_builder: t.Callable[..., str] | None = None,<\/span>\n         **attrs: t.Any,\n     ) -&gt; None:\n         super().__init__(\n<span class=\"d-hunk\">@@ -3024,6 +3026,7 @@ class Option(Parameter):<\/span>\n \n         self.prompt = prompt_text\n         self.confirmation_prompt = confirmation_prompt\n<span class=\"d-add\">+        self.prompt_builder = prompt_builder<\/span>\n         self.prompt_required = prompt_required\n         self.hide_input = hide_input\n         self.hidden = hidden\n<span class=\"d-hunk\">@@ -3531,7 +3534,7 @@ class Option(Parameter):<\/span>\n             # get [Y/n] or [y/N] depending on the truthy value of the default.\n             else:\n                 default = bool(default)\n<span class=\"d-del\">-            return confirm(self.prompt, default)<\/span>\n<span class=\"d-add\">+            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)<\/span>\n \n         # If show_default is given, provide this to `prompt` as well,\n         # otherwise we use `prompt`&#x27;s default behavior\n<span class=\"d-hunk\">@@ -3549,6 +3552,7 @@ class Option(Parameter):<\/span>\n             show_choices=self.show_choices,\n             confirmation_prompt=self.confirmation_prompt,\n             value_proc=lambda x: self.process_value(ctx, x),\n<span class=\"d-add\">+            prompt_builder=self.prompt_builder,<\/span>\n             **prompt_kwargs,\n         )\n \ndiff --git a/src/click/termui.py b/src/click/termui.py\nindex 8fe0085..0155efc 100644\n<span class=\"d-file\">--- a/src/click/termui.py<\/span>\n<span class=\"d-file\">+++ b/src/click/termui.py<\/span>\n<span class=\"d-hunk\">@@ -125,6 +125,24 @@ def _build_prompt(<\/span>\n     return f&quot;{prompt}{default_preview}{suffix}&quot;\n \n \n<span class=\"d-add\">+def _render_prompt(<\/span>\n<span class=\"d-add\">+    builder: t.Callable[..., str] | None,<\/span>\n<span class=\"d-add\">+    text: str,<\/span>\n<span class=\"d-add\">+    suffix: str,<\/span>\n<span class=\"d-add\">+    show_default: bool | str = False,<\/span>\n<span class=\"d-add\">+    default: object | None = None,<\/span>\n<span class=\"d-add\">+    show_choices: bool = True,<\/span>\n<span class=\"d-add\">+    type: object | None = None,<\/span>\n<span class=\"d-add\">+) -&gt; str:<\/span>\n<span class=\"d-add\">+    &quot;&quot;&quot;Use ``builder`` when the caller supplied one, otherwise the default prompt.&quot;&quot;&quot;<\/span>\n<span class=\"d-add\">+    if builder is None:<\/span>\n<span class=\"d-add\">+        return _build_prompt(text, suffix, show_default, default, show_choices, type)<\/span>\n<span class=\"d-add\">+    rendered = builder(text, suffix, show_default, default, show_choices, type)<\/span>\n<span class=\"d-add\">+    if not isinstance(rendered, str):<\/span>\n<span class=\"d-add\">+        raise TypeError(&quot;prompt_builder must return a string&quot;)<\/span>\n<span class=\"d-add\">+    return rendered<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+<\/span>\n def _format_default(default: V) -&gt; V | str:\n     if isinstance(default, (io.IOBase, _LazyFile)):\n         name = getattr(default, &quot;name&quot;, None)\n<span class=\"d-hunk\">@@ -176,6 +194,8 @@ def prompt(<\/span>\n     show_default: bool | str = True,\n     err: bool = False,\n     show_choices: bool = True,\n<span class=\"d-add\">+    *,<\/span>\n<span class=\"d-add\">+    prompt_builder: t.Callable[..., str] | None = None,<\/span>\n ) -&gt; V:\n     &quot;&quot;&quot;Prompts a user for input.  This is a convenience function that can\n     be used to prompt a user for input later.\n<span class=\"d-hunk\">@@ -247,15 +267,17 @@ def prompt(<\/span>\n     if value_proc is None:\n         value_proc = convert_type(type, default)\n \n<span class=\"d-del\">-    prompt = _build_prompt(<\/span>\n<span class=\"d-del\">-        text, prompt_suffix, show_default, default, show_choices, type<\/span>\n<span class=\"d-add\">+    prompt = _render_prompt(<\/span>\n<span class=\"d-add\">+        prompt_builder, text, prompt_suffix, show_default, default, show_choices, type<\/span>\n     )\n \n     if confirmation_prompt:\n         if confirmation_prompt is True:\n             confirmation_prompt = _(&quot;Repeat for confirmation&quot;)\n \n<span class=\"d-del\">-        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)<\/span>\n<span class=\"d-add\">+        confirmation_prompt = _render_prompt(<\/span>\n<span class=\"d-add\">+            prompt_builder, confirmation_prompt, prompt_suffix<\/span>\n<span class=\"d-add\">+        )<\/span>\n \n     while True:\n         while True:\n<span class=\"d-hunk\">@@ -293,6 +315,8 @@ def confirm(<\/span>\n     prompt_suffix: str = &quot;: &quot;,\n     show_default: bool = True,\n     err: bool = False,\n<span class=\"d-add\">+    *,<\/span>\n<span class=\"d-add\">+    prompt_builder: t.Callable[..., str] | None = None,<\/span>\n ) -&gt; bool:\n     &quot;&quot;&quot;Prompts for confirmation (yes/no question).\n \n<span class=\"d-hunk\">@@ -318,7 +342,8 @@ def confirm(<\/span>\n     .. versionadded:: 4.0\n         Added the ``err`` parameter.\n     &quot;&quot;&quot;\n<span class=\"d-del\">-    prompt = _build_prompt(<\/span>\n<span class=\"d-add\">+    prompt = _render_prompt(<\/span>\n<span class=\"d-add\">+        prompt_builder,<\/span>\n         text,\n         prompt_suffix,\n         show_default,", "gates": {"fail_summary": "15 failed in 0.04s", "pass_summary": "2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s", "upstream_main": "08b803cf", "upstream_detail": "15 of 15 feature tests failed on 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2875.", "repeats": 3}, "mutation": {"total": 20, "killed": 18, "survived": 1, "equivalent": 1, "kill_rate": 0.9474, "killed_example": {"id": "m02", "operator": "revert_hunk", "file": "src/click/core.py", "description": "revert hunk 2 @@ -2999,6 +3000,7 @@ class Option(Parameter): in src/click/core.py", "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt"}}, "clarity": {"before": 1.0, "after": 1.0, "spec_gaps_fixed": 0, "over_specified_fixed": 0, "rounds": [{"round": 1, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 15, "total": 15, "rate": 1.0}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 15, "total": 15, "rate": 1.0}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 15, "total": 15, "rate": 1.0}]}]}, "nop": [{"path": "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/result.json", "reward": "0.0", "n_errors": 0}], "oracle": [{"path": "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/result.json", "reward": "1.0", "n_errors": 0}]}, {"task_id": "click-color-exception-messages", "short": "color", "title": "Colored exception prefix", "issue": "944", "source": "https://github.com/pallets/click/issues/944", "kind": "help_formatting", "module": "src/click/exceptions.py", "files": ["src/click/core.py", "src/click/exceptions.py"], "description": "Add an opt-in red prefix for Click exception messages.", "requirement_count": 6, "test_count": 12, "requirements": [{"id": "R1", "html": "<code>Context(color_errors=True)<\/code> and <code>context_settings={&quot;color_errors&quot;: True}<\/code> on <code>click.command<\/code> or <code>click.group<\/code> make <code>ClickException.show<\/code> style only the <code>Error:<\/code> prefix in red. The styled prefix is exactly <code>\\033[31mError:\\033[0m<\/code>. The space and the message that follow that prefix are not styled. A <code>ClickException(&quot;boom&quot;)<\/code> raised from such a command, invoked with <code>CliRunner<\/code> <code>color=True<\/code>, exits 1 and prints <code>\\033[31mError:\\033[0m boom<\/code> followed by a newline. A message that itself contains <code>Error:<\/code> is not styled a second time: <code>ClickException(&quot;Error: already&quot;)<\/code> prints <code>\\033[31mError:\\033[0m Error: already<\/code>.", "type": "output"}, {"id": "R2", "html": "<code>color_errors=False<\/code> and an omitted <code>color_errors<\/code> leave the error line unstyled. A new <code>Context<\/code> reports <code>color_errors is False<\/code>. With <code>color_errors=False<\/code> and <code>CliRunner<\/code> <code>color=True<\/code>, <code>ClickException(&quot;boom&quot;)<\/code> still prints <code>Error: boom<\/code> and the output contains no <code>\\033<\/code>.", "type": "output"}, {"id": "R3", "html": "<code>UsageError<\/code>, including a missing required option and a bad parameter, uses the same prefix rule. The usage line and the <code>Try &#x27;...&#x27; for help.<\/code> hint are not styled. For a command named <code>cli<\/code> with a required <code>--name<\/code> option, <code>color_errors=True<\/code>, and <code>CliRunner<\/code> <code>color=True<\/code>, the exit code is 2, the output contains <code>Usage: cli [OPTIONS]<\/code> and <code>Try &#x27;cli --help&#x27; for help.<\/code>, the text before the styled prefix contains no <code>\\033<\/code>, and the error line is <code>\\033[31mError:\\033[0m Missing option &#x27;--name&#x27;.<\/code>. For <code>--count<\/code> of type <code>int<\/code> given the value <code>nope<\/code>, the error line is <code>\\033[31mError:\\033[0m Invalid value for &#x27;--count&#x27;: &#x27;nope&#x27; is not a valid integer.<\/code>.", "type": "output"}, {"id": "R4", "html": "The prefix rule keeps working with the existing <code>show_envvar<\/code> hint and with the runner&#x27;s <code>color<\/code> flag. A required <code>--foo<\/code> option with <code>envvar=&quot;bar&quot;<\/code> and <code>show_envvar=True<\/code>, under <code>color_errors=True<\/code> and runner <code>color=True<\/code>, ends with <code>\\033[31mError:\\033[0m Missing option &#x27;--foo&#x27; (env var: &#x27;bar&#x27;).<\/code> and a newline. The same command with runner <code>color=False<\/code> prints <code>Error: Missing option &#x27;--foo&#x27; (env var: &#x27;bar&#x27;).<\/code> and the output contains no <code>\\033<\/code>.", "type": "interaction"}, {"id": "R5", "html": "A child context inherits <code>color_errors<\/code> from its parent when the child does not set it. A group with <code>color_errors=True<\/code> and a subcommand that raises <code>ClickException(&quot;boom&quot;)<\/code> prints the red prefix when the group is invoked as <code>sub<\/code> with runner <code>color=True<\/code>. <code>color_errors=False<\/code> on that subcommand overrides the group: the same invocation prints <code>Error: boom<\/code> and contains no <code>\\033<\/code>.", "type": "interaction"}, {"id": "R6", "html": "A value that is not a bool, including the string <code>yes<\/code> and the integer <code>1<\/code>, raises <code>TypeError<\/code> with the message <code>color_errors must be a boolean<\/code>. This happens when constructing <code>Context<\/code> and when a command&#x27;s <code>context_settings<\/code> is applied. <code>CliRunner.invoke<\/code> records that <code>TypeError<\/code> on <code>Result.exception<\/code>, does not print an <code>Error:<\/code> line, and uses exit code 1.", "type": "validation"}], "patch_added": 52, "patch_removed": 2, "patch_html": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..08e8b1c 100644\n<span class=\"d-file\">--- a/src/click/core.py<\/span>\n<span class=\"d-file\">+++ b/src/click/core.py<\/span>\n<span class=\"d-hunk\">@@ -276,6 +276,11 @@ class Context:<\/span>\n                   codes are used in texts that Click prints which is by\n                   default not the case.  This for instance would affect\n                   help output.\n<span class=\"d-add\">+    :param color_errors: when true, Click styles the ``Error:`` prefix of<\/span>\n<span class=\"d-add\">+        exception messages in red. The message text, the usage line, and<\/span>\n<span class=\"d-add\">+        the help hint stay unstyled. ``None`` inherits the parent context<\/span>\n<span class=\"d-add\">+        and otherwise means false. A non-boolean value raises<\/span>\n<span class=\"d-add\">+        ``TypeError``.<\/span>\n     :param show_default: Show the default value for commands. If this\n         value is not set, it defaults to the value from the parent\n         context. ``Command.show_default`` overrides this default for the\n<span class=\"d-hunk\">@@ -335,6 +340,7 @@ class Context:<\/span>\n     resilient_parsing: bool\n     auto_envvar_prefix: str | None\n     color: bool | None\n<span class=\"d-add\">+    color_errors: bool<\/span>\n     show_default: bool | None\n     _close_callbacks: list[t.Callable[[], t.Any]]\n     _depth: int\n<span class=\"d-hunk\">@@ -360,6 +366,7 @@ class Context:<\/span>\n         token_normalize_func: t.Callable[[str], str] | None = None,\n         color: bool | None = None,\n         show_default: bool | None = None,\n<span class=\"d-add\">+        color_errors: bool | None = None,<\/span>\n     ) -&gt; None:\n         #: the parent context or `None` if none exists.\n         self.parent = parent\n<span class=\"d-hunk\">@@ -501,6 +508,18 @@ class Context:<\/span>\n         #: Controls if styling output is wanted or not.\n         self.color = color\n \n<span class=\"d-add\">+        if color_errors is None and parent is not None:<\/span>\n<span class=\"d-add\">+            color_errors = parent.color_errors<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+        if color_errors is None:<\/span>\n<span class=\"d-add\">+            color_errors = False<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+        if not isinstance(color_errors, bool):<\/span>\n<span class=\"d-add\">+            raise TypeError(&quot;color_errors must be a boolean&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+        #: When true, the ``Error:`` prefix of shown exceptions is red.<\/span>\n<span class=\"d-add\">+        self.color_errors = color_errors<\/span>\n<span class=\"d-add\">+<\/span>\n         if show_default is None and parent is not None:\n             show_default = parent.show_default\n \ndiff --git a/src/click/exceptions.py b/src/click/exceptions.py\nindex 6272c38..bf1a675 100644\n<span class=\"d-file\">--- a/src/click/exceptions.py<\/span>\n<span class=\"d-file\">+++ b/src/click/exceptions.py<\/span>\n<span class=\"d-hunk\">@@ -6,6 +6,7 @@ from gettext import gettext as _<\/span>\n from gettext import ngettext\n \n from ._compat import get_text_stderr\n<span class=\"d-add\">+from .globals import get_current_context<\/span>\n from .globals import resolve_color_default\n from .utils import echo\n from .utils import format_filename\n<span class=\"d-hunk\">@@ -23,6 +24,25 @@ def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -&gt; str | None<\/span>\n     return param_hint\n \n \n<span class=\"d-add\">+def _color_error_line(line: str, color_errors: bool) -&gt; str:<\/span>\n<span class=\"d-add\">+    &quot;&quot;&quot;Style only the ``Error:`` prefix when ``color_errors`` is set.<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    The remainder of the line, including the space after the colon, is<\/span>\n<span class=\"d-add\">+    left unchanged. A translated prefix that does not start the line is<\/span>\n<span class=\"d-add\">+    left unchanged too.<\/span>\n<span class=\"d-add\">+    &quot;&quot;&quot;<\/span>\n<span class=\"d-add\">+    if not color_errors:<\/span>\n<span class=\"d-add\">+        return line<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    prefix = _(&quot;Error:&quot;)<\/span>\n<span class=\"d-add\">+    if not line.startswith(prefix):<\/span>\n<span class=\"d-add\">+        return line<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    from .termui import style<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    return style(prefix, fg=&quot;red&quot;) + line[len(prefix) :]<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+<\/span>\n def _format_possibilities(possibilities: list[str]) -&gt; str:\n     possibility_str = &quot;, &quot;.join(repr(p) for p in sorted(possibilities))\n     return ngettext(\n<span class=\"d-hunk\">@@ -40,12 +60,15 @@ class ClickException(Exception):<\/span>\n \n     show_color: t.Final[bool | None]\n     message: t.Final[str]\n<span class=\"d-add\">+    color_errors: bool<\/span>\n \n     def __init__(self, message: str) -&gt; None:\n         super().__init__(message)\n         # The context will be removed by the time we print the message, so cache\n         # the color settings here to be used later on (in `show`)\n         self.show_color = resolve_color_default()\n<span class=\"d-add\">+        current = get_current_context(silent=True)<\/span>\n<span class=\"d-add\">+        self.color_errors = current.color_errors if current is not None else False<\/span>\n         self.message = message\n \n     def format_message(self) -&gt; str:\n<span class=\"d-hunk\">@@ -59,7 +82,10 @@ class ClickException(Exception):<\/span>\n             file = get_text_stderr()\n \n         echo(\n<span class=\"d-del\">-            _(&quot;Error: {message}&quot;).format(message=self.format_message()),<\/span>\n<span class=\"d-add\">+            _color_error_line(<\/span>\n<span class=\"d-add\">+                _(&quot;Error: {message}&quot;).format(message=self.format_message()),<\/span>\n<span class=\"d-add\">+                self.color_errors,<\/span>\n<span class=\"d-add\">+            ),<\/span>\n             file=file,\n             color=self.show_color,\n         )\n<span class=\"d-hunk\">@@ -83,6 +109,8 @@ class UsageError(ClickException):<\/span>\n         super().__init__(message)\n         self.ctx = ctx\n         self.cmd = self.ctx.command if self.ctx else None\n<span class=\"d-add\">+        if ctx is not None:<\/span>\n<span class=\"d-add\">+            self.color_errors = ctx.color_errors<\/span>\n \n     def show(self, file: t.IO[t.Any] | None = None) -&gt; None:\n         if file is None:\n<span class=\"d-hunk\">@@ -105,7 +133,10 @@ class UsageError(ClickException):<\/span>\n             color = self.ctx.color\n             echo(f&quot;{self.ctx.get_usage()}\\n{hint}&quot;, file=file, color=color)\n         echo(\n<span class=\"d-del\">-            _(&quot;Error: {message}&quot;).format(message=self.format_message()),<\/span>\n<span class=\"d-add\">+            _color_error_line(<\/span>\n<span class=\"d-add\">+                _(&quot;Error: {message}&quot;).format(message=self.format_message()),<\/span>\n<span class=\"d-add\">+                self.color_errors,<\/span>\n<span class=\"d-add\">+            ),<\/span>\n             file=file,\n             color=color,\n         )", "gates": {"fail_summary": "12 failed in 0.04s", "pass_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.66s", "upstream_main": "08b803cf", "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned pallets/click#1146, whose title and body do not mention 944.", "repeats": 3}, "mutation": {"total": 29, "killed": 24, "survived": 3, "equivalent": 2, "kill_rate": 0.8889, "killed_example": {"id": "m03", "operator": "revert_hunk", "file": "src/click/core.py", "description": "revert hunk 3 @@ -360,6 +366,7 @@ class Context: in src/click/core.py", "killing_test": "tests/test_color_errors.py::test_r1_click_exception_styles_error_prefix"}}, "clarity": {"before": 0.08333333333333333, "after": 0.08333333333333333, "spec_gaps_fixed": 0, "over_specified_fixed": 0, "rounds": [{"round": 1, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 3, "total": 12, "rate": 0.25}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 0, "total": 12, "rate": 0.0}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 0, "total": 12, "rate": 0.0}]}]}, "nop": [{"path": "results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/result.json", "reward": "0.0", "n_errors": 0}], "oracle": [{"path": "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/result.json", "reward": "1.0", "n_errors": 0}]}, {"task_id": "click-completion-without-space", "short": "nospace", "title": "Completion without trailing space", "issue": "1431", "source": "https://github.com/pallets/click/issues/1431", "kind": "shell_completion", "module": "src/click/shell_completion.py", "files": ["src/click/core.py", "src/click/shell_completion.py"], "description": "Let completion suggestions opt out of a trailing space.", "requirement_count": 6, "test_count": 12, "requirements": [{"id": "R1", "html": "<code>CompletionItem<\/code> takes a keyword-only <code>add_space<\/code> argument that defaults to <code>True<\/code>. <code>CompletionItem(&quot;notes&quot;).add_space<\/code> is <code>True<\/code>, and the four built-in formatters keep today&#x27;s text: bash <code>plain,notes<\/code>, zsh <code>plain\\nnotes\\n_<\/code>, fish <code>plain,notes<\/code>, and PowerShell <code>plain\\nnotes\\n_<\/code>. <code>add_space=False<\/code> prefixes the type with <code>nospace:<\/code>. <code>CompletionItem(&quot;src&quot;, type=&quot;file&quot;, add_space=False)<\/code> formats as bash <code>nospace:file,src<\/code>, zsh <code>nospace:file\\nsrc\\n_<\/code>, fish <code>nospace:file,src<\/code>, and PowerShell <code>nospace:file\\nsrc\\n_<\/code>.", "type": "output"}, {"id": "R2", "html": "<code>click.option<\/code> and <code>click.Option<\/code> take <code>complete_add_space<\/code>, defaulting to <code>True<\/code>. When Click completes that option&#x27;s own flag names, the <code>CompletionItem<\/code> uses this flag. A command with <code>--json<\/code> (<code>is_flag=True<\/code>, <code>complete_add_space=False<\/code>, help <code>emit json<\/code>) and <code>--yaml<\/code> (<code>is_flag=True<\/code>), completed for bash with <code>COMP_WORDS=&quot;cli --j&quot;<\/code> and <code>COMP_CWORD=&quot;1&quot;<\/code>, prints <code>nospace:plain,--json<\/code> and a newline. The same setup for <code>--yaml<\/code> with <code>complete_add_space=True<\/code>, <code>COMP_WORDS=&quot;cli --y&quot;<\/code>, prints <code>plain,--yaml<\/code> and a newline. The option&#x27;s <code>complete_add_space<\/code> attribute is that boolean.", "type": "output"}, {"id": "R3", "html": "Strings returned from an option&#x27;s <code>shell_complete<\/code> function become <code>CompletionItem<\/code> values that use the option&#x27;s <code>complete_add_space<\/code>. <code>CompletionItem<\/code> objects returned from that function keep the <code>add_space<\/code> they were given, even when it disagrees with the option. For <code>--color<\/code> with <code>complete_add_space=False<\/code> whose function returns the strings <code>red<\/code> and <code>blue<\/code>, bash completion with <code>COMP_WORDS=&quot;cli --color&quot;<\/code> and <code>COMP_CWORD=&quot;2&quot;<\/code> prints <code>nospace:plain,red\\nnospace:plain,blue\\n<\/code>. If that function instead returns <code>CompletionItem(&quot;red&quot;, add_space=True)<\/code> and <code>CompletionItem(&quot;blue&quot;, help=&quot;the sea&quot;, add_space=False)<\/code>, zsh completion prints <code>plain\\nred\\n_\\nnospace:plain\\nblue\\nthe sea\\n<\/code>.", "type": "interaction"}, {"id": "R4", "html": "Help text stays attached when space is suppressed. <code>CompletionItem(&quot;notes&quot;, help=&quot;first\\nsecond\\tthird&quot;, add_space=False)<\/code> formats as fish <code>nospace:plain,notes\\tfirst\\\\nsecond third<\/code>, zsh <code>nospace:plain\\nnotes\\nfirst\\nsecond\\tthird<\/code>, and PowerShell <code>nospace:plain\\nnotes\\nfirst second\\tthird<\/code>. A hidden option is still omitted. An option with <code>multiple=True<\/code> is still offered after it has already been used, and it still honors <code>complete_add_space<\/code>. For a command with <code>--tag<\/code> (<code>multiple=True<\/code>, <code>complete_add_space=False<\/code>, help <code>a tag<\/code>) and a hidden <code>--secret<\/code> (<code>complete_add_space=False<\/code>), zsh completion of <code>COMP_WORDS=&quot;cli --tag red --&quot;<\/code> and <code>COMP_CWORD=&quot;3&quot;<\/code> prints <code>nospace:plain\\n--tag\\na tag\\nplain\\n--help\\nShow this message and exit.\\n<\/code> and does not mention <code>--secret<\/code>. The default help option stays <code>plain<\/code>.", "type": "interaction"}, {"id": "R5", "html": "The installed completion scripts recognize the prefix. Bash source contains <code>compopt -o nospace<\/code> and <code>${type#nospace:}<\/code>. Zsh source contains <code>compadd -S &#x27;&#x27;<\/code> and <code>${type#nospace:}<\/code>. Fish source contains <code>string match -q &quot;nospace:*&quot;<\/code>. PowerShell source contains <code>StartsWith(&#x27;nospace:&#x27;)<\/code> and <code>Substring(8)<\/code>. Suggestions that do not opt out keep the historical type token, so existing completion output is unchanged.", "type": "parsing"}, {"id": "R6", "html": "A non-boolean <code>add_space<\/code> raises <code>TypeError<\/code> with the message <code>add_space must be a boolean<\/code>. This includes the string <code>no<\/code> and the integer <code>1<\/code>. A non-boolean <code>complete_add_space<\/code> raises <code>TypeError<\/code> with the message <code>complete_add_space must be a boolean<\/code>, both from <code>click.Option([...], complete_add_space=&quot;no&quot;)<\/code> and from <code>@click.option(&quot;--json&quot;, complete_add_space=1)<\/code>.", "type": "validation"}, {"id": "Clarification", "html": "The installed completion scripts for bash and zsh must include <code>compopt -o nospace<\/code> and <code>${type#nospace:}<\/code> in their source output.", "type": "clarification"}, {"id": "Clarification", "html": "The installed completion scripts for fish and PowerShell must include <code>string match -q &quot;nospace:*&quot;<\/code>, <code>StartsWith(&#x27;nospace:&#x27;)<\/code>, and <code>Substring(8)<\/code> in their source output.", "type": "clarification"}], "patch_added": 72, "patch_removed": 9, "patch_html": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..8209a11 100644\n<span class=\"d-file\">--- a/src/click/core.py<\/span>\n<span class=\"d-file\">+++ b/src/click/core.py<\/span>\n<span class=\"d-hunk\">@@ -1443,7 +1443,9 @@ class Command:<\/span>\n                     continue\n \n                 results.extend(\n<span class=\"d-del\">-                    CompletionItem(name, help=param.help)<\/span>\n<span class=\"d-add\">+                    CompletionItem(<\/span>\n<span class=\"d-add\">+                        name, help=param.help, add_space=param.complete_add_space<\/span>\n<span class=\"d-add\">+                    )<\/span>\n                     for name in [*param.opts, *param.secondary_opts]\n                     if name.startswith(incomplete)\n                 )\n<span class=\"d-hunk\">@@ -2881,7 +2883,8 @@ class Parameter(ABC):<\/span>\n             if results and isinstance(results[0], str):\n                 from click.shell_completion import CompletionItem\n \n<span class=\"d-del\">-                results = [CompletionItem(c) for c in results]<\/span>\n<span class=\"d-add\">+                add_space = getattr(self, &quot;complete_add_space&quot;, True)<\/span>\n<span class=\"d-add\">+                results = [CompletionItem(c, add_space=add_space) for c in results]<\/span>\n \n             return t.cast(&quot;list[CompletionItem]&quot;, results)\n \n<span class=\"d-hunk\">@@ -2932,6 +2935,9 @@ class Option(Parameter):<\/span>\n                                context.\n     :param help: the help string.\n     :param hidden: hide this option from help outputs.\n<span class=\"d-add\">+    :param complete_add_space: when false, completions for this option&#x27;s<\/span>\n<span class=\"d-add\">+        names and for string values from its ``shell_complete`` function<\/span>\n<span class=\"d-add\">+        ask the shell not to append a space. Defaults to true.<\/span>\n     :param attrs: Other command arguments described in :class:`Parameter`.\n \n     .. versionchanged:: 8.4.0\n<span class=\"d-hunk\">@@ -2999,8 +3005,12 @@ class Option(Parameter):<\/span>\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n<span class=\"d-add\">+        complete_add_space: bool = True,<\/span>\n         **attrs: t.Any,\n     ) -&gt; None:\n<span class=\"d-add\">+        if not isinstance(complete_add_space, bool):<\/span>\n<span class=\"d-add\">+            raise TypeError(&quot;complete_add_space must be a boolean&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n         super().__init__(\n             param_decls,\n             type=type,\n<span class=\"d-hunk\">@@ -3053,6 +3063,7 @@ class Option(Parameter):<\/span>\n         self.show_default = show_default\n         self.show_choices = show_choices\n         self.show_envvar = show_envvar\n<span class=\"d-add\">+        self.complete_add_space = complete_add_space<\/span>\n \n         # Phase 5: validate. Raises on illegal kwarg combinations.\n         self._validate(prompt, deprecated)\ndiff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..12ae8a4 100644\n<span class=\"d-file\">--- a/src/click/shell_completion.py<\/span>\n<span class=\"d-file\">+++ b/src/click/shell_completion.py<\/span>\n<span class=\"d-hunk\">@@ -78,29 +78,45 @@ class CompletionItem(t.Generic[_ValueT_co]):<\/span>\n     :param type: Tells the shell script to provide special completion\n         support for the type. Click uses ``&quot;dir&quot;`` and ``&quot;file&quot;``.\n     :param help: String shown next to the value if supported.\n<span class=\"d-add\">+    :param add_space: When false, shell completion should not append a<\/span>\n<span class=\"d-add\">+        space after this suggestion. The formatted type is prefixed with<\/span>\n<span class=\"d-add\">+        ``nospace:``. Defaults to true, which keeps the historical format.<\/span>\n     :param kwargs: Arbitrary metadata. The built-in implementations\n         don&#x27;t use this, but custom type completions paired with custom\n         shell support could use it.\n     &quot;&quot;&quot;\n \n<span class=\"d-del\">-    __slots__ = (&quot;value&quot;, &quot;type&quot;, &quot;help&quot;, &quot;_info&quot;)<\/span>\n<span class=\"d-add\">+    __slots__ = (&quot;value&quot;, &quot;type&quot;, &quot;help&quot;, &quot;add_space&quot;, &quot;_info&quot;)<\/span>\n \n     def __init__(\n         self,\n         value: _ValueT_co,\n         type: str = &quot;plain&quot;,\n         help: str | None = None,\n<span class=\"d-add\">+        *,<\/span>\n<span class=\"d-add\">+        add_space: bool = True,<\/span>\n         **kwargs: t.Any,\n     ) -&gt; None:\n<span class=\"d-add\">+        if not isinstance(add_space, bool):<\/span>\n<span class=\"d-add\">+            raise TypeError(&quot;add_space must be a boolean&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n         self.value: _ValueT_co = value\n         self.type: str = type\n         self.help: str | None = help\n<span class=\"d-add\">+        self.add_space: bool = add_space<\/span>\n         self._info = kwargs\n \n     def __getattr__(self, name: str) -&gt; t.Any:\n         return self._info.get(name)\n \n \n<span class=\"d-add\">+def _completion_type(item: CompletionItem[t.Any]) -&gt; str:<\/span>\n<span class=\"d-add\">+    &quot;&quot;&quot;Return the type token shells read, with a nospace prefix when asked.&quot;&quot;&quot;<\/span>\n<span class=\"d-add\">+    if item.add_space:<\/span>\n<span class=\"d-add\">+        return item.type<\/span>\n<span class=\"d-add\">+    return f&quot;nospace:{item.type}&quot;<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+<\/span>\n # Only Bash &gt;= 4.4 has the nosort option.\n _SOURCE_BASH = &quot;&quot;&quot;\\\n %(complete_func)s() {\n<span class=\"d-hunk\">@@ -113,6 +129,11 @@ _SOURCE_BASH = &quot;&quot;&quot;\\<\/span>\n     for completion in $response; do\n         IFS=&#x27;,&#x27; read type value &lt;&lt;&lt; &quot;$completion&quot;\n \n<span class=\"d-add\">+        if [[ $type == nospace:* ]]; then<\/span>\n<span class=\"d-add\">+            compopt -o nospace<\/span>\n<span class=\"d-add\">+            type=${type#nospace:}<\/span>\n<span class=\"d-add\">+        fi<\/span>\n<span class=\"d-add\">+<\/span>\n         if [[ $type == &#x27;dir&#x27; ]]; then\n             COMPREPLY=()\n             compopt -o dirnames\n<span class=\"d-hunk\">@@ -145,6 +166,8 @@ _SOURCE_ZSH = &quot;&quot;&quot;\\<\/span>\n %(complete_func)s() {\n     local -a completions\n     local -a completions_with_descriptions\n<span class=\"d-add\">+    local -a completions_nospace<\/span>\n<span class=\"d-add\">+    local -a completions_nospace_described<\/span>\n     local -a response\n     (( ! $+commands[%(prog_name)s] )) &amp;&amp; return 1\n \n<span class=\"d-hunk\">@@ -152,9 +175,20 @@ _SOURCE_ZSH = &quot;&quot;&quot;\\<\/span>\n %(complete_var)s=zsh_complete %(prog_name)s)}&quot;)\n \n     for type key descr in ${response}; do\n<span class=\"d-add\">+        nospace=0<\/span>\n<span class=\"d-add\">+        if [[ &quot;$type&quot; == nospace:* ]]; then<\/span>\n<span class=\"d-add\">+            nospace=1<\/span>\n<span class=\"d-add\">+            type=&quot;${type#nospace:}&quot;<\/span>\n<span class=\"d-add\">+        fi<\/span>\n         if [[ &quot;$type&quot; == &quot;plain&quot; ]]; then\n             if [[ &quot;$descr&quot; == &quot;_&quot; ]]; then\n<span class=\"d-del\">-                completions+=(&quot;$key&quot;)<\/span>\n<span class=\"d-add\">+                if (( nospace )); then<\/span>\n<span class=\"d-add\">+                    completions_nospace+=(&quot;$key&quot;)<\/span>\n<span class=\"d-add\">+                else<\/span>\n<span class=\"d-add\">+                    completions+=(&quot;$key&quot;)<\/span>\n<span class=\"d-add\">+                fi<\/span>\n<span class=\"d-add\">+            elif (( nospace )); then<\/span>\n<span class=\"d-add\">+                completions_nospace_described+=(&quot;$key&quot;:&quot;$descr&quot;)<\/span>\n             else\n                 completions_with_descriptions+=(&quot;$key&quot;:&quot;$descr&quot;)\n             fi\n<span class=\"d-hunk\">@@ -169,9 +203,17 @@ _SOURCE_ZSH = &quot;&quot;&quot;\\<\/span>\n         _describe -V unsorted completions_with_descriptions -U\n     fi\n \n<span class=\"d-add\">+    if [ -n &quot;$completions_nospace_described&quot; ]; then<\/span>\n<span class=\"d-add\">+        _describe -S &#x27;&#x27; -V unsorted completions_nospace_described -U<\/span>\n<span class=\"d-add\">+    fi<\/span>\n<span class=\"d-add\">+<\/span>\n     if [ -n &quot;$completions&quot; ]; then\n         compadd -U -V unsorted -a completions\n     fi\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+    if [ -n &quot;$completions_nospace&quot; ]; then<\/span>\n<span class=\"d-add\">+        compadd -S &#x27;&#x27; -U -V unsorted -a completions_nospace<\/span>\n<span class=\"d-add\">+    fi<\/span>\n }\n \n if [[ $zsh_eval_context[-1] == loadautofunc ]]; then\n<span class=\"d-hunk\">@@ -197,6 +239,15 @@ COMP_CWORD=(commandline -t) %(prog_name)s);<\/span>\n             __fish_complete_path $metadata[2];\n         else if test $metadata[1] = &quot;plain&quot;;\n             echo $metadata[2];\n<span class=\"d-add\">+        else if string match -q &quot;nospace:*&quot; -- $metadata[1];<\/span>\n<span class=\"d-add\">+            set -l kind (string replace -r &quot;^nospace:&quot; &quot;&quot; -- $metadata[1]);<\/span>\n<span class=\"d-add\">+            if test &quot;$kind&quot; = &quot;plain&quot;;<\/span>\n<span class=\"d-add\">+                echo $metadata[2];<\/span>\n<span class=\"d-add\">+            else if test &quot;$kind&quot; = &quot;dir&quot;;<\/span>\n<span class=\"d-add\">+                __fish_complete_directories $metadata[2];<\/span>\n<span class=\"d-add\">+            else if test &quot;$kind&quot; = &quot;file&quot;;<\/span>\n<span class=\"d-add\">+                __fish_complete_path $metadata[2];<\/span>\n<span class=\"d-add\">+            end;<\/span>\n         end;\n     end;\n end;\n<span class=\"d-hunk\">@@ -243,6 +294,7 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {<\/span>\n         $value = $lines[$i + 1]\n         $descr = $lines[$i + 2]\n         if (-not $type) { continue }\n<span class=\"d-add\">+        if ($type.StartsWith(&#x27;nospace:&#x27;)) { $type = $type.Substring(8) }<\/span>\n \n         if ($type -eq &#x27;plain&#x27;) {\n             $tip = if ($descr -and $descr -ne &#x27;_&#x27;) { $descr } else { $value }\n<span class=\"d-hunk\">@@ -441,7 +493,7 @@ class BashComplete(ShellComplete):<\/span>\n         return args, incomplete\n \n     def format_completion(self, item: CompletionItem[t.Any]) -&gt; str:\n<span class=\"d-del\">-        return f&quot;{item.type},{item.value}&quot;<\/span>\n<span class=\"d-add\">+        return f&quot;{_completion_type(item)},{item.value}&quot;<\/span>\n \n \n class ZshComplete(ShellComplete):\n<span class=\"d-hunk\">@@ -473,7 +525,7 @@ class ZshComplete(ShellComplete):<\/span>\n         # (The zsh completion script is potentially widely deployed, and thus harder to\n         # fix than this method.)\n         value = item.value.replace(&quot;:&quot;, r&quot;\\:&quot;) if help_ != &quot;_&quot; else item.value\n<span class=\"d-del\">-        return f&quot;{item.type}\\n{value}\\n{help_}&quot;<\/span>\n<span class=\"d-add\">+        return f&quot;{_completion_type(item)}\\n{value}\\n{help_}&quot;<\/span>\n \n \n class FishComplete(ShellComplete):\n<span class=\"d-hunk\">@@ -508,9 +560,9 @@ class FishComplete(ShellComplete):<\/span>\n         # character followed by the argument description.\n         if item.help:\n             help_ = item.help.replace(&quot;\\n&quot;, &quot;\\\\n&quot;).replace(&quot;\\t&quot;, &quot; &quot;)\n<span class=\"d-del\">-            return f&quot;{item.type},{item.value}\\t{help_}&quot;<\/span>\n<span class=\"d-add\">+            return f&quot;{_completion_type(item)},{item.value}\\t{help_}&quot;<\/span>\n \n<span class=\"d-del\">-        return f&quot;{item.type},{item.value}&quot;<\/span>\n<span class=\"d-add\">+        return f&quot;{_completion_type(item)},{item.value}&quot;<\/span>\n \n \n class PowerShellComplete(ShellComplete):\n<span class=\"d-hunk\">@@ -544,7 +596,7 @@ class PowerShellComplete(ShellComplete):<\/span>\n             help_ = item.help.replace(&quot;\\r&quot;, &quot; &quot;).replace(&quot;\\n&quot;, &quot; &quot;)\n         else:\n             help_ = &quot;_&quot;\n<span class=\"d-del\">-        return f&quot;{item.type}\\n{item.value}\\n{help_}&quot;<\/span>\n<span class=\"d-add\">+        return f&quot;{_completion_type(item)}\\n{item.value}\\n{help_}&quot;<\/span>\n \n \n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {", "gates": {"fail_summary": "12 failed in 0.04s", "pass_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.80s", "upstream_main": "08b803cf", "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request.", "repeats": 3}, "mutation": {"total": 30, "killed": 28, "survived": 1, "equivalent": 1, "kill_rate": 0.9655, "killed_example": {"id": "m01", "operator": "revert_hunk", "file": "src/click/core.py", "description": "revert hunk 1 @@ -1443,7 +1443,9 @@ class Command: in src/click/core.py", "killing_test": "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space"}}, "clarity": {"before": 0.027777777777777776, "after": 0.16666666666666666, "spec_gaps_fixed": 2, "over_specified_fixed": 0, "rounds": [{"round": 1, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 0, "total": 12, "rate": 0.0}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 0, "total": 12, "rate": 0.0}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 1, "total": 12, "rate": 0.08333333333333333}]}, {"round": 2, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 0, "total": 12, "rate": 0.0}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 0, "total": 12, "rate": 0.0}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 6, "total": 12, "rate": 0.5}]}]}, "nop": [{"path": "results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/result.json", "reward": "0.0", "n_errors": 0}], "oracle": [{"path": "results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/result.json", "reward": "1.0", "n_errors": 0}]}, {"task_id": "click-invoke-parent-options", "short": "parent", "title": "Invoke subcommand with parent options", "issue": "831", "source": "https://github.com/pallets/click/issues/831", "kind": "testing_utility", "module": "src/click/testing.py", "files": ["src/click/testing.py"], "description": "Let CliRunner invoke a subcommand with its parent group's options.", "requirement_count": 6, "test_count": 12, "requirements": [{"id": "R1", "html": "<code>CliRunner.invoke(subcommand, args, parent=group, parent_args=...)<\/code> runs <code>group<\/code>, then <code>subcommand<\/code>. <code>parent_args<\/code> holds only the group&#x27;s options and arguments. The runner inserts the subcommand&#x27;s registered name between <code>parent_args<\/code> and <code>args<\/code>. The group callback runs before the subcommand. For a group <code>cli<\/code> with <code>--config<\/code> (default <code>none<\/code>) that stores the value on <code>ctx.obj<\/code>, and a subcommand <code>greet<\/code> with <code>--name<\/code>, invoking <code>greet<\/code> with args <code>[&quot;--name&quot;, &quot;Ada&quot;]<\/code>, <code>parent=cli<\/code>, and <code>parent_args=[&quot;--config&quot;, &quot;file.cfg&quot;]<\/code> exits 0 with no exception and prints <code>file.cfg:file.cfg:Ada<\/code>. The first <code>file.cfg<\/code> is <code>ctx.parent.params[&quot;config&quot;]<\/code> inside <code>greet<\/code>. The second is <code>ctx.obj<\/code>, which the group callback set. A subcommand <code>look<\/code> invoked the same way with <code>parent_args=[&quot;--config&quot;, &quot;x&quot;]<\/code> sees <code>ctx.parent.command.name == &quot;cli&quot;<\/code> and <code>ctx.info_name == &quot;look&quot;<\/code>.", "type": "interaction"}, {"id": "R2", "html": "Omitting <code>parent_args<\/code> is the same as an empty list: the group&#x27;s defaults apply. The <code>greet<\/code> invocation from R1 with no <code>parent_args<\/code> prints <code>none:none:Ada<\/code>. A string <code>parent_args<\/code> and a string <code>args<\/code> are split with the same shell rules Click already uses for a string <code>args<\/code>. <code>invoke(greet, &quot;--name Ada&quot;, parent=cli, parent_args=&quot;--config from-string&quot;)<\/code> prints <code>from-string:from-string:Ada<\/code>.", "type": "parsing"}, {"id": "R3", "html": "Parent options keep their existing <code>envvar<\/code> behavior, and other keyword arguments of <code>invoke<\/code> are still forwarded to <code>Command.main<\/code> of the group. A group option <code>--config<\/code> with <code>envvar=&quot;APP_CONFIG&quot;<\/code> and default <code>none<\/code>, invoked as <code>invoke(greet, parent=cli, env={&quot;APP_CONFIG&quot;: &quot;from-env&quot;})<\/code>, prints <code>from-env<\/code>. <code>invoke(value, parent=cli, parent_args=[&quot;--config&quot;, &quot;z&quot;], standalone_mode=False)<\/code> returns the subcommand&#x27;s return value <code>&quot;ok&quot;<\/code> on <code>Result.return_value<\/code> and exits 0, for a subcommand whose callback is <code>return &quot;ok&quot;<\/code>.", "type": "interaction"}, {"id": "R4", "html": "A bad parent option fails before the subcommand callback runs. <code>parent_args=[&quot;--nope&quot;]<\/code> on the R1 group exits 2 and the output contains <code>Error: No such option &#x27;--nope&#x27;.<\/code>. A group option <code>--config<\/code> with <code>required=True<\/code>, invoked with <code>parent<\/code> and no <code>parent_args<\/code>, exits 2, the output contains <code>Error: Missing option &#x27;--config&#x27;.<\/code>, and the subcommand does not run.", "type": "error"}, {"id": "R5", "html": "<code>parent_args<\/code> without <code>parent<\/code> raises <code>TypeError<\/code> with the message <code>parent is required when parent_args is set<\/code>. The exception is raised to the caller and is not only stored on a <code>Result<\/code>. <code>parent<\/code> set to a <code>click.Command<\/code> that is not a <code>click.Group<\/code> raises <code>TypeError<\/code> with the message <code>parent must be a Group<\/code>, also to the caller.", "type": "validation"}, {"id": "R6", "html": "If <code>parent.get_command<\/code> never returns the same object as the command passed to <code>invoke<\/code>, the runner raises <code>click.UsageError<\/code> to the caller with the message <code>&#x27;{command.name}&#x27; is not a command on &#x27;{parent.name}&#x27;.<\/code>. A command object registered as both <code>zebra<\/code> and <code>alpha<\/code> uses the earliest name from <code>list_commands<\/code>. For the default group that order is sorted, so the name is <code>alpha<\/code>, and the subcommand&#x27;s <code>ctx.info_name<\/code> is <code>alpha<\/code>.", "type": "error"}, {"id": "Clarification", "html": "The runner must ensure that the group callback is executed before the subcommand, with <code>parent_args<\/code> applied to the group.", "type": "clarification"}, {"id": "Clarification", "html": "The subcommand&#x27;s context must have <code>ctx.parent.command<\/code> pointing to the group and <code>ctx.info_name<\/code> set to the subcommand&#x27;s registered name.", "type": "clarification"}, {"id": "Clarification", "html": "When <code>parent_args<\/code> is omitted, the group must be invoked with its default option values.", "type": "clarification"}, {"id": "Clarification", "html": "If <code>parent_args<\/code> is a string, it must be split using the same shell-like rules used for <code>args<\/code>.", "type": "clarification"}], "patch_added": 48, "patch_removed": 0, "patch_html": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..3f4f3d2 100644\n<span class=\"d-file\">--- a/src/click/testing.py<\/span>\n<span class=\"d-file\">+++ b/src/click/testing.py<\/span>\n<span class=\"d-hunk\">@@ -600,6 +600,9 @@ class CliRunner:<\/span>\n         env: cabc.Mapping[str, str | None] | None = None,\n         catch_exceptions: bool | None = None,\n         color: bool = False,\n<span class=\"d-add\">+        *,<\/span>\n<span class=\"d-add\">+        parent: Command | None = None,<\/span>\n<span class=\"d-add\">+        parent_args: str | cabc.Sequence[str] | None = None,<\/span>\n         **extra: t.Any,\n     ) -&gt; Result:\n         &quot;&quot;&quot;Invokes a command in an isolated environment.  The arguments are\n<span class=\"d-hunk\">@@ -622,6 +625,14 @@ class CliRunner:<\/span>\n         :param extra: the keyword arguments to pass to :meth:`main`.\n         :param color: whether the output should contain color codes. The\n                       application can still override this explicitly.\n<span class=\"d-add\">+        :param parent: when set, invoke this group instead of ``cli`` and<\/span>\n<span class=\"d-add\">+            insert the subcommand name after ``parent_args``. ``cli`` must<\/span>\n<span class=\"d-add\">+            be the same object registered on the group. The group callback<\/span>\n<span class=\"d-add\">+            runs, so its options are available to the subcommand.<\/span>\n<span class=\"d-add\">+        :param parent_args: options and arguments for ``parent`` only. Do<\/span>\n<span class=\"d-add\">+            not include the subcommand name. A string is split with<\/span>\n<span class=\"d-add\">+            :func:`shlex.split`, the same way ``args`` is. Requires<\/span>\n<span class=\"d-add\">+            ``parent``.<\/span>\n \n         .. versionadded:: 8.2\n             The result object has the ``output_bytes`` attribute with\n<span class=\"d-hunk\">@@ -645,6 +656,43 @@ class CliRunner:<\/span>\n             The result object has the ``exc_info`` attribute with the\n             traceback if available.\n         &quot;&quot;&quot;\n<span class=\"d-add\">+        if parent_args is not None and parent is None:<\/span>\n<span class=\"d-add\">+            raise TypeError(&quot;parent is required when parent_args is set&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+        if parent is not None:<\/span>\n<span class=\"d-add\">+            from .core import Group<\/span>\n<span class=\"d-add\">+            from .exceptions import UsageError<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            if not isinstance(parent, Group):<\/span>\n<span class=\"d-add\">+                raise TypeError(&quot;parent must be a Group&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            if isinstance(parent_args, str):<\/span>\n<span class=\"d-add\">+                prefix = shlex.split(parent_args)<\/span>\n<span class=\"d-add\">+            elif parent_args is None:<\/span>\n<span class=\"d-add\">+                prefix = []<\/span>\n<span class=\"d-add\">+            else:<\/span>\n<span class=\"d-add\">+                prefix = list(parent_args)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            if isinstance(args, str):<\/span>\n<span class=\"d-add\">+                child_args = shlex.split(args)<\/span>\n<span class=\"d-add\">+            elif args is None:<\/span>\n<span class=\"d-add\">+                child_args = []<\/span>\n<span class=\"d-add\">+            else:<\/span>\n<span class=\"d-add\">+                child_args = list(args)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            probe = parent.context_class(parent, info_name=parent.name or &quot;&quot;)<\/span>\n<span class=\"d-add\">+            found: str | None = None<\/span>\n<span class=\"d-add\">+            for cmd_name in parent.list_commands(probe):<\/span>\n<span class=\"d-add\">+                if parent.get_command(probe, cmd_name) is cli:<\/span>\n<span class=\"d-add\">+                    found = cmd_name<\/span>\n<span class=\"d-add\">+                    break<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            if found is None:<\/span>\n<span class=\"d-add\">+                raise UsageError(f&quot;&#x27;{cli.name}&#x27; is not a command on &#x27;{parent.name}&#x27;.&quot;)<\/span>\n<span class=\"d-add\">+<\/span>\n<span class=\"d-add\">+            args = [*prefix, found, *child_args]<\/span>\n<span class=\"d-add\">+            cli = parent<\/span>\n<span class=\"d-add\">+<\/span>\n         exc_info = None\n         if catch_exceptions is None:\n             catch_exceptions = self.catch_exceptions", "gates": {"fail_summary": "12 failed in 0.03s", "pass_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s", "upstream_main": "08b803cf", "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request.", "repeats": 3}, "mutation": {"total": 17, "killed": 15, "survived": 1, "equivalent": 1, "kill_rate": 0.9375, "killed_example": {"id": "m01", "operator": "revert_hunk", "file": "src/click/testing.py", "description": "revert hunk 1 @@ -600,6 +600,9 @@ class CliRunner: in src/click/testing.py", "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback"}}, "clarity": {"before": 0.08333333333333333, "after": 0.3888888888888889, "spec_gaps_fixed": 4, "over_specified_fixed": 0, "rounds": [{"round": 1, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 1, "total": 12, "rate": 0.08333333333333333}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 1, "total": 12, "rate": 0.08333333333333333}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 1, "total": 12, "rate": 0.08333333333333333}]}, {"round": 2, "implementations": [{"role": "blind_a", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 1, "total": 12, "rate": 0.08333333333333333}, {"role": "blind_b", "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "short_model": "Qwen3-Coder-30B-A3B-Instruct", "passed": 1, "total": 12, "rate": 0.08333333333333333}, {"role": "blind_c", "model": "deepseek-ai/DeepSeek-V3.2", "short_model": "DeepSeek-V3.2", "passed": 12, "total": 12, "rate": 1.0}]}]}, "nop": [{"path": "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json", "reward": "0.0", "n_errors": 0}, {"path": "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json", "reward": "0.0", "n_errors": 0}], "oracle": [{"path": "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json", "reward": "1.0", "n_errors": 0}, {"path": "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json", "reward": "1.0", "n_errors": 0}]}], "survivors": [{"task_id": "click-customize-prompt-text", "issue": "2875", "short": "prompt", "id": "m04", "operator": "revert_hunk", "file": "src/click/core.py", "description": "revert hunk 4 @@ -3531,7 +3534,7 @@ class Option(Parameter): in src/click/core.py", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/core.py<\/span>\n<span class=\"d-file\">+++ b/src/click/core.py<\/span>\n<span class=\"d-hunk\">@@ -3535,5 +3535,5 @@<\/span>\n             else:\n                 default = bool(default)\n<span class=\"d-del\">-            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)<\/span>\n<span class=\"d-add\">+            return confirm(self.prompt, default)<\/span>\n \n         # If show_default is given, provide this to `prompt` as well,"}, {"task_id": "click-color-exception-messages", "issue": "944", "short": "color", "id": "m09", "operator": "revert_hunk", "file": "src/click/exceptions.py", "description": "revert hunk 9 @@ -83,6 +109,8 @@ class UsageError(ClickException): in src/click/exceptions.py", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/exceptions.py<\/span>\n<span class=\"d-file\">+++ b/src/click/exceptions.py<\/span>\n<span class=\"d-hunk\">@@ -110,6 +110,4 @@<\/span>\n         self.ctx = ctx\n         self.cmd = self.ctx.command if self.ctx else None\n<span class=\"d-del\">-        if ctx is not None:<\/span>\n<span class=\"d-del\">-            self.color_errors = ctx.color_errors<\/span>\n \n     def show(self, file: t.IO[t.Any] | None = None) -&gt; None:"}, {"task_id": "click-color-exception-messages", "issue": "944", "short": "color", "id": "m25", "operator": "boolean_negation", "file": "src/click/exceptions.py", "description": "flip False at src/click/exceptions.py:71", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/exceptions.py<\/span>\n<span class=\"d-file\">+++ b/src/click/exceptions.py<\/span>\n<span class=\"d-hunk\">@@ -69,5 +69,5 @@<\/span>\n         self.show_color = resolve_color_default()\n         current = get_current_context(silent=True)\n<span class=\"d-del\">-        self.color_errors = current.color_errors if current is not None else False<\/span>\n<span class=\"d-add\">+        self.color_errors = current.color_errors if current is not None else True<\/span>\n         self.message = message\n "}, {"task_id": "click-color-exception-messages", "issue": "944", "short": "color", "id": "m26", "operator": "early_return_none", "file": "src/click/exceptions.py", "description": "return None before added statement in __init__ (src/click/exceptions.py:112)", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/exceptions.py<\/span>\n<span class=\"d-file\">+++ b/src/click/exceptions.py<\/span>\n<span class=\"d-hunk\">@@ -110,4 +110,5 @@<\/span>\n         self.ctx = ctx\n         self.cmd = self.ctx.command if self.ctx else None\n<span class=\"d-add\">+        return None<\/span>\n         if ctx is not None:\n             self.color_errors = ctx.color_errors"}, {"task_id": "click-completion-without-space", "issue": "1431", "short": "nospace", "id": "m08", "operator": "revert_hunk", "file": "src/click/shell_completion.py", "description": "revert hunk 8 @@ -145,6 +166,8 @@ _SOURCE_ZSH = \"\"\"\\ in src/click/shell_completion.py", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/shell_completion.py<\/span>\n<span class=\"d-file\">+++ b/src/click/shell_completion.py<\/span>\n<span class=\"d-hunk\">@@ -167,6 +167,4 @@<\/span>\n     local -a completions\n     local -a completions_with_descriptions\n<span class=\"d-del\">-    local -a completions_nospace<\/span>\n<span class=\"d-del\">-    local -a completions_nospace_described<\/span>\n     local -a response\n     (( ! $+commands[%(prog_name)s] )) &amp;&amp; return 1"}, {"task_id": "click-invoke-parent-options", "issue": "831", "short": "parent", "id": "m12", "operator": "bool_swap", "file": "src/click/testing.py", "description": "swap or at src/click/testing.py:683", "note": "feature and regression suites passed", "diff_html": "<span class=\"d-file\">--- a/src/click/testing.py<\/span>\n<span class=\"d-file\">+++ b/src/click/testing.py<\/span>\n<span class=\"d-hunk\">@@ -681,5 +681,5 @@<\/span>\n                 child_args = list(args)\n \n<span class=\"d-del\">-            probe = parent.context_class(parent, info_name=parent.name or &quot;&quot;)<\/span>\n<span class=\"d-add\">+            probe = parent.context_class(parent, info_name=parent.name and &#x27;&#x27;)<\/span>\n             found: str | None = None\n             for cmd_name in parent.list_commands(probe):"}]};
+
 (function () {
-  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll("nav button"));
-  var index = 0;
-  var pos = document.getElementById("pos");
-  var main = document.getElementById("main");
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  const navBtns = Array.from(document.querySelectorAll("nav button"));
+  const posEl = document.getElementById("pos");
+  const fillEl = document.getElementById("progressFill");
+  const mainEl = document.getElementById("main");
+  let idx = 0;
 
-  function show(i) {
-    index = (i + panels.length) % panels.length;
-    panels.forEach(function (panel, n) {
-      panel.classList.toggle("active", n === index);
-    });
-    tabs.forEach(function (tab, n) {
-      if (n === index) tab.setAttribute("aria-current", "true");
-      else tab.removeAttribute("aria-current");
-    });
-    pos.textContent = (index + 1) + " / " + panels.length;
-    main.scrollTop = 0;
+  function show(n) {
+    idx = (n + panels.length) % panels.length;
+    panels.forEach((p, i) => p.classList.toggle("active", i === idx));
+    navBtns.forEach((b, i) => i === idx ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    posEl.textContent = (idx + 1) + " / " + panels.length;
+    fillEl.style.width = (((idx + 1) / panels.length) * 100).toFixed(2) + "%";
+    mainEl.scrollTop = 0;
   }
 
-  document.body.classList.add("js");
+  navBtns.forEach(b => b.addEventListener("click", () => show(Number(b.dataset.go))));
+  document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => show(Number(b.dataset.jump))));
+  document.getElementById("prev").addEventListener("click", () => show(idx - 1));
+  document.getElementById("next").addEventListener("click", () => show(idx + 1));
+
+  document.addEventListener("keydown", e => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+    else if (e.key >= "1" && e.key <= "7") { e.preventDefault(); show(Number(e.key) - 1); }
+  });
+
+  // Theme toggle
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+  });
+
+  // Interactive Task Explorer
+  const taskCards = Array.from(document.querySelectorAll(".task-card"));
+  const inspector = document.getElementById("taskInspector");
+  let currentTaskIdx = DATA.tasks.findIndex(t => t.task_id === "click-invoke-parent-options");
+  if (currentTaskIdx < 0) currentTaskIdx = 0;
+  let currentSubTab = "reqs";
+
+  function renderInspector() {
+    const t = DATA.tasks[currentTaskIdx];
+    taskCards.forEach((c, i) => c.setAttribute("aria-pressed", i === currentTaskIdx ? "true" : "false"));
+
+    let bodyHtml = "";
+    if (currentSubTab === "reqs") {
+      const items = t.requirements.map(r =>
+        `<li class="req-item"><span class="req-id">${r.id}</span><span>${r.html}</span><span class="badge badge-muted">${r.type}</span></li>`
+      ).join("");
+      bodyHtml = `<ul class="req-list">${items}</ul>`;
+    } else if (currentSubTab === "patch") {
+      bodyHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <span class="muted" style="font-size:13px"><code>tasks/${t.task_id}/solution/solution.patch</code> · Files: ${t.files.map(f => '<code>' + f + '</code>').join(', ')}</span>
+          <span class="badge badge-emerald">+${t.patch_added} / -${t.patch_removed} lines</span>
+        </div>
+        <pre class="code">${t.patch_html}</pre>`;
+    } else if (currentSubTab === "clarity") {
+      const roundsHtml = t.clarity.rounds.map(r => {
+        const rows = r.implementations.map(im => {
+          const pct = im.rate * 100;
+          const cls = pct === 100 ? "emerald" : (pct > 20 ? "cyan" : "amber");
+          return `<div class="impl-row">
+            <div class="impl-meta"><span class="mono">${im.role}</span> <span class="muted">${im.short_model}</span></div>
+            <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(pct, 3).toFixed(1)}%"></div></div>
+            <div class="mono impl-score">${im.passed}/${im.total}</div>
+          </div>`;
+        }).join("");
+        return `<div class="round-box"><div class="round-title">Round ${r.round}</div>${rows}</div>`;
+      }).join("");
+      bodyHtml = `
+        <p style="margin-bottom:10px">Stored blind pass rate: <strong>${t.clarity.before.toFixed(3)}</strong> → <strong>${t.clarity.after.toFixed(3)}</strong> (exact: <code>${t.clarity.before}</code> → <code>${t.clarity.after}</code>). Spec gaps fixed: <strong>${t.clarity.spec_gaps_fixed}</strong>. Over-specified tests: <strong>${t.clarity.over_specified_fixed}</strong>.</p>
+        ${roundsHtml}`;
+    } else {
+      const logRows = [...t.nop.map(r => ({...r, agent: "nop"})), ...t.oracle.map(r => ({...r, agent: "oracle"}))]
+        .map(r => `<tr><td><span class="agent-pill agent-${r.agent}">${r.agent}</span></td><td class="mono-strong">${r.reward}</td><td class="mono path-cell">${r.path}</td></tr>`)
+        .join("");
+      bodyHtml = `
+        <div class="gate-strip">
+          <span class="gate-chip">G1 Baseline ✓</span>
+          <span class="gate-chip">G2 Base Fail (${t.gates.fail_summary}) ✓</span>
+          <span class="gate-chip">G3 Ref Pass ✓</span>
+          <span class="gate-chip">G4 Absent on main ${t.gates.upstream_main} ✓</span>
+          <span class="gate-chip">G5 Kill ${(t.mutation.kill_rate * 100).toFixed(1)}% ✓</span>
+          <span class="gate-chip">G6 Stability ×${t.gates.repeats} ✓</span>
+          <span class="gate-chip">G7 Zero Leakage ✓</span>
+        </div>
+        <table class="data"><thead><tr><th>Agent</th><th>Reward</th><th>Log Path</th></tr></thead><tbody>${logRows}</tbody></table>`;
+    }
+
+    inspector.innerHTML = `
+      <div class="inspector-head">
+        <div>
+          <div class="kicker" style="margin-bottom:4px">Issue #${t.issue} · ${t.kind} · ${t.module}</div>
+          <h2 style="margin:0 0 4px;font-size:20px">${t.title}</h2>
+          <p style="margin:0;font-size:13.5px">${t.description} · <a href="${t.source}" target="_blank" rel="noreferrer">pallets/click#${t.issue} ↗</a></p>
+        </div>
+        <div class="subtabs">
+          <button type="button" data-sub="reqs" class="${currentSubTab === 'reqs' ? 'active' : ''}">Requirements (${t.requirement_count})</button>
+          <button type="button" data-sub="patch" class="${currentSubTab === 'patch' ? 'active' : ''}">Reference Patch</button>
+          <button type="button" data-sub="clarity" class="${currentSubTab === 'clarity' ? 'active' : ''}">Clarity (K=3)</button>
+          <button type="button" data-sub="gates" class="${currentSubTab === 'gates' ? 'active' : ''}">Gates &amp; Harbor</button>
+        </div>
+      </div>
+      ${bodyHtml}`;
+
+    inspector.querySelectorAll(".subtabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSubTab = btn.dataset.sub;
+        renderInspector();
+      });
+    });
+  }
+
+  taskCards.forEach(c => c.addEventListener("click", () => {
+    currentTaskIdx = Number(c.dataset.taskIdx);
+    renderInspector();
+  }));
+  renderInspector();
+
+  // Harbor interactive switcher
+  const harborPicker = document.getElementById("harborTaskPicker");
+  const harborHero = document.getElementById("harborHero");
+  let harborIdx = currentTaskIdx;
+
+  function renderHarbor() {
+    const t = DATA.tasks[harborIdx];
+    harborPicker.innerHTML = DATA.tasks.map((item, i) =>
+      `<button type="button" class="icon-btn" style="${i === harborIdx ? 'border-color:var(--emerald);color:var(--emerald)' : ''}" data-hidx="${i}">#${item.issue} ${item.short}</button>`
+    ).join("");
+    harborPicker.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      harborIdx = Number(b.dataset.hidx);
+      renderHarbor();
+    }));
+
+    const nopCmd = `harbor run -p tasks/${t.task_id} -a nop -k 1 -o results/harbor/${t.task_id}/nop --no-delete -y`;
+    const orcCmd = `harbor run -p tasks/${t.task_id} -a oracle -k 1 -o results/harbor/${t.task_id}/oracle --no-delete -y`;
+    const goodNops = t.nop.filter(r => r.reward === "0.0").slice(-2);
+    const goodOrcs = t.oracle.filter(r => r.reward === "1.0").slice(-2);
+
+    harborHero.innerHTML = `
+      <div class="reward-card nop">
+        <div class="kpi-lbl">NOP AGENT · UNMODIFIED BASE · #${t.issue}</div>
+        <div class="big-score">0.0</div>
+        <p style="font-size:13px;margin-bottom:8px">All ${t.test_count} feature tests fail on Click 8.5.1 while all 2,434 existing tests pass.</p>
+        ${goodNops.map(r => `<div class="mono muted" style="font-size:11.5px;margin-bottom:3px">${r.path}</div>`).join("")}
+        <div class="cmd-box"><span>${nopCmd}</span><button type="button" class="copy-btn" data-copy="${nopCmd}">Copy</button></div>
+      </div>
+      <div class="reward-card oracle">
+        <div class="kpi-lbl">ORACLE AGENT · REFERENCE PATCH · #${t.issue}</div>
+        <div class="big-score">1.0</div>
+        <p style="font-size:13px;margin-bottom:8px">All ${t.test_count} feature tests + all 2,434 existing Click tests pass cleanly.</p>
+        ${goodOrcs.map(r => `<div class="mono muted" style="font-size:11.5px;margin-bottom:3px">${r.path}</div>`).join("")}
+        <div class="cmd-box"><span>${orcCmd}</span><button type="button" class="copy-btn" data-copy="${orcCmd}">Copy</button></div>
+      </div>`;
+
+    harborHero.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = "Copied";
+        setTimeout(() => btn.textContent = "Copy", 1200);
+      });
+    });
+  }
+  renderHarbor();
+
+  // Surviving mutants explorer
+  const survTabs = document.getElementById("survTabs");
+  const survDetail = document.getElementById("survDetail");
+  let survIdx = 0;
+
+  function renderSurvivor() {
+    const s = DATA.survivors[survIdx];
+    survTabs.innerHTML = DATA.survivors.map((item, i) =>
+      `<button type="button" class="${i === survIdx ? 'active' : ''}" data-sidx="${i}">#${item.issue} ${item.id}</button>`
+    ).join("");
+    survTabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      survIdx = Number(b.dataset.sidx);
+      renderSurvivor();
+    }));
+
+    survDetail.innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+        <span class="badge badge-amber">${s.id} · ${s.operator}</span>
+        <span class="mono muted" style="font-size:12px">${s.file}</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink);margin-bottom:8px">${s.description}</p>
+      <pre class="code">${s.diff_html}</pre>
+      <p class="muted" style="font-size:12px;margin-top:8px;margin-bottom:0">Note: ${s.note || 'feature and regression suites passed'}. No extra test was added because the task already clears the 85% kill-rate target.</p>`;
+  }
+  renderSurvivor();
+
   show(0);
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      show(Number(tab.getAttribute("data-go")));
-    });
-  });
-  document.getElementById("prev").addEventListener("click", function () { show(index - 1); });
-  document.getElementById("next").addEventListener("click", function () { show(index + 1); });
-
-  document.addEventListener("keydown", function (event) {
-    var key = event.key;
-    if (key === "ArrowRight" || key === "ArrowLeft") {
-      event.preventDefault();
-      show(index + (key === "ArrowRight" ? 1 : -1));
-      return;
-    }
-    if (key >= "1" && key <= "7") {
-      event.preventDefault();
-      show(Number(key) - 1);
-    }
-  });
-
-  var details = {
-    api: document.getElementById("task-api"),
-    prompt: document.getElementById("task-prompt"),
-    color: document.getElementById("task-color"),
-    space: document.getElementById("task-space"),
-    parent: document.getElementById("task-parent")
-  };
-  function selectTask(id) {
-    Object.keys(details).forEach(function (key) {
-      var open = key === id;
-      details[key].classList.toggle("active", open);
-      details[key].hidden = !open;
-    });
-    document.querySelectorAll(".card").forEach(function (card) {
-      card.setAttribute("aria-pressed", card.getAttribute("data-task") === id ? "true" : "false");
-    });
-  }
-  document.querySelectorAll(".card").forEach(function (card) {
-    card.addEventListener("click", function () {
-      selectTask(card.getAttribute("data-task"));
-    });
-  });
 })();
 </script>
 </body>

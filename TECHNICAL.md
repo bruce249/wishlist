@@ -2,7 +2,7 @@
 
 ## Why these tasks come from issues
 
-Invented features are hard to defend as something a Click user wanted. Wishlist starts from the frozen issue snapshot in `data/issues_snapshot.json`, keeps feature-shaped requests, and drops bugs, docs, Windows-console requests, and anything that needs a network or credentials. The five packaged tasks are issues ['2361', '2875', '944', '1431', '831'] on Click 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Each behaviour change is opt-in, so the existing suite can stay green.
+Invented features are hard to defend as something a Click user wanted. Wishlist starts from the frozen issue snapshot in `data/issues_snapshot.json`, keeps feature-shaped requests, and drops bugs, docs, Windows-console requests, and anything that needs a network or credentials. The five packaged tasks are issues #2361, #2875, #944, #1431, and #831 on Click 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Each behaviour change is opt-in, so the existing suite can stay green.
 
 The pitch line is the product constraint: every hidden test has to check a rule the spec states.
 
@@ -37,7 +37,7 @@ The pitch line is the product constraint: every hidden test has to check a rule 
 - `blind_c` uses `deepseek-ai/DeepSeek-V3.2`.
 - `analyst` uses `Qwen/Qwen3-Coder-480B-A35B-Instruct`.
 
-`blind_a` and `blind_b` are the Qwen coder family. `blind_c` is DeepSeek. The analyst is the larger Qwen coder model. The cost ledger has 937 lines and sums to 0.373. Role counts: {"analyst": 25, "blind_a": 16, "blind_b": 17, "blind_c": 16, "reference_implementer": 3, "spec_writer": 1, "triage": 859}.
+`blind_a` and `blind_b` are the Qwen coder family. `blind_c` is DeepSeek. The analyst is the larger Qwen coder model. The cost ledger has 937 lines and sums to `$0.3730`. Role counts: triage: 859, analyst: 25, blind_b: 17, blind_a: 16, blind_c: 16, reference_implementer: 3, spec_writer: 1.
 
 ## Variation strategy
 

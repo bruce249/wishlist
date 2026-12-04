@@ -10,7 +10,7 @@ PY := .venv/bin/python
 SYS_PY := python3.12
 endif
 
-.PHONY: setup baseline generate replay validate report all
+.PHONY: setup baseline generate replay validate report demo all
 
 setup:
 	$(SYS_PY) -m venv .venv
@@ -31,5 +31,8 @@ validate:
 
 report:
 	$(PY) -m factory report
+
+demo:
+	$(PY) -m factory demo
 
 all: replay validate report

@@ -333,6 +333,17 @@ def _overlap_facts(records: list[dict], extras: dict) -> dict:
     }
 
 
+def _format_roles(roles: dict[str, int]) -> str:
+    return ", ".join(f"{role}: {count}" for role, count in sorted(roles.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+def _format_issues(records: list[dict]) -> str:
+    issues = [f"#{record['source_issue']}" for record in records]
+    if len(issues) <= 1:
+        return "".join(issues)
+    return ", ".join(issues[:-1]) + f", and {issues[-1]}"
+
+
 def write_readme(records: list[dict], extras: dict) -> None:
     config = extras["config"]
     models = extras["models"]
@@ -345,12 +356,11 @@ Wishlist mines the Click issue tracker for features real users asked for that we
 ## Quickstart
 
 ```
-py -3.12 -m venv .venv
 make setup
 make all
 ```
 
-`make setup` installs the pins in `requirements.lock`, including Harbor 0.25.0, into `.venv`. Do not upgrade that install to Harbor 0.27. `make all` runs `replay`, then `validate`, then `report`. Replay and validate read committed files. They do not need API keys.
+`make setup` creates `.venv` with Python 3.12 and installs the pins in `requirements.lock`, including Harbor 0.25.0. Do not upgrade that install to Harbor 0.27. `make all` runs `replay`, then `validate`, then `report` (which also regenerates `demo/index.html`). Replay and validate read committed files and need no API keys. Open `demo/index.html` in a browser for the interactive judge walkthrough.
 
 The primary path is the host. `docker/Dockerfile.pipeline` is the optional container. A Linux pipeline container does not share the Windows virtualenv, and Harbor 0.25 bind-mounts the host path, which is not the same absolute path inside that container. Host `make` is the path that was checked.
 
@@ -358,10 +368,17 @@ The primary path is the host. `docker/Dockerfile.pipeline` is the optional conta
 
 ```
 wishlist/
+  README.md
+  TECHNICAL.md
+  VALIDATION.md
+  MANUAL_FIXES.md
+  DEMO_SCRIPT.md
   Makefile
+  pyproject.toml
   requirements.lock
   configs/click.toml
   data/issues_snapshot.json
+  demo/index.html
   factory/
   cache/llm/
   tasks/
@@ -372,7 +389,7 @@ wishlist/
   templates/
 ```
 
-`tasks/` holds the {facts['task_count']} Harbor packages. `results/` holds baseline, gates, mutation, clarity, Harbor, variation, the manifest, and the fresh-clone transcript. `cache/llm/` holds recorded model replies.
+`tasks/` holds the {facts['task_count']} Harbor packages. `results/` holds baseline, gates, mutation, clarity, Harbor, variation, the manifest, and the fresh-clone transcript. `cache/llm/` holds recorded model replies. `demo/index.html` is the self-contained interactive walkthrough generated from `results/`.
 
 ## Results
 
@@ -409,7 +426,7 @@ Models in `configs/click.toml`:
 
 {model_lines}
 
-Cost ledger `results/cost_ledger.jsonl`: {extras["ledger_count"]} calls, cost {_num(round(extras["ledger_cost"], 4))}. Calls by role: {json.dumps(extras["ledger_roles"], sort_keys=True)}.
+Cost ledger `results/cost_ledger.jsonl`: {extras["ledger_count"]} calls, total cost `${extras["ledger_cost"]:.4f}`. Calls by role: {_format_roles(extras["ledger_roles"])}.
 
 ## Replay
 
@@ -459,7 +476,7 @@ def write_technical(records: list[dict], extras: dict) -> None:
 
 ## Why these tasks come from issues
 
-Invented features are hard to defend as something a Click user wanted. Wishlist starts from the frozen issue snapshot in `data/issues_snapshot.json`, keeps feature-shaped requests, and drops bugs, docs, Windows-console requests, and anything that needs a network or credentials. The five packaged tasks are issues {[record['source_issue'] for record in records]} on Click {config['base_tag']} (`{config['base_commit']}`). Each behaviour change is opt-in, so the existing suite can stay green.
+Invented features are hard to defend as something a Click user wanted. Wishlist starts from the frozen issue snapshot in `data/issues_snapshot.json`, keeps feature-shaped requests, and drops bugs, docs, Windows-console requests, and anything that needs a network or credentials. The five packaged tasks are issues {_format_issues(records)} on Click {config['base_tag']} (`{config['base_commit']}`). Each behaviour change is opt-in, so the existing suite can stay green.
 
 The pitch line is the product constraint: every hidden test has to check a rule the spec states.
 
@@ -487,7 +504,7 @@ The pitch line is the product constraint: every hidden test has to check a rule 
 
 {model_lines}
 
-`blind_a` and `blind_b` are the Qwen coder family. `blind_c` is DeepSeek. The analyst is the larger Qwen coder model. The cost ledger has {extras['ledger_count']} lines and sums to {_num(round(extras['ledger_cost'], 4))}. Role counts: {json.dumps(extras['ledger_roles'], sort_keys=True)}.
+`blind_a` and `blind_b` are the Qwen coder family. `blind_c` is DeepSeek. The analyst is the larger Qwen coder model. The cost ledger has {extras['ledger_count']} lines and sums to `${extras['ledger_cost']:.4f}`. Role counts: {_format_roles(extras['ledger_roles'])}.
 
 ## Variation strategy
 
@@ -743,7 +760,7 @@ def write_demo(records: list[dict], extras: dict) -> None:
     oracle = record["oracle"][-1]["path"]
     text = f"""# Demo script
 
-A person records this. The factory does not record the video. Budget about 3 to 4 minutes.
+A person records this. The factory does not record the video. Budget about 3 to 4 minutes. Open `demo/index.html` in a browser first; left and right (or keys `1`–`7`) move through the sections below.
 
 1. **0:00 The problem.** Coding benchmarks need realistic, verifiable feature tasks. Ours come from Click users' own unbuilt feature requests.
 2. **0:30 Run.** Run `make replay` in a terminal and show the stages scrolling by: mine, triage, spec, reference, tests, gates. Say what the command actually prints: it replays `cache/llm` with no API keys, checks `results/manifest.json`, and records that hand-written task files do not byte-match the cache.
@@ -771,9 +788,12 @@ def main() -> None:
     write_technical(records, extras)
     write_validation(records, extras)
     write_demo(records, extras)
+    from factory.demo_gen import write_demo_ui
+
+    write_demo_ui()
     print(f"tasks {len(records)}")
     print(f"manifest files {manifest['count']}")
-    print("wrote results/validation_report.json results/manifest.json README.md TECHNICAL.md VALIDATION.md DEMO_SCRIPT.md")
+    print("wrote results/validation_report.json results/manifest.json README.md TECHNICAL.md VALIDATION.md DEMO_SCRIPT.md demo/index.html")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ import sys
 
 from factory.baseline import main as baseline_main
 from factory.clarity import main as clarity_main
+from factory.demo_gen import main as demo_main
 from factory.generate import main as generate_main
 from factory.mine import main as mine_main
 from factory.replay import main as replay_main
@@ -22,6 +23,7 @@ def main() -> None:
         "replay": replay_main,
         "validate": validate_main,
         "report": report_main,
+        "demo": demo_main,
         "setup-check": setup_check_main,
     }
     if command not in commands:
