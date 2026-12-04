@@ -1,6 +1,8 @@
 .env
 .venv/
 work/
+scratch/
+jobs/
 __pycache__/
 *.pyc
 .pytest_cache/

@@ -1,0 +1,1 @@
+{"provider": "huggingface", "model": "qwen/qwen3-coder", "role": "analyst", "parameters": {"temperature": 0, "max_tokens": 4000}, "content": "{\n  \"classifications\": []\n}", "usage": {"prompt_tokens": 2021, "completion_tokens": 9, "cost": 0.00072085}}

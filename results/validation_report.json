@@ -1,0 +1,375 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 16.40s",
+  "tasks": [
+    {
+      "blind_pass_rate_after": 0.19047619047619047,
+      "blind_pass_rate_before": 0.19047619047619047,
+      "clarity_fixes": {
+        "over_specified_fixed": 0,
+        "spec_gaps_fixed": 0
+      },
+      "gates": {
+        "fail_on_base": true,
+        "fail_on_base_identical": true,
+        "fail_on_base_summary": "14 failed in 0.02s",
+        "feature_tests": 14,
+        "leakage": true,
+        "mutation_passed": true,
+        "pass_with_identical": true,
+        "pass_with_reference": true,
+        "pass_with_summary": "2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s",
+        "stability_passed": true,
+        "stability_repeats": 3,
+        "upstream_absent": true,
+        "upstream_detail": "14 of 14 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2361.",
+        "upstream_main": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "harbor_logs": [
+        "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/result.json",
+        "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/result.json",
+        "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/result.json",
+        "results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/result.json",
+        "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/result.json",
+        "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/result.json",
+        "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/result.json",
+        "results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/result.json"
+      ],
+      "kind": "context_or_envvar",
+      "mutation": {
+        "equivalent": 1,
+        "kill_rate": 1.0,
+        "killed": 25,
+        "survived": 0,
+        "target": 0.85,
+        "total": 26
+      },
+      "mutation_kill_rate": 1.0,
+      "nop": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/result.json",
+          "reward": "0.0667"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/result.json",
+          "reward": "0.0"
+        }
+      ],
+      "oracle": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/result.json",
+          "reward": "1.0"
+        }
+      ],
+      "requirement_count": 7,
+      "source": "https://github.com/pallets/click/issues/2361",
+      "source_issue": "2361",
+      "task_id": "click-provide-public-api-for",
+      "test_count": 14
+    },
+    {
+      "blind_pass_rate_after": 1.0,
+      "blind_pass_rate_before": 1.0,
+      "clarity_fixes": {
+        "over_specified_fixed": 0,
+        "spec_gaps_fixed": 0
+      },
+      "gates": {
+        "fail_on_base": true,
+        "fail_on_base_identical": true,
+        "fail_on_base_summary": "15 failed in 0.04s",
+        "feature_tests": 15,
+        "leakage": true,
+        "mutation_passed": true,
+        "pass_with_identical": true,
+        "pass_with_reference": true,
+        "pass_with_summary": "2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+        "stability_passed": true,
+        "stability_repeats": 3,
+        "upstream_absent": true,
+        "upstream_detail": "15 of 15 feature tests failed on 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2875.",
+        "upstream_main": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "harbor_logs": [
+        "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/result.json",
+        "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/result.json",
+        "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/result.json",
+        "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/result.json"
+      ],
+      "kind": "prompt",
+      "mutation": {
+        "equivalent": 1,
+        "kill_rate": 0.9474,
+        "killed": 18,
+        "survived": 1,
+        "target": 0.85,
+        "total": 20
+      },
+      "mutation_kill_rate": 0.9474,
+      "nop": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/result.json",
+          "reward": "0.0"
+        }
+      ],
+      "oracle": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/result.json",
+          "reward": "1.0"
+        }
+      ],
+      "requirement_count": 7,
+      "source": "https://github.com/pallets/click/issues/2875",
+      "source_issue": "2875",
+      "task_id": "click-customize-prompt-text",
+      "test_count": 15
+    },
+    {
+      "blind_pass_rate_after": 0.08333333333333333,
+      "blind_pass_rate_before": 0.08333333333333333,
+      "clarity_fixes": {
+        "over_specified_fixed": 0,
+        "spec_gaps_fixed": 0
+      },
+      "gates": {
+        "fail_on_base": true,
+        "fail_on_base_identical": true,
+        "fail_on_base_summary": "12 failed in 0.04s",
+        "feature_tests": 12,
+        "leakage": true,
+        "mutation_passed": true,
+        "pass_with_identical": true,
+        "pass_with_reference": true,
+        "pass_with_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.66s",
+        "stability_passed": true,
+        "stability_repeats": 3,
+        "upstream_absent": true,
+        "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned pallets/click#1146, whose title and body do not mention 944.",
+        "upstream_main": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "harbor_logs": [
+        "results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/result.json",
+        "results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/result.json",
+        "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/result.json",
+        "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/result.json"
+      ],
+      "kind": "help_formatting",
+      "mutation": {
+        "equivalent": 2,
+        "kill_rate": 0.8889,
+        "killed": 24,
+        "survived": 3,
+        "target": 0.85,
+        "total": 29
+      },
+      "mutation_kill_rate": 0.8889,
+      "nop": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/result.json",
+          "reward": "0.0"
+        }
+      ],
+      "oracle": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/result.json",
+          "reward": "1.0"
+        }
+      ],
+      "requirement_count": 6,
+      "source": "https://github.com/pallets/click/issues/944",
+      "source_issue": "944",
+      "task_id": "click-color-exception-messages",
+      "test_count": 12
+    },
+    {
+      "blind_pass_rate_after": 0.16666666666666666,
+      "blind_pass_rate_before": 0.027777777777777776,
+      "clarity_fixes": {
+        "over_specified_fixed": 0,
+        "spec_gaps_fixed": 2
+      },
+      "gates": {
+        "fail_on_base": true,
+        "fail_on_base_identical": true,
+        "fail_on_base_summary": "12 failed in 0.04s",
+        "feature_tests": 12,
+        "leakage": true,
+        "mutation_passed": true,
+        "pass_with_identical": true,
+        "pass_with_reference": true,
+        "pass_with_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.80s",
+        "stability_passed": true,
+        "stability_repeats": 3,
+        "upstream_absent": true,
+        "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request.",
+        "upstream_main": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "harbor_logs": [
+        "results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/result.json",
+        "results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/result.json",
+        "results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/result.json",
+        "results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/result.json"
+      ],
+      "kind": "shell_completion",
+      "mutation": {
+        "equivalent": 1,
+        "kill_rate": 0.9655,
+        "killed": 28,
+        "survived": 1,
+        "target": 0.85,
+        "total": 30
+      },
+      "mutation_kill_rate": 0.9655,
+      "nop": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/result.json",
+          "reward": "0.0"
+        }
+      ],
+      "oracle": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/result.json",
+          "reward": "1.0"
+        }
+      ],
+      "requirement_count": 6,
+      "source": "https://github.com/pallets/click/issues/1431",
+      "source_issue": "1431",
+      "task_id": "click-completion-without-space",
+      "test_count": 12
+    },
+    {
+      "blind_pass_rate_after": 0.3888888888888889,
+      "blind_pass_rate_before": 0.08333333333333333,
+      "clarity_fixes": {
+        "over_specified_fixed": 0,
+        "spec_gaps_fixed": 4
+      },
+      "gates": {
+        "fail_on_base": true,
+        "fail_on_base_identical": true,
+        "fail_on_base_summary": "12 failed in 0.03s",
+        "feature_tests": 12,
+        "leakage": true,
+        "mutation_passed": true,
+        "pass_with_identical": true,
+        "pass_with_reference": true,
+        "pass_with_summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s",
+        "stability_passed": true,
+        "stability_repeats": 3,
+        "upstream_absent": true,
+        "upstream_detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request.",
+        "upstream_main": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "harbor_logs": [
+        "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json",
+        "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json",
+        "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json",
+        "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json"
+      ],
+      "kind": "testing_utility",
+      "mutation": {
+        "equivalent": 1,
+        "kill_rate": 0.9375,
+        "killed": 15,
+        "survived": 1,
+        "target": 0.85,
+        "total": 17
+      },
+      "mutation_kill_rate": 0.9375,
+      "nop": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json",
+          "reward": "0.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json",
+          "reward": "0.0"
+        }
+      ],
+      "oracle": [
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json",
+          "reward": "1.0"
+        },
+        {
+          "n_errors": 0,
+          "path": "results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json",
+          "reward": "1.0"
+        }
+      ],
+      "requirement_count": 6,
+      "source": "https://github.com/pallets/click/issues/831",
+      "source_issue": "831",
+      "task_id": "click-invoke-parent-options",
+      "test_count": 12
+    }
+  ]
+}

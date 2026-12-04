@@ -1,0 +1,236 @@
+{
+  "count": 7,
+  "tasks": [
+    {
+      "issue_number": 587,
+      "summary": "Add support for help text on click argument decorators",
+      "feature_kind": "parsing_rule",
+      "is_behaviour_change": false,
+      "opt_in_possible": true,
+      "primary_module": "src/click/core.py",
+      "other_files": [
+        "src/click/decorators.py"
+      ],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 100,
+      "interactions": [],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Allow 'help' parameter in click.argument() decorator",
+      "risks": "May require changes to parameter parsing and help text generation logic",
+      "public_names": [
+        "Argument"
+      ],
+      "demand_score": 43,
+      "state": "closed",
+      "title": "add help to click argument",
+      "html_url": "https://github.com/pallets/click/issues/587",
+      "labels": [
+        "help output",
+        "parsing"
+      ],
+      "score": 73
+    },
+    {
+      "issue_number": 944,
+      "summary": "Add color support for exception messages by modifying exceptions.py to use secho instead of echo",
+      "feature_kind": "help_formatting",
+      "is_behaviour_change": true,
+      "opt_in_possible": true,
+      "primary_module": "src/click/exceptions.py",
+      "other_files": [
+        "src/click/core.py",
+        "src/click/utils.py"
+      ],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 120,
+      "interactions": [
+        "exceptions.py will need to import secho from utils.py",
+        "core.py may need updates to handle color configuration for exceptions"
+      ],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Modify exception classes to support colored output via existing secho functionality",
+      "risks": "Breaking change if existing code relies on plain text output from exceptions; need to ensure backward compatibility through opt-in parameter",
+      "public_names": [],
+      "demand_score": 9,
+      "state": "open",
+      "title": "[Feature] Color support for Exceptions",
+      "html_url": "https://github.com/pallets/click/issues/944",
+      "labels": [
+        "help output"
+      ],
+      "score": 69
+    },
+    {
+      "issue_number": 2361,
+      "summary": "Add public API to override stdout/stderr instances used by Click contextually and globally, instead of requiring private function replacement",
+      "feature_kind": "context_or_envvar",
+      "is_behaviour_change": true,
+      "opt_in_possible": true,
+      "primary_module": "src/click/utils.py",
+      "other_files": [
+        "src/click/core.py"
+      ],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 120,
+      "interactions": [
+        "click.echo() and related output functions will use the configured stdout/stderr",
+        "ContextVar-based approach allows per-context stdout/stderr configuration",
+        "May affect existing behavior when using default stdout/stderr"
+      ],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Provide public API for configuring stdout/stderr via context variables or similar mechanism",
+      "risks": "Potential breaking change for code that relies on global stdout/stderr behavior; may require careful handling of concurrent access patterns",
+      "public_names": [
+        "click.get_current_stdout",
+        "click.get_current_stderr",
+        "click.set_current_stdout",
+        "click.set_current_stderr"
+      ],
+      "demand_score": 1,
+      "state": "open",
+      "title": "[Feature] for embedding Click with custom stdout/stderr instances",
+      "html_url": "https://github.com/pallets/click/issues/2361",
+      "labels": [
+        "parsing"
+      ],
+      "score": 65
+    },
+    {
+      "issue_number": 2514,
+      "summary": "Add support for `flag_value=None` in @click.option to allow setting flag values to None explicitly, rather than treating None as a sentinel for auto-detection.",
+      "feature_kind": "new_param_type",
+      "is_behaviour_change": true,
+      "opt_in_possible": true,
+      "primary_module": "src/click/decorators.py",
+      "other_files": [
+        "src/click/core.py"
+      ],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 100,
+      "interactions": [
+        "The change affects how flag_value parameter is processed in the option decorator",
+        "Requires modification to core flag processing logic in core.py"
+      ],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Implement sentinel-based flag_value handling with AUTO constant",
+      "risks": "Potential backward compatibility issues if users were relying on None being treated as sentinel; need to ensure existing behavior preserved when flag_value is not explicitly set",
+      "public_names": [
+        "AUTO"
+      ],
+      "demand_score": 4,
+      "state": "closed",
+      "title": "make `flag_value=None` actually set flag value to `None`",
+      "html_url": "https://github.com/pallets/click/issues/2514",
+      "labels": [
+        "parsing"
+      ],
+      "score": 54
+    },
+    {
+      "issue_number": 1431,
+      "summary": "Add option to disable automatic space insertion after autocompletion suggestions in Click shell completion",
+      "feature_kind": "shell_completion",
+      "is_behaviour_change": true,
+      "opt_in_possible": true,
+      "primary_module": "src/click/shell_completion.py",
+      "other_files": [
+        "src/click/core.py"
+      ],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 100,
+      "interactions": [
+        "Optionally modify shell completion logic in shell_completion.py",
+        "Add new parameter to Option class in core.py"
+      ],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Add configurable behavior for space insertion in shell completions",
+      "risks": "May break existing completion functions that rely on the current space-insertion behavior",
+      "public_names": [
+        "Option.autocomplete_space"
+      ],
+      "demand_score": 2,
+      "state": "closed",
+      "title": "Have option to not add space to autocompletion suggestions",
+      "html_url": "https://github.com/pallets/click/issues/1431",
+      "labels": [
+        "shell completion"
+      ],
+      "score": 52
+    },
+    {
+      "issue_number": 831,
+      "summary": "Add support for passing parent command options when using CliRunner.invoke()",
+      "feature_kind": "testing_utility",
+      "is_behaviour_change": false,
+      "opt_in_possible": true,
+      "primary_module": "src/click/testing.py",
+      "other_files": [],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 100,
+      "interactions": [
+        "CliRunner.invoke() needs to accept parent command options",
+        "Command objects may need to be modified to handle parent options"
+      ],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Extend CliRunner.invoke() to support parent command options",
+      "risks": "Potential complexity in handling nested command structures and ensuring proper option propagation",
+      "public_names": [
+        "CliRunner.invoke",
+        "parent_options"
+      ],
+      "demand_score": 4,
+      "state": "closed",
+      "title": "CliRunner should support parent command options",
+      "html_url": "https://github.com/pallets/click/issues/831",
+      "labels": [
+        "test runner"
+      ],
+      "score": 42
+    },
+    {
+      "issue_number": 2875,
+      "summary": "Allow customization of the internal _build_prompt method in click.termui for full format control over prompts",
+      "feature_kind": "other",
+      "is_behaviour_change": false,
+      "opt_in_possible": true,
+      "primary_module": "src/click/termui.py",
+      "other_files": [],
+      "testable_offline_with_clirunner": true,
+      "deterministic": true,
+      "est_added_lines": 100,
+      "interactions": [],
+      "already_implemented_suspected": false,
+      "implemented_evidence": "",
+      "security_out_of_scope": false,
+      "scoped_subset": "Add a configurable way to customize prompt building without requiring monkey-patching",
+      "risks": "Breaking changes if existing code relies on the current hardcoded behavior; potential complexity in maintaining backward compatibility while allowing customization",
+      "public_names": [],
+      "demand_score": 1,
+      "state": "open",
+      "title": "Method used to build prompts under the hood does not allow for full format customization",
+      "html_url": "https://github.com/pallets/click/issues/2875",
+      "labels": [
+        "prompt"
+      ],
+      "score": 41
+    }
+  ]
+}

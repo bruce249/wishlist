@@ -1,0 +1,136 @@
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r requirements.lock
+Requirement already satisfied: aiohappyeyeballs==2.7.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 1)) (2.7.1)
+Requirement already satisfied: aiohttp==3.14.5 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 2)) (3.14.5)
+Requirement already satisfied: aiosignal==1.4.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 3)) (1.4.0)
+Requirement already satisfied: annotated-doc==0.0.7 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 4)) (0.0.7)
+Requirement already satisfied: annotated-types==0.8.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 5)) (0.8.0)
+Requirement already satisfied: anyio==4.16.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 6)) (4.16.0)
+Requirement already satisfied: attrs==26.1.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 7)) (26.1.0)
+Requirement already satisfied: boto3==1.44.18 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 8)) (1.44.18)
+Requirement already satisfied: botocore==1.44.18 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 9)) (1.44.18)
+Requirement already satisfied: certifi==2026.11.20 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 10)) (2026.11.20)
+Requirement already satisfied: cffi==2.1.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 11)) (2.1.1)
+Requirement already satisfied: charset-normalizer==3.5.3 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 12)) (3.5.3)
+Requirement already satisfied: click==8.5.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 13)) (8.5.1)
+Requirement already satisfied: colorama==0.4.6 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 14)) (0.4.6)
+Requirement already satisfied: cryptography==51.0.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 15)) (51.0.1)
+Requirement already satisfied: deprecation==2.1.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 16)) (2.1.0)
+Requirement already satisfied: dirhash==0.5.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 17)) (0.5.0)
+Requirement already satisfied: fastapi==0.165.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 18)) (0.165.1)
+Requirement already satisfied: fastuuid==0.14.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 19)) (0.14.0)
+Requirement already satisfied: filelock==4.3.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 20)) (4.3.2)
+Requirement already satisfied: frozenlist==1.8.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 21)) (1.8.0)
+Requirement already satisfied: fsspec==2026.9.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 22)) (2026.9.0)
+Requirement already satisfied: h11==0.16.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 23)) (0.16.0)
+Requirement already satisfied: h2==4.4.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 24)) (4.4.1)
+Requirement already satisfied: harbor==0.25.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 25)) (0.25.0)
+Requirement already satisfied: hf-xet==1.8.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 26)) (1.8.0)
+Requirement already satisfied: hpack==4.2.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 27)) (4.2.0)
+Requirement already satisfied: httpcore==1.0.9 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 28)) (1.0.9)
+Requirement already satisfied: httpcore2==2.17.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 29)) (2.17.1)
+Requirement already satisfied: httpx==0.28.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 30)) (0.28.1)
+Requirement already satisfied: httpx2==2.17.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 31)) (2.17.1)
+Requirement already satisfied: huggingface_hub==2.5.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 32)) (2.5.0)
+Requirement already satisfied: hyperframe==6.1.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 33)) (6.1.0)
+Requirement already satisfied: idna==3.21 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 34)) (3.21)
+Requirement already satisfied: importlib_metadata==8.9.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 35)) (8.9.0)
+Requirement already satisfied: Jinja2==3.1.6 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 36)) (3.1.6)
+Requirement already satisfied: jiter==0.19.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 37)) (0.19.0)
+Requirement already satisfied: jmespath==1.1.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 38)) (1.1.0)
+Requirement already satisfied: jsonschema==4.26.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 39)) (4.26.0)
+Requirement already satisfied: jsonschema-specifications==2025.9.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 40)) (2025.9.1)
+Requirement already satisfied: litellm==1.112.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 41)) (1.112.1)
+Requirement already satisfied: markdown-it-py==4.3.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 42)) (4.3.0)
+Requirement already satisfied: MarkupSafe==3.0.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 43)) (3.0.4)
+Requirement already satisfied: mdurl==0.1.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 44)) (0.1.2)
+Requirement already satisfied: multidict==7.2.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 45)) (7.2.1)
+Requirement already satisfied: openai==3.63.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 46)) (3.63.0)
+Requirement already satisfied: opentelemetry-api==1.45.3 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 47)) (1.45.3)
+Requirement already satisfied: packaging==26.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 48)) (26.4)
+Requirement already satisfied: pathspec==1.1.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 49)) (1.1.1)
+Requirement already satisfied: platformdirs==4.14.9 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 50)) (4.14.9)
+Requirement already satisfied: postgrest==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 51)) (2.34.1)
+Requirement already satisfied: propcache==0.5.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 52)) (0.5.4)
+Requirement already satisfied: pycparser==3.12 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 53)) (3.12)
+Requirement already satisfied: pydantic==2.14.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 54)) (2.14.4)
+Requirement already satisfied: pydantic-settings==2.16.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 55)) (2.16.4)
+Requirement already satisfied: pydantic_core==2.50.5 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 56)) (2.50.5)
+Requirement already satisfied: Pygments==2.21.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 57)) (2.21.0)
+Requirement already satisfied: PyJWT==2.15.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 58)) (2.15.1)
+Requirement already satisfied: python-dateutil==2.9.0.post0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 59)) (2.9.0.post0)
+Requirement already satisfied: python-dotenv==1.2.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 60)) (1.2.4)
+Requirement already satisfied: PyYAML==6.0.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 61)) (6.0.4)
+Requirement already satisfied: realtime==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 62)) (2.34.1)
+Requirement already satisfied: referencing==0.37.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 63)) (0.37.0)
+Requirement already satisfied: regex==2026.12.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 64)) (2026.12.2)
+Requirement already satisfied: requests==2.34.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 65)) (2.34.2)
+Requirement already satisfied: rich==15.0.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 66)) (15.0.0)
+Requirement already satisfied: rpds-py==2026.9.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 67)) (2026.9.1)
+Requirement already satisfied: s3transfer==0.19.3 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 68)) (0.19.3)
+Requirement already satisfied: scantree==0.0.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 69)) (0.0.4)
+Requirement already satisfied: semver==3.2.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 70)) (3.2.0)
+Requirement already satisfied: shellingham==1.5.4 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 71)) (1.5.4)
+Requirement already satisfied: shortuuid==1.0.13 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 72)) (1.0.13)
+Requirement already satisfied: six==1.17.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 73)) (1.17.0)
+Requirement already satisfied: sniffio==1.3.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 74)) (1.3.1)
+Requirement already satisfied: starlette==1.10.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 75)) (1.10.0)
+Requirement already satisfied: storage3==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 76)) (2.34.1)
+Requirement already satisfied: supabase==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 77)) (2.34.1)
+Requirement already satisfied: supabase-auth==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 78)) (2.34.1)
+Requirement already satisfied: supabase-functions==2.34.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 79)) (2.34.1)
+Requirement already satisfied: tenacity==9.2.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 80)) (9.2.1)
+Requirement already satisfied: tiktoken==0.14.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 81)) (0.14.0)
+Requirement already satisfied: tokenizers==0.23.3 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 82)) (0.23.3)
+Requirement already satisfied: toml==0.10.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 83)) (0.10.2)
+Requirement already satisfied: tqdm==4.70.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 84)) (4.70.1)
+Requirement already satisfied: truststore==0.10.5 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 85)) (0.10.5)
+Requirement already satisfied: typer==0.29.3 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 86)) (0.29.3)
+Requirement already satisfied: typing-inspection==0.4.5 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 87)) (0.4.5)
+Requirement already satisfied: typing_extensions==4.16.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 88)) (4.16.0)
+Requirement already satisfied: urllib3==2.8.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 89)) (2.8.0)
+Requirement already satisfied: uvicorn==0.55.0 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 90)) (0.55.0)
+Requirement already satisfied: websockets==15.0.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 91)) (15.0.1)
+Requirement already satisfied: yarl==1.25.1 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 92)) (1.25.1)
+Requirement already satisfied: zipp==4.1.2 in <fresh-clone>\.venv\lib\site-packages (from -r requirements.lock (line 93)) (4.1.2)
+.venv\Scripts\python.exe -m factory setup-check
+Harbor 0.25.0 is installed in .venv. Do not upgrade to 0.27.
+EXIT_SETUP 0
+.venv\Scripts\python.exe -m factory replay
+mode replay
+cache files 937
+cache roles {"analyst": 25, "blind_a": 16, "blind_b": 17, "blind_c": 16, "reference_implementer": 3, "spec_writer": 1, "triage": 859}
+manifest results/manifest.json count 55
+manifest_matches_tasks True
+cache_byte_match false
+cache/llm does not contain the final task-file bytes. MANUAL_FIXES.md records the hand-written instruction, test, and patch files. The committed tasks/ tree is what that cache plus those logged fixes produced. Replay checks that tree against the manifest and does not claim a cache-only byte match.
+wrote results/replay_report.json
+.venv\Scripts\python.exe -m factory validate
+G1 baseline 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 16.40s
+variation off_diagonal_nonzero 0
+click-color-exception-messages issue 944 G2 fail_on_base=pass G3 pass_with_reference=pass G4 upstream_absent=pass G5 mutation=pass G6 stability=pass G7 leakage=pass kill_rate 0.8889
+  nop rewards 0.0, 0.0 conforming 2
+  oracle rewards 1.0, 1.0 conforming 2
+  clarity before 0.08333333333333333 after 0.08333333333333333 gaps 0
+click-completion-without-space issue 1431 G2 fail_on_base=pass G3 pass_with_reference=pass G4 upstream_absent=pass G5 mutation=pass G6 stability=pass G7 leakage=pass kill_rate 0.9655
+  nop rewards 0.0, 0.0 conforming 2
+  oracle rewards 1.0, 1.0 conforming 2
+  clarity before 0.027777777777777776 after 0.16666666666666666 gaps 2
+click-customize-prompt-text issue 2875 G2 fail_on_base=pass G3 pass_with_reference=pass G4 upstream_absent=pass G5 mutation=pass G6 stability=pass G7 leakage=pass kill_rate 0.9474
+  nop rewards 0.0, 0.0 conforming 2
+  oracle rewards 1.0, 1.0 conforming 2
+  clarity before 1.0 after 1.0 gaps 0
+click-invoke-parent-options issue 831 G2 fail_on_base=pass G3 pass_with_reference=pass G4 upstream_absent=pass G5 mutation=pass G6 stability=pass G7 leakage=pass kill_rate 0.9375
+  nop rewards 0.0, 0.0 conforming 2
+  oracle rewards 1.0, 1.0 conforming 2
+  clarity before 0.08333333333333333 after 0.3888888888888889 gaps 4
+click-provide-public-api-for issue 2361 G2 fail_on_base=pass G3 pass_with_reference=pass G4 upstream_absent=pass G5 mutation=pass G6 stability=pass G7 leakage=pass kill_rate 1.0
+  nop rewards 0.0, 0.0667, 0.0, 0.0 conforming 3
+  oracle rewards 0.0, 1.0, 1.0, 1.0 conforming 3
+  clarity before 0.19047619047619047 after 0.19047619047619047 gaps 0
+validate passed on recorded gates and Harbor rewards
+.venv\Scripts\python.exe -m factory report
+tasks 5
+manifest files 55
+wrote results/validation_report.json results/manifest.json README.md TECHNICAL.md VALIDATION.md DEMO_SCRIPT.md
+EXIT_ALL 0
