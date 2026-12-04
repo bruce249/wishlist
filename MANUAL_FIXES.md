@@ -13,3 +13,9 @@
 2026-12-04: `tasks/click-completion-without-space` (issue 1431) was written by hand: `instruction.md`, `tests/test_completion_space.py`, and `solution/solution.patch`. The patch was taken from `git diff` and checked with `git apply --check`. It adds `CompletionItem.add_space`, `Option.complete_add_space`, and a `nospace:` type prefix in the bash, zsh, fish, and PowerShell completion scripts.
 
 2026-12-04: `tasks/click-invoke-parent-options` (issue 831) was written by hand: `instruction.md`, `tests/test_parent_invoke.py`, and `solution/solution.patch`. The patch was taken from `git diff` and checked with `git apply --check`. It adds keyword-only `parent` and `parent_args` on `CliRunner.invoke`. The unknown-option assertion was corrected to Click's real text, `Error: No such option '--nope'.`, after the first local run.
+
+2026-12-04: After tag v1-valid, an S7 attempt added five sentences to tasks/click-provide-public-api-for/instruction.md. Every blind diff was corrupt and did not apply, so the hidden tests never ran. Those sentences were reverted in the same session. They are not part of v1-valid and they are not kept. The tag was not moved.
+
+2026-12-04: After tag v1-valid, S7 edited tasks/click-completion-without-space. Applied 2 clarity edit(s). Spec gaps 2, over-specified 0. Tag v1-valid was not moved.
+
+2026-12-04: After tag v1-valid, S7 edited tasks/click-invoke-parent-options. Applied 4 clarity edit(s). Spec gaps 4, over-specified 0. Tag v1-valid was not moved.

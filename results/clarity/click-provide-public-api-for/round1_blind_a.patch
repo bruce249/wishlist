@@ -1,0 +1,77 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,8 @@
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        stdout: t.TextIO | None = None,
++        stderr: t.TextIO | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +509,11 @@
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        #: The stdout stream to use for this context.
++        self.stdout = stdout
++        #: The stderr stream to use for this context.
++        self.stderr = stderr
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -570,7 +577,9 @@
+         return exit_result
+ 
+     @contextmanager
+-    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
++    def scope(
++        self, cleanup: bool = True, *, stdout: t.TextIO | None = None, stderr: t.TextIO | None = None
++    ) -> cabc.Generator[Context]:
+         """This helper method can be used with the context object to promote
+         it to the current thread local (see :func:`get_current_context`).
+         The default behavior of this is to invoke the cleanup functions which
+@@ -598,6 +607,14 @@
+                         temporarily pushed in which case this can be disabled.
+                         Nested pushes automatically defer the cleanup.
+         """
++        if stdout is not None:
++            if not isinstance(stdout, t.TextIO):
++                raise TypeError("stdout must be a TextIO instance")
++            self.stdout = stdout
++        if stderr is not None:
++            if not isinstance(stderr, t.TextIO):
++                raise TypeError("stderr must be a TextIO instance")
++            self.stderr = stderr
+         if not cleanup:
+             self._depth += 1
+         try:
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -285,10 +285,21 @@
+         Support colors on Windows if colorama is installed.
+     """
+     if file is None:
+-        if err:
+-            file = _default_text_stderr()
+-        else:
+-            file = _default_text_stdout()
++        # Get the current context to check for custom stdout/stderr
++        from .globals import get_current_context
++
++        ctx = get_current_context(silent=True)
++        if ctx is not None:
++            if err:
++                file = ctx.stderr
++            else:
++                file = ctx.stdout
++
++        if file is None:
++            if err:
++                file = _default_text_stderr()
++            else:
++                file = _default_text_stdout()
+ 
+         # There are no standard streams attached to write to. For example,
+         # pythonw on Windows.

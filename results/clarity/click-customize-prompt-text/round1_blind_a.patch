@@ -1,0 +1,131 @@
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -247,15 +250,34 @@
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+-    prompt = _build_prompt(
+-        text, prompt_suffix, show_default, default, show_choices, type
+-    )
++    if prompt_builder is not None:
++        prompt = prompt_builder(
++            text, prompt_suffix, show_default, default, show_choices, type
++        )
++        if not isinstance(prompt, str):
++            raise TypeError("prompt_builder must return a string")
++    else:
++        prompt = _build_prompt(
++            text, prompt_suffix, show_default, default, show_choices, type
++        )
+ 
+     if confirmation_prompt:
+         if confirmation_prompt is True:
+             confirmation_prompt = _("Repeat for confirmation")
+ 
+-        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
++        if prompt_builder is not None:
++            confirmation_prompt = prompt_builder(
++                confirmation_prompt,
++                prompt_suffix,
++                False,
++                None,
++                True,
++                None,
++            )
++            if not isinstance(confirmation_prompt, str):
++                raise TypeError("prompt_builder must return a string")
++        else:
++            confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
+     while True:
+         while True:
+@@ -293,6 +315,7 @@
+     prompt_suffix: str = ": ",
+     show_default: bool = True,
+     err: bool = False,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> bool:
+     """Prompts for confirmation (yes/no question).
+ 
+@@ -318,12 +341,24 @@
+     .. versionadded:: 4.0
+         Added the ``err`` parameter.
+     """
+-    prompt = _build_prompt(
+-        text,
+-        prompt_suffix,
+-        show_default,
+-        "y/n" if default is None else ("Y/n" if default else "y/N"),
+-    )
++    if prompt_builder is not None:
++        prompt = prompt_builder(
++            text,
++            prompt_suffix,
++            show_default,
++            "y/n" if default is None else ("Y/n" if default else "y/N"),
++            True,
++            None,
++        )
++        if not isinstance(prompt, str):
++            raise TypeError("prompt_builder must return a string")
++    else:
++        prompt = _build_prompt(
++            text,
++            prompt_suffix,
++            show_default,
++            "y/n" if default is None else ("Y/n" if default else "y/N"),
++        )
+ 
+     while True:
+         try:
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2999,6 +2999,7 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        prompt_builder: t.Callable[..., str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3027,6 +3028,7 @@
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.prompt_builder = prompt_builder
+ 
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+@@ -3538,6 +3540,8 @@
+         prompt_kwargs: t.Any = {}
+         if self.show_default is not None:
+             prompt_kwargs["show_default"] = self.show_default
++        if self.prompt_builder is not None:
++            prompt_kwargs["prompt_builder"] = self.prompt_builder
+ 
+         return prompt(
+             self.prompt,

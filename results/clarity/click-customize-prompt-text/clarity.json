@@ -1,0 +1,296 @@
+{
+  "task_id": "click-customize-prompt-text",
+  "k": 3,
+  "models": {
+    "blind_a": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "blind_b": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "blind_c": "deepseek-ai/DeepSeek-V3.2"
+  },
+  "analyst": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+  "rounds": [
+    {
+      "round": 1,
+      "implementations": [
+        {
+          "role": "blind_a",
+          "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "family": "Qwen",
+          "patch_applied": true,
+          "apply_repairs": 0,
+          "suite_repair": false,
+          "suite_passed": true,
+          "suite_detail": " | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.99s",
+          "hidden_passed": 15,
+          "hidden_total": 15,
+          "pass_rate": 1.0,
+          "tests": [
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn",
+              "passed": true,
+              "message": ""
+            }
+          ]
+        },
+        {
+          "role": "blind_b",
+          "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "family": "Qwen",
+          "patch_applied": true,
+          "apply_repairs": 0,
+          "suite_repair": false,
+          "suite_passed": true,
+          "suite_detail": " | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.58s",
+          "hidden_passed": 15,
+          "hidden_total": 15,
+          "pass_rate": 1.0,
+          "tests": [
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn",
+              "passed": true,
+              "message": ""
+            }
+          ]
+        },
+        {
+          "role": "blind_c",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "family": "deepseek-ai",
+          "patch_applied": true,
+          "apply_repairs": 1,
+          "suite_repair": false,
+          "suite_passed": true,
+          "suite_detail": " | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.75s",
+          "hidden_passed": 15,
+          "hidden_total": 15,
+          "pass_rate": 1.0,
+          "tests": [
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn",
+              "passed": true,
+              "message": ""
+            },
+            {
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn",
+              "passed": true,
+              "message": ""
+            }
+          ]
+        }
+      ],
+      "blind_pass_rate": 1.0,
+      "classifications": []
+    }
+  ],
+  "spec_diffs": "",
+  "test_diffs": "",
+  "spec_gaps_fixed": 0,
+  "over_specified_fixed": 0,
+  "s6_rerun": [],
+  "blind_pass_rate_before": 1.0,
+  "blind_pass_rate_after": 1.0
+}

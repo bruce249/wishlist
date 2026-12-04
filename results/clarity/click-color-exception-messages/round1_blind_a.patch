@@ -1,0 +1,102 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -40,6 +40,7 @@
+ 
+     show_color: t.Final[bool | None]
+     message: t.Final[str]
++    color_errors: t.Final[bool | None]
+ 
+     def __init__(self, message: str) -> None:
+         super().__init__(message)
+@@ -47,6 +48,7 @@
+         # the color settings here to be used later on (in `show`)
+         self.show_color = resolve_color_default()
+         self.message = message
++        self.color_errors = None
+ 
+     def format_message(self) -> str:
+         return self.message
+@@ -58,11 +60,19 @@
+         if file is None:
+             file = get_text_stderr()
+ 
+-        echo(
+-            _("Error: {message}").format(message=self.format_message()),
+-            file=file,
+-            color=self.show_color,
+-        )
++        message = self.format_message()
++        if self.color_errors:
++            echo(
++                f"\033[31mError:\033[0m {message}",
++                file=file,
++                color=False,
++            )
++        else:
++            echo(
++                _("Error: {message}").format(message=message),
++                file=file,
++                color=self.show_color,
++            )
+ 
+ 
+ class UsageError(ClickException):
+@@ -104,11 +114,19 @@
+         if self.ctx is not None:
+             color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+-        echo(
+-            _("Error: {message}").format(message=self.format_message()),
+-            file=file,
+-            color=color,
+-        )
++        message = self.format_message()
++        if self.color_errors:
++            echo(
++                f"\033[31mError:\033[0m {message}",
++                file=file,
++                color=False,
++            )
++        else:
++            echo(
++                _("Error: {message}").format(message=message),
++                file=file,
++                color=color,
++            )
+ 
+ 
+ class BadParameter(UsageError):
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        color_errors: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -500,6 +501,12 @@
+ 
+         #: Controls if styling output is wanted or not.
+         self.color = color
++
++        if color_errors is None and parent is not None:
++            color_errors = parent.color_errors
++
++        #: Controls if error messages should be colored.
++        self.color_errors = color_errors
+ 
+         if show_default is None and parent is not None:
+             show_default = parent.show_default
+@@ -1359,6 +1366,10 @@
+                 extra[key] = value
+ 
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
++
++        # Set color_errors from context_settings if not already set
++        if "color_errors" in self.context_settings and ctx.color_errors is None:
++            ctx.color_errors = self.context_settings["color_errors"]
+ 
+         with ctx.scope(cleanup=False):
+             self.parse_args(ctx, args)

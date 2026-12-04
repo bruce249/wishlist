@@ -1,0 +1,190 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -600,6 +600,9 @@
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        *,
++        parent: Group | None = None,
++        parent_args: str | cabc.Sequence[str] | None = None,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -622,6 +625,8 @@
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param parent: the group that owns the command being invoked
++        :param parent_args: the arguments to pass to the parent group
+ 
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+@@ -674,39 +679,136 @@
+             exception: BaseException | None = None
+             exit_code = 0
+ 
+-            if isinstance(args, str):
+-                args = shlex.split(args)
+-
+-            try:
+-                prog_name = extra.pop("prog_name")
+-            except KeyError:
+-                prog_name = self.get_default_prog_name(cli)
+-
+-            try:
+-                return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+-            except SystemExit as e:
+-                exc_info = sys.exc_info()
+-                e_code = t.cast("int | t.Any | None", e.code)
+-
+-                if e_code is None:
+-                    e_code = 0
+-
+-                if e_code != 0:
++            if parent_args is not None:
++                if parent is None:
++                    raise TypeError("parent is required when parent_args is set")
++                if not isinstance(parent, Group):
++                    raise TypeError("parent must be a Group")
++
++                if isinstance(parent_args, str):
++                    parent_args = shlex.split(parent_args)
++
++                if isinstance(args, str):
++                    args = shlex.split(args)
++
++                # Validate parent args before running anything
++                try:
++                    parent.main(
++                        args=parent_args or (),
++                        prog_name=self.get_default_prog_name(parent),
++                        standalone_mode=False,
++                        **extra,
++                    )
++                except SystemExit as e:
++                    exc_info = sys.exc_info()
++                    e_code = t.cast("int | t.Any | None", e.code)
++
++                    if e_code is None:
++                        e_code = 0
++
++                    if e_code != 0:
++                        exception = e
++
++                    if not isinstance(e_code, int):
++                        sys.stdout.write(str(e_code))
++                        sys.stdout.write("\n")
++                        e_code = 1
++
++                    exit_code = e_code
++                except Exception as e:
++                    if not catch_exceptions:
++                        raise
+                     exception = e
+-
+-                if not isinstance(e_code, int):
+-                    sys.stdout.write(str(e_code))
+-                    sys.stdout.write("\n")
+-                    e_code = 1
+-
+-                exit_code = e_code
+-
+-            except Exception as e:
+-                if not catch_exceptions:
+-                    raise
+-                exception = e
+-                exit_code = 1
+-                exc_info = sys.exc_info()
++                    exit_code = 1
++                    exc_info = sys.exc_info()
++
++                # Run the parent with parent_args and then the subcommand
++                if exit_code == 0:
++                    # Get the command from the parent to ensure we're using the right one
++                    cmd = parent.get_command(None)
++                    if cmd is not cli:
++                        # Check if the command is registered under a different name
++                        # We need to find the registered name for the command
++                        registered_name = None
++                        for name in parent.list_commands(None):
++                            if parent.get_command(None, name) is cli:
++                                registered_name = name
++                                break
++                        
++                        if registered_name is None:
++                            raise UsageError(
++                                f"'{cli.name}' is not a command on '{parent.name}'."
++                            )
++
++                        # Insert the registered name between parent_args and args
++                        final_args = list(parent_args) + [registered_name] + list(args or ())
++                    else:
++                        final_args = list(parent_args) + list(args or ())
++
++                    try:
++                        return_value = cli.main(
++                            args=final_args,
++                            prog_name=self.get_default_prog_name(cli),
++                            **extra,
++                        )
++                    except SystemExit as e:
++                        exc_info = sys.exc_info()
++                        e_code = t.cast("int | t.Any | None", e.code)
++
++                        if e_code is None:
++                            e_code = 0
++
++                        if e_code != 0:
++                            exception = e
++
++                        if not isinstance(e_code, int):
++                            sys.stdout.write(str(e_code))
++                            sys.stdout.write("\n")
++                            e_code = 1
++
++                        exit_code = e_code
++
++                    except Exception as e:
++                        if not catch_exceptions:
++                            raise
++                        exception = e
++                        exit_code = 1
++                        exc_info = sys.exc_info()
++            else:
++                if isinstance(args, str):
++                    args = shlex.split(args)
++
++                try:
++                    prog_name = extra.pop("prog_name")
++                except KeyError:
++                    prog_name = self.get_default_prog_name(cli)
++
++                try:
++                    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
++                except SystemExit as e:
++                    exc_info = sys.exc_info()
++                    e_code = t.cast("int | t.Any | None", e.code)
++
++                    if e_code is None:
++                        e_code = 0
++
++                    if e_code != 0:
++                        exception = e
++
++                    if not isinstance(e_code, int):
++                        sys.stdout.write(str(e_code))
++                        sys.stdout.write("\n")
++                        e_code = 1
++
++                    exit_code = e_code
++
++                except Exception as e:
++                    if not catch_exceptions:
++                        raise
++                    exception = e
++                    exit_code = 1
++                    exc_info = sys.exc_info()
++
+             finally:
+                 sys.stdout.flush()
+                 sys.stderr.flush()

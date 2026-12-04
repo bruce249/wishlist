@@ -19,7 +19,9 @@ triage = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
 spec_writer = "Qwen/Qwen3-Coder-480B-A35B-Instruct"
 reference_implementer = "Qwen/Qwen3-Coder-480B-A35B-Instruct"
 test_writer = "Qwen/Qwen3-Coder-480B-A35B-Instruct"
-blind_a = ""
-blind_b = ""
-blind_c = ""
-analyst = ""
+# Confirmed on https://router.huggingface.co/v1/models on 2026-12-04, after v1-valid.
+# blind_a and blind_b are one family. blind_c is a second family.
+blind_a = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+blind_b = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+blind_c = "deepseek-ai/DeepSeek-V3.2"
+analyst = "Qwen/Qwen3-Coder-480B-A35B-Instruct"

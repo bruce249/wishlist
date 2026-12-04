@@ -1,0 +1,328 @@
+PATH: src/click/termui.py
+OLD:
+```
+def prompt(
+    text: str,
+    default: str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: None = None,
+    value_proc: None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+) -> str: ...
+```
+NEW:
+```
+def prompt(
+    text: str,
+    default: str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: None = None,
+    value_proc: None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+    prompt_builder: t.Callable[..., str] | None = None,
+) -> str: ...
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+@t.overload
+def prompt(
+    text: str,
+    default: V | str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[V, str] | type[V] | None = None,
+    value_proc: t.Callable[[str], V] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+) -> V: ...
+```
+NEW:
+```
+@t.overload
+def prompt(
+    text: str,
+    default: V | str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[V, str] | type[V] | None = None,
+    value_proc: t.Callable[[str], V] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+    prompt_builder: t.Callable[..., str] | None = None,
+) -> V: ...
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+def prompt(
+    text: str,
+    default: V | str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[V, str] | type[V] | None = None,
+    value_proc: t.Callable[[str], V] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+) -> V:
+```
+NEW:
+```
+def prompt(
+    text: str,
+    default: V | str | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[V, str] | type[V] | None = None,
+    value_proc: t.Callable[[str], V] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+    prompt_builder: t.Callable[..., str] | None = None,
+) -> V:
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+    if value_proc is None:
+        value_proc = convert_type(type, default)
+
+    prompt = _build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    )
+
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+```
+NEW:
+```
+    if value_proc is None:
+        value_proc = convert_type(type, default)
+
+    if prompt_builder is not None:
+        if not callable(prompt_builder):
+            raise TypeError("prompt_builder must be callable")
+        prompt = prompt_builder(
+            text, prompt_suffix, show_default, default, show_choices, type
+        )
+        if not isinstance(prompt, str):
+            raise TypeError("prompt_builder must return a string")
+    else:
+        prompt = _build_prompt(
+            text, prompt_suffix, show_default, default, show_choices, type
+        )
+
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+
+        if prompt_builder is not None:
+            confirmation_prompt = prompt_builder(
+                confirmation_prompt,
+                prompt_suffix,
+                False,
+                None,
+                True,
+                None,
+            )
+            if not isinstance(confirmation_prompt, str):
+                raise TypeError("prompt_builder must return a string")
+        else:
+            confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+def confirm(
+    text: str,
+    default: bool | None = False,
+    abort: bool = False,
+    prompt_suffix: str = ": ",
+    show_default: bool = True,
+    err: bool = False,
+) -> bool:
+```
+NEW:
+```
+def confirm(
+    text: str,
+    default: bool | None = False,
+    abort: bool = False,
+    prompt_suffix: str = ": ",
+    show_default: bool = True,
+    err: bool = False,
+    prompt_builder: t.Callable[..., str] | None = None,
+) -> bool:
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+    prompt = _build_prompt(
+        text,
+        prompt_suffix,
+        show_default,
+        "y/n" if default is None else ("Y/n" if default else "y/N"),
+    )
+```
+NEW:
+```
+    if prompt_builder is not None:
+        if not callable(prompt_builder):
+            raise TypeError("prompt_builder must be callable")
+        prompt = prompt_builder(
+            text,
+            prompt_suffix,
+            show_default,
+            "y/n" if default is None else ("Y/n" if default else "y/N"),
+            True,
+            None,
+        )
+        if not isinstance(prompt, str):
+            raise TypeError("prompt_builder must return a string")
+    else:
+        prompt = _build_prompt(
+            text,
+            prompt_suffix,
+            show_default,
+            "y/n" if default is None else ("Y/n" if default else "y/N"),
+        )
+```
+
+PATH: src/click/core.py
+OLD:
+```
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+```
+NEW:
+```
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        prompt_builder: t.Callable[..., str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+```
+
+PATH: src/click/core.py
+OLD:
+```
+        self.prompt = prompt_text
+        self.confirmation_prompt = confirmation_prompt
+        self.prompt_required = prompt_required
+        self.hide_input = hide_input
+        self.hidden = hidden
+```
+NEW:
+```
+        self.prompt = prompt_text
+        self.confirmation_prompt = confirmation_prompt
+        self.prompt_required = prompt_required
+        self.hide_input = hide_input
+        self.hidden = hidden
+        self.prompt_builder = prompt_builder
+```
+
+PATH: src/click/core.py
+OLD:
+```
+        # If show_default is given, provide this to `prompt` as well,
+        # otherwise we use `prompt`'s default behavior
+        prompt_kwargs: t.Any = {}
+        if self.show_default is not None:
+            prompt_kwargs["show_default"] = self.show_default
+
+        return prompt(
+            self.prompt,
+            # Use ``None`` to inform the prompt() function to reiterate until a valid
+            # value is provided by the user if we have no default.
+            default=self._hide_unset(default),
+            type=self.type,
+            hide_input=self.hide_input,
+            show_choices=self.show_choices,
+            confirmation_prompt=self.confirmation_prompt,
+            value_proc=lambda x: self.process_value(ctx, x),
+            **prompt_kwargs,
+        )
+```
+NEW:
+```
+        # If show_default is given, provide this to `prompt` as well,
+        # otherwise we use `prompt`'s default behavior
+        prompt_kwargs: t.Any = {}
+        if self.show_default is not None:
+            prompt_kwargs["show_default"] = self.show_default
+        if self.prompt_builder is not None:
+            prompt_kwargs["prompt_builder"] = self.prompt_builder
+
+        return prompt(
+            self.prompt,
+            # Use ``None`` to inform the prompt() function to reiterate until a valid
+            # value is provided by the user if we have no default.
+            default=self._hide_unset(default),
+            type=self.type,
+            hide_input=self.hide_input,
+            show_choices=self.show_choices,
+            confirmation_prompt=self.confirmation_prompt,
+            value_proc=lambda x: self.process_value(ctx, x),
+            **prompt_kwargs,
+        )
+```

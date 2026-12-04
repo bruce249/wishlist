@@ -1,0 +1,122 @@
+Looking at the requirements, I need to modify the `invoke` method in `CliRunner` to support `parent` and `parent_args` parameters. The key changes are:
+
+1. Add `parent` and `parent_args` as keyword-only parameters with default `None`
+2. Validate that if `parent_args` is provided, `parent` must also be provided
+3. Validate that `parent` must be a `Group` if provided
+4. When `parent` is provided, we need to run the parent group with `parent_args`, then find and run the subcommand with `args`
+5. The subcommand name should be inserted between `parent_args` and `args`
+
+Here are the changes:
+
+PATH: src/click/testing.py
+OLD:
+```
+    def invoke(
+        self,
+        cli: Command,
+        args: str | cabc.Sequence[str] | None = None,
+        input: str | bytes | t.IO[t.Any] | None = None,
+        env: cabc.Mapping[str, str | None] | None = None,
+        catch_exceptions: bool | None = None,
+        color: bool = False,
+        **extra: t.Any,
+    ) -> Result:
+```
+
+NEW:
+```
+    def invoke(
+        self,
+        cli: Command,
+        args: str | cabc.Sequence[str] | None = None,
+        input: str | bytes | t.IO[t.Any] | None = None,
+        env: cabc.Mapping[str, str | None] | None = None,
+        catch_exceptions: bool | None = None,
+        color: bool = False,
+        *,
+        parent: Command | None = None,
+        parent_args: str | cabc.Sequence[str] | None = None,
+        **extra: t.Any,
+    ) -> Result:
+```
+
+PATH: src/click/testing.py
+OLD:
+```
+            if isinstance(args, str):
+                args = shlex.split(args)
+
+            try:
+                prog_name = extra.pop("prog_name")
+            except KeyError:
+                prog_name = self.get_default_prog_name(cli)
+
+            try:
+                return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+```
+
+NEW:
+```
+            if isinstance(args, str):
+                args = shlex.split(args)
+
+            if parent_args is not None:
+                if parent is None:
+                    raise TypeError("parent is required when parent_args is set")
+                if not isinstance(parent, Group):
+                    raise TypeError("parent must be a Group")
+            elif parent is not None:
+                if not isinstance(parent, Group):
+                    raise TypeError("parent must be a Group")
+
+            if parent is not None:
+                if isinstance(parent_args, str):
+                    parent_args = shlex.split(parent_args)
+                else:
+                    parent_args = list(parent_args or ())
+
+                # Find the subcommand name from the parent group
+                from click import Group
+                
+                # Get all command names from the parent
+                cmd_names = parent.list_commands(ctx=None)
+                subcommand_name = None
+                
+                # Find which name corresponds to the given command object
+                for name in cmd_names:
+                    cmd = parent.get_command(ctx=None, cmd_name=name)
+                    if cmd is cli:
+                        subcommand_name = name
+                        break
+                
+                if subcommand_name is None:
+                    raise UsageError(
+                        f"'{cli.name}' is not a command on '{parent.name}'."
+                    )
+                
+                # Build the full argument list: parent_args + subcommand_name + args
+                full_args = list(parent_args) + [subcommand_name] + list(args or [])
+                
+                # Use the parent as the CLI to invoke
+                cli_to_invoke = parent
+            else:
+                full_args = list(args or [])
+                cli_to_invoke = cli
+
+            try:
+                prog_name = extra.pop("prog_name")
+            except KeyError:
+                prog_name = self.get_default_prog_name(cli_to_invoke)
+
+            try:
+                return_value = cli_to_invoke.main(args=full_args, prog_name=prog_name, **extra)
+```
+
+Note: I need to import `Group` and `UsageError` from `click`. Also, I need to handle the case where `parent` is provided but `parent_args` is `None` (should be treated as empty list). The code above handles this by converting `parent_args` to a list with `list(parent_args or ())`.
+
+The changes ensure that:
+1. When `parent` is provided, we find the subcommand name from the parent's command list
+2. We build the full argument list with parent_args, subcommand name, and args
+3. We invoke the parent command with the full argument list
+4. All validation errors are raised to the caller (not caught by `catch_exceptions`)
+5. The existing behavior when `parent` is not provided remains unchanged

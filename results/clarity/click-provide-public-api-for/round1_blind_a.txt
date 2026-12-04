@@ -1,0 +1,223 @@
+PATH: src/click/core.py
+OLD:
+```
+    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+    ) -> None:
+```
+NEW:
+```
+    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+        stdout: t.TextIO | None = None,
+        stderr: t.TextIO | None = None,
+    ) -> None:
+```
+
+PATH: src/click/core.py
+OLD:
+```
+        self.show_default = show_default
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+        # and both fall back to their default value.
+        self._param_default_explicit = {}
+        self._exit_stack = ExitStack()
+```
+NEW:
+```
+        self.show_default = show_default
+
+        #: The stdout stream to use for this context.
+        self.stdout = stdout
+        #: The stderr stream to use for this context.
+        self.stderr = stderr
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+        # and both fall back to their default value.
+        self._param_default_explicit = {}
+        self._exit_stack = ExitStack()
+```
+
+PATH: src/click/core.py
+OLD:
+```
+    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+```
+NEW:
+```
+    def scope(
+        self, cleanup: bool = True, *, stdout: t.TextIO | None = None, stderr: t.TextIO | None = None
+    ) -> cabc.Generator[Context]:
+```
+
+PATH: src/click/core.py
+OLD:
+```
+        """
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+```
+NEW:
+```
+        """
+        if stdout is not None:
+            if not isinstance(stdout, t.TextIO):
+                raise TypeError("stdout must be a TextIO instance")
+            self.stdout = stdout
+        if stderr is not None:
+            if not isinstance(stderr, t.TextIO):
+                raise TypeError("stderr must be a TextIO instance")
+            self.stderr = stderr
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+```
+
+PATH: src/click/utils.py
+OLD:
+```
+def echo(
+    message: object = None,
+    file: t.IO[t.Any] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+) -> None:
+```
+NEW:
+```
+def echo(
+    message: object = None,
+    file: t.IO[t.Any] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+) -> None:
+```
+
+PATH: src/click/utils.py
+OLD:
+```
+    if file is None:
+        if err:
+            file = _default_text_stderr()
+        else:
+            file = _default_text_stdout()
+
+        # There are no standard streams attached to write to. For example,
+        # pythonw on Windows.
+        if file is None:
+            return
+```
+NEW:
+```
+    if file is None:
+        # Get the current context to check for custom stdout/stderr
+        from .globals import get_current_context
+
+        ctx = get_current_context(silent=True)
+        if ctx is not None:
+            if err:
+                file = ctx.stderr
+            else:
+                file = ctx.stdout
+
+        if file is None:
+            if err:
+                file = _default_text_stderr()
+            else:
+                file = _default_text_stdout()
+
+        # There are no standard streams attached to write to. For example,
+        # pythonw on Windows.
+        if file is None:
+            return
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+def secho(
+    message: t.Any | None = None,
+    file: t.IO[t.AnyStr] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+    **styles: t.Any,
+) -> None:
+```
+NEW:
+```
+def secho(
+    message: t.Any | None = None,
+    file: t.IO[t.AnyStr] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+    **styles: t.Any,
+) -> None:
+```
+
+PATH: src/click/termui.py
+OLD:
+```
+    return echo(message, file=file, nl=nl, err=err, color=color)
+```
+NEW:
+```
+    return echo(message, file=file, nl=nl, err=err, color=color)
+```

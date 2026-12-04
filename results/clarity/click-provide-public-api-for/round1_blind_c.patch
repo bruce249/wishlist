@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 1234567..abcdefg 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -345,6 +345,8 @@ class Context:
+         resilient_parsing: bool = False,
+         allow_extra_args: bool | None = None,
+         allow_interspersed_args: bool | None = None,
+         ignore_unknown_options: bool | None = None,
+         help_option_names: list[str] | None = None,
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        stdout: t.TextIO | None = None,
++        stderr: t.TextIO | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -510,6 +512,16 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if stdout is None and parent is not None:
++            stdout = parent.stdout
++
++        if stderr is None and parent is not None:
++            stderr = parent.stderr
++
++        #: The output stream for normal output.
++        self.stdout: t.TextIO | None = stdout
++        #: The output stream for error output.
++        self.stderr: t.TextIO | None = stderr
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -573,7 +585,9 @@ class Context:
+         self._exit_stack = ExitStack()
+ 
+     @property
+-    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
++    def scope(
++        self, cleanup: bool = True, *, stdout: t.TextIO | None = None, stderr: t.TextIO | None = None
++    ) -> cabc.Generator[Context]:
+         """This helper method can be used with the context object to promote
+         it to the current thread local (see :func:`get_current_context`).
+         The default behavior of this is to invoke the cleanup functions which
+@@ -600,6 +614,20 @@ class Context:
+                         not.  The default is to run these functions.  In
+                         some situations the context only wants to be
+                         temporarily pushed in which case this can be disabled.
+                         Nested pushes automatically defer the cleanup.
++        :param stdout: Override the stdout stream for this context.
++        :param stderr: Override the stderr stream for this context.
+         """
++        if stdout is not None:
++            if not isinstance(stdout, t.TextIO):
++                raise TypeError("stdout must be a TextIO instance")
++            self.stdout = stdout
++
++        if stderr is not None:
++            if not isinstance(stderr, t.TextIO):
++                raise TypeError("stderr must be a TextIO instance")
++            self.stderr = stderr
++
+         if not cleanup:
+             self._depth += 1
+         try:
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 1234567..abcdefg 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -240,6 +240,8 @@ def echo(
+     color: bool | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+     for different data, files, and environments.
+ 
+@@ -284,13 +286,25 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    ctx = get_current_context(silent=True)
++
+     if file is None:
+         if err:
+-            file = _default_text_stderr()
++            if ctx is not None and ctx.stderr is not None:
++                file = ctx.stderr
++            else:
++                file = _default_text_stderr()
+         else:
+-            file = _default_text_stdout()
++            if ctx is not None and ctx.stdout is not None:
++                file = ctx.stdout
++            else:
++                file = _default_text_stdout()
+ 
+         # There are no standard streams attached to write to. For example,
+         # pythonw on Windows.
+         if file is None:
+             return

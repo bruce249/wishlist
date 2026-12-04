@@ -11,6 +11,10 @@ R4. Help text stays attached when space is suppressed. `CompletionItem("notes", 
 R5. The installed completion scripts recognize the prefix. Bash source contains `compopt -o nospace` and `${type#nospace:}`. Zsh source contains `compadd -S ''` and `${type#nospace:}`. Fish source contains `string match -q "nospace:*"`. PowerShell source contains `StartsWith('nospace:')` and `Substring(8)`. Suggestions that do not opt out keep the historical type token, so existing completion output is unchanged.
 R6. A non-boolean `add_space` raises `TypeError` with the message `add_space must be a boolean`. This includes the string `no` and the integer `1`. A non-boolean `complete_add_space` raises `TypeError` with the message `complete_add_space must be a boolean`, both from `click.Option([...], complete_add_space="no")` and from `@click.option("--json", complete_add_space=1)`.
 
+The installed completion scripts for bash and zsh must include `compopt -o nospace` and `${type#nospace:}` in their source output.
+
+The installed completion scripts for fish and PowerShell must include `string match -q "nospace:*"`, `StartsWith('nospace:')`, and `Substring(8)` in their source output.
+
 ## Public interface
 `add_space` is a keyword-only argument of `click.shell_completion.CompletionItem`, defaulting to `True`. `complete_add_space` is an argument of `click.option` and `click.Option`, defaulting to `True`. `CompletionItem` is importable from `click.shell_completion`. `click.option` and `click.Option` stay importable from `click`.
 

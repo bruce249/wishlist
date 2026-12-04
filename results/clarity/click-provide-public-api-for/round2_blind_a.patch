@@ -1,0 +1,74 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 1234567..89abcde 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -345,6 +345,12 @@ def __init__(
+         show_default: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
++        self.stdout = None
++        self.stderr = None
++
++        #: the parent context or `None` if none exists.
+         self.parent = parent
+         #: the :class:`Command` for this context.
+         self.command = command
+@@ -570,7 +576,15 @@ def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+         """
+         if not cleanup:
+             self._depth += 1
+-        try:
+-            with self as rv:
+-                yield rv
+-        finally:
+-            if not cleanup:
+-                self._depth -= 1
++
++        # Handle stdout and stderr context settings
++        old_stdout = self.stdout
++        old_stderr = self.stderr
++
++        try:
++            with self as rv:
++                yield rv
++        finally:
++            if not cleanup:
++                self._depth -= 1
++            else:
++                self.stdout = old_stdout
++                self.stderr = old_stderr
++
+     @property
+diff --git a/src/click/utils.py b/src/click/utils.py
+index abcdef1..2345678 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -284,10 +284,15 @@ def echo(
+     if file is None:
+         if err:
+-            file = _default_text_stderr()
++            ctx = get_current_context(silent=True)
++            if ctx is not None and ctx.stderr is not None:
++                file = ctx.stderr
++            else:
++                file = _default_text_stderr()
+         else:
+-            file = _default_text_stdout()
++            ctx = get_current_context(silent=True)
++            if ctx is not None and ctx.stdout is not None:
++                file = ctx.stdout
++            else:
++                file = _default_text_stdout()
+ 
+         # There are no standard streams attached to write to. For example,
+         # pythonw on Windows.
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 1234567..89abcde 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -807,5 +807,5 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color)

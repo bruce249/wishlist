@@ -11,6 +11,14 @@ R4. A bad parent option fails before the subcommand callback runs. `parent_args=
 R5. `parent_args` without `parent` raises `TypeError` with the message `parent is required when parent_args is set`. The exception is raised to the caller and is not only stored on a `Result`. `parent` set to a `click.Command` that is not a `click.Group` raises `TypeError` with the message `parent must be a Group`, also to the caller.
 R6. If `parent.get_command` never returns the same object as the command passed to `invoke`, the runner raises `click.UsageError` to the caller with the message `'{command.name}' is not a command on '{parent.name}'.`. A command object registered as both `zebra` and `alpha` uses the earliest name from `list_commands`. For the default group that order is sorted, so the name is `alpha`, and the subcommand's `ctx.info_name` is `alpha`.
 
+The runner must ensure that the group callback is executed before the subcommand, with `parent_args` applied to the group.
+
+The subcommand's context must have `ctx.parent.command` pointing to the group and `ctx.info_name` set to the subcommand's registered name.
+
+When `parent_args` is omitted, the group must be invoked with its default option values.
+
+If `parent_args` is a string, it must be split using the same shell-like rules used for `args`.
+
 ## Public interface
 `parent` and `parent_args` are keyword-only arguments of `click.testing.CliRunner.invoke`. `parent` defaults to `None`. `parent_args` defaults to `None`. `CliRunner` stays importable from `click.testing` and from `click`.
 

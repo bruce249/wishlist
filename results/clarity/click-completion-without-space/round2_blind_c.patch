@@ -1,0 +1,138 @@
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -78,23 +78,30 @@
+     :param type: Tells the shell script to provide special completion
+         support for the type. Click uses ``"dir"`` and ``"file"``.
+     :param help: String shown next to the value if supported.
++    :param add_space: Whether to add a space after the suggestion.
++        Defaults to ``True``.
+     :param kwargs: Arbitrary metadata. The built-in implementations
+         don't use this, but custom type completions paired with custom
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "add_space", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        *,
++        add_space: bool = True,
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(add_space, bool):
++            raise TypeError("add_space must be a boolean")
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        self.add_space: bool = add_space
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+@@ -112,6 +119,11 @@
+ 
+     for completion in $response; do
+         IFS=',' read type value <<< "$completion"
++
++        if [[ $type == 'nospace:'* ]]; then
++            compopt -o nospace
++            type="${type#nospace:}"
++        fi
+ 
+         if [[ $type == 'dir' ]]; then
+             COMPREPLY=()
+@@ -152,6 +164,11 @@
+ %(complete_var)s=zsh_complete %(prog_name)s)}")
+ 
+     for type key descr in ${response}; do
++        if [[ "$type" == 'nospace:'* ]]; then
++            compadd -S ''
++            type="${type#nospace:}"
++        fi
++
+         if [[ "$type" == "plain" ]]; then
+             if [[ "$descr" == "_" ]]; then
+                 completions+=("$key")
+@@ -191,6 +208,10 @@
+     for completion in $response;
+         set -l metadata (string split "," $completion);
+ 
++        if string match -q "nospace:*" $metadata[1];
++            set metadata[1] (string sub -s 9 $metadata[1]);
++        end;
++
+         if test $metadata[1] = "dir";
+             __fish_complete_directories $metadata[2];
+         else if test $metadata[1] = "file";
+@@ -243,6 +264,10 @@
+         $value = $lines[$i + 1]
+         $descr = $lines[$i + 2]
+         if (-not $type) { continue }
++
++        if ($type.StartsWith('nospace:')) {
++            $type = $type.Substring(8)
++        }
+ 
+         if ($type -eq 'plain') {
+             $tip = if ($descr -and $descr -ne '_') { $descr } else { $value }
+@@ -441,7 +466,10 @@
+         return args, incomplete
+ 
+     def format_completion(self, item: CompletionItem[t.Any]) -> str:
+-        return f"{item.type},{item.value}"
++        type_str = item.type
++        if not item.add_space:
++            type_str = f"nospace:{type_str}"
++        return f"{type_str},{item.value}"
+ 
+ 
+ class ZshComplete(ShellComplete):
+@@ -473,7 +501,10 @@
+         # (The zsh completion script is potentially widely deployed, and thus harder to
+         # fix than this method.)
+         value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+-        return f"{item.type}\n{value}\n{help_}"
++        type_str = item.type
++        if not item.add_space:
++            type_str = f"nospace:{type_str}"
++        return f"{type_str}\n{value}\n{help_}"
+ 
+ 
+ class FishComplete(ShellComplete):
+@@ -506,11 +537,14 @@
+         # Command substitutions found in ARGUMENTS should return a newline-
+         # separated list of arguments, and each argument may optionally have a tab
+         # character followed by the argument description.
++        type_str = item.type
++        if not item.add_space:
++            type_str = f"nospace:{type_str}"
+         if item.help:
+             help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+-            return f"{item.type},{item.value}\t{help_}"
+-
+-        return f"{item.type},{item.value}"
++            return f"{type_str},{item.value}\t{help_}"
++
++        return f"{type_str},{item.value}"
+ 
+ 
+ class PowerShellComplete(ShellComplete):
+@@ -540,11 +574,14 @@
+         # Multi-line help text would break that framing, so collapse
+         # newlines and carriage returns to spaces. The literal "_"
+         # sentinel matches what ZshComplete uses for "no help text".
++        type_str = item.type
++        if not item.add_space:
++            type_str = f"nospace:{type_str}"
+         if item.help:
+             help_ = item.help.replace("\r", " ").replace("\n", " ")
+         else:
+             help_ = "_"
+-        return f"{item.type}\n{item.value}\n{help_}"
++        return f"{type_str}\n{item.value}\n{help_}"
+ 
+ 
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {

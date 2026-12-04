@@ -1,0 +1,71 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -600,6 +600,9 @@
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        *,
++        parent: Command | None = None,
++        parent_args: str | cabc.Sequence[str] | None = None,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -677,13 +680,56 @@
+             if isinstance(args, str):
+                 args = shlex.split(args)
+ 
++            if parent_args is not None:
++                if parent is None:
++                    raise TypeError("parent is required when parent_args is set")
++                if not isinstance(parent, Group):
++                    raise TypeError("parent must be a Group")
++            elif parent is not None:
++                if not isinstance(parent, Group):
++                    raise TypeError("parent must be a Group")
++
++            if parent is not None:
++                if isinstance(parent_args, str):
++                    parent_args = shlex.split(parent_args)
++                else:
++                    parent_args = list(parent_args or ())
++
++                # Find the subcommand name from the parent group
++                from click import Group
++                
++                # Get all command names from the parent
++                cmd_names = parent.list_commands(ctx=None)
++                subcommand_name = None
++                
++                # Find which name corresponds to the given command object
++                for name in cmd_names:
++                    cmd = parent.get_command(ctx=None, cmd_name=name)
++                    if cmd is cli:
++                        subcommand_name = name
++                        break
++                
++                if subcommand_name is None:
++                    raise UsageError(
++                        f"'{cli.name}' is not a command on '{parent.name}'."
++                    )
++                
++                # Build the full argument list: parent_args + subcommand_name + args
++                full_args = list(parent_args) + [subcommand_name] + list(args or [])
++                
++                # Use the parent as the CLI to invoke
++                cli_to_invoke = parent
++            else:
++                full_args = list(args or [])
++                cli_to_invoke = cli
++
+             try:
+                 prog_name = extra.pop("prog_name")
+             except KeyError:
+-                prog_name = self.get_default_prog_name(cli)
++                prog_name = self.get_default_prog_name(cli_to_invoke)
+ 
+             try:
+-                return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
++                return_value = cli_to_invoke.main(args=full_args, prog_name=prog_name, **extra)
+             except SystemExit as e:
+                 exc_info = sys.exc_info()
+                 e_code = t.cast("int | t.Any | None", e.code)

@@ -1,0 +1,545 @@
+Looking at the provided source files and requirements, I need to implement the `color_errors` feature. Let me analyze what needs to be changed:
+
+1. First, I need to add `color_errors` parameter to `Context.__init__` in `src/click/core.py`
+2. I need to modify `ClickException.show()` and `UsageError.show()` in `src/click/exceptions.py` to use the `color_errors` setting
+3. I need to ensure `color_errors` inheritance works properly
+
+Let me start with the changes:
+
+PATH: src/click/core.py
+OLD:
+```
+    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+    ) -> None:
+```
+
+NEW:
+```
+    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+        color_errors: bool | None = None,
+    ) -> None:
+```
+
+PATH: src/click/core.py
+OLD:
+```
+        if color is None and parent is not None:
+            color = parent.color
+
+        #: Controls if styling output is wanted or not.
+        self.color = color
+
+        if show_default is None and parent is not None:
+            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+```
+
+NEW:
+```
+        if color is None and parent is not None:
+            color = parent.color
+
+        #: Controls if styling output is wanted or not.
+        self.color = color
+
+        if show_default is None and parent is not None:
+            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+
+        if color_errors is None and parent is not None:
+            color_errors = parent.color_errors
+
+        #: Controls if error prefix should be colored.
+        self.color_errors = color_errors
+```
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=self.show_color,
+        )
+```
+
+NEW:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        message = self.format_message()
+        # Check if we should color the error prefix
+        if hasattr(self, 'ctx') and self.ctx is not None and self.ctx.color_errors:
+            # Only color the prefix if color is enabled globally
+            if self.ctx.color:
+                echo(
+                    f"\033[31mError:\033[0m {message}",
+                    file=file,
+                    color=False,  # Don't let echo add color, we already did
+                )
+                return
+        
+        echo(
+            _("Error: {message}").format(message=message),
+            file=file,
+            color=self.show_color,
+        )
+```
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            help_names = self.ctx.command.get_help_option_names(self.ctx)
+            # Pick the longest name (like ``--help`` over ``-h``) for
+            # readability in error messages.
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path,
+                option=max(help_names, key=len),
+            )
+            hint = f"{hint}\n"
+        if self.ctx is not None:
+            color = self.ctx.color
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=color,
+        )
+```
+
+NEW:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            help_names = self.ctx.command.get_help_option_names(self.ctx)
+            # Pick the longest name (like ``--help`` over ``-h``) for
+            # readability in error messages.
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path,
+                option=max(help_names, key=len),
+            )
+            hint = f"{hint}\n"
+        if self.ctx is not None:
+            color = self.ctx.color
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        
+        message = self.format_message()
+        # Check if we should color the error prefix
+        if self.ctx is not None and self.ctx.color_errors:
+            # Only color the prefix if color is enabled globally
+            if self.ctx.color:
+                echo(
+                    f"\033[31mError:\033[0m {message}",
+                    file=file,
+                    color=False,  # Don't let echo add color, we already did
+                )
+                return
+        
+        echo(
+            _("Error: {message}").format(message=message),
+            file=file,
+            color=color,
+        )
+```
+
+PATH: src/click/core.py
+OLD:
+```
+    def _make_sub_context(self, command: Command) -> Context:
+        """Create a new context of the same type as this context, but
+        for a new command.
+
+        :meta private:
+        """
+        return type(self)(command, info_name=command.name, parent=self)
+```
+
+NEW:
+```
+    def _make_sub_context(self, command: Command) -> Context:
+        """Create a new context of the same type as this context, but
+        for a new command.
+
+        :meta private:
+        """
+        return type(self)(command, info_name=command.name, parent=self)
+```
+
+Wait, I need to also handle the type checking for `color_errors`. Let me add that:
+
+PATH: src/click/core.py
+OLD:
+```
+        if color_errors is None and parent is not None:
+            color_errors = parent.color_errors
+
+        #: Controls if error prefix should be colored.
+        self.color_errors = color_errors
+```
+
+NEW:
+```
+        if color_errors is None and parent is not None:
+            color_errors = parent.color_errors
+        elif color_errors is not None and not isinstance(color_errors, bool):
+            raise TypeError("color_errors must be a boolean")
+
+        #: Controls if error prefix should be colored.
+        self.color_errors = color_errors
+```
+
+Actually, I also need to handle the case where `color_errors` comes from `context_settings`. Let me check the `make_context` method:
+
+PATH: src/click/core.py
+OLD:
+```
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+
+        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+
+        with ctx.scope(cleanup=False):
+            self.parse_args(ctx, args)
+        return ctx
+```
+
+The type checking will happen in `Context.__init__`, so that should be sufficient. However, I realize I need to also update the `ClickException` constructor to cache the `color_errors` setting. Let me check the current implementation:
+
+Looking at the `ClickException.__init__`, it caches `show_color = resolve_color_default()`. But actually, the requirements say we should use the context's `color_errors` setting, not cache it in the exception. The current implementation in `ClickException.show()` already checks `self.ctx.color_errors`, so we don't need to cache it.
+
+Actually, wait - I need to look more carefully. The `ClickException` doesn't have access to `ctx` in its constructor. But in `UsageError`, we have `self.ctx`. For `ClickException`, we need a different approach. Let me re-examine...
+
+Actually, looking at the requirements again, R1 says "The prefix should be red only when a context asks for it." So we need to check the context. For `ClickException`, we don't have a context unless it's passed. But looking at the code, `ClickException` doesn't store a context. However, `UsageError` does store `self.ctx`.
+
+Looking at how exceptions are raised in Click, when `ctx.fail()` is called, it creates a `UsageError` with the context. So for regular `ClickException`, we might not have a context. But the requirements show examples where `ClickException` is raised directly from a command callback, and in that case, the context should be available when `show()` is called.
+
+Actually, I see - when an exception is raised from a command, Click catches it and calls `show()` on it. At that point, the context should be available. Let me check how exceptions are handled...
+
+Looking at the traceback, when an exception is raised, it goes through the invocation chain. The context should be available in the current scope. But `ClickException` doesn't store it.
+
+Hmm, I think I need to modify the approach. Let me look for where exceptions are caught and shown. Actually, the `show()` method is called somewhere in the Click infrastructure, and at that point, we should have access to the current context.
+
+Actually, looking more carefully at the `ClickException.show()` method I modified, I'm checking `if hasattr(self, 'ctx') and self.ctx is not None`. But `ClickException` doesn't have a `ctx` attribute! Only `UsageError` does. So my current approach won't work for `ClickException`.
+
+I need a different approach. Let me think... When `ClickException.show()` is called, we need to know if we should color the error prefix. We could check if there's a current context somehow. Or we could modify how exceptions are created to store the context.
+
+Actually, looking at the requirements again, R1 says "The prefix should be red only when a context asks for it." So we need the context. For `ClickException`, we don't have it. But maybe we can get it from somewhere...
+
+Wait, I just realized something. Looking at the `ClickException.__init__`, it caches `show_color = resolve_color_default()`. This gets the default color setting. But we need the `color_errors` setting from the context.
+
+Actually, I think the issue is that `ClickException` can be raised outside of any context. But the requirements seem to assume it's raised within a command context. Let me re-read...
+
+The examples show `ClickException` being raised from a command callback. In that case, there should be a current context. But `ClickException` doesn't store it.
+
+I think I need to modify `ClickException` to optionally store a context, or to get the current context when `show()` is called. Let me check if there's a way to get the current context...
+
+Actually, looking at the Click codebase, there might be a thread-local context or something. Let me think of another approach: maybe we should modify how exceptions are shown in the Click infrastructure rather than in the exception classes themselves.
+
+But based on the requirements and the fact that we're only allowed to modify the given files, I need to work with what I have.
+
+Actually, I just had an idea: what if we check for a current context in `ClickException.show()` by looking at some global state? Or what if contexts set themselves as current somewhere?
+
+Let me check the `Context` class... There's a `with ctx:` pattern. Maybe when a context is active, it sets itself as the current context somewhere.
+
+Actually, looking at the `Context` class implementation, when you use `with ctx:`, it pushes the context onto a stack. So we could access the current context from there!
+
+Let me check if there's a way to get the current context. Looking at the imports in `exceptions.py`, I don't see any import of `Context`. But I could add it.
+
+Actually, wait - I just realized something. The `ClickException` class is in `exceptions.py` and it imports from `utils` and `_compat`. It doesn't import `Context`. But I could check if there's a current context by looking for it in some module.
+
+Actually, let me look at the actual implementation more carefully. In `core.py`, when an exception is raised, it's caught somewhere. Let me search for where `show()` is called...
+
+Actually, I think the cleanest approach is to modify `ClickException` to accept an optional `ctx` parameter, like `UsageError` does. But that would be a breaking change.
+
+Looking at the requirements again, they don't say we need to support `ClickException` raised outside of a context. They only show examples within command callbacks. So maybe we can assume there's always a context when `show()` is called.
+
+Actually, I just noticed something in my previous implementation. In `ClickException.show()`, I'm checking `if hasattr(self, 'ctx')`. But `ClickException` doesn't have `ctx`. Only `UsageError` does. So my code won't work.
+
+I need to fix this. Let me think... `UsageError` inherits from `ClickException`, and `UsageError` has `self.ctx`. So in `ClickException.show()`, if the exception is actually a `UsageError`, it will have `ctx`. But for a plain `ClickException`, it won't.
+
+Actually, maybe we should store the context in `ClickException` too. Let me modify the `ClickException.__init__` to accept an optional context:
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        # The context will be removed by the time we print the message, so cache
+        # the color settings here to be used later on (in `show`)
+        self.show_color = resolve_color_default()
+        self.message = message
+```
+
+NEW:
+```
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        # The context will be removed by the time we print the message, so cache
+        # the color settings here to be used later on (in `show`)
+        self.show_color = resolve_color_default()
+        self.message = message
+        self.ctx = ctx
+```
+
+But wait, this would be a breaking change for anyone passing positional arguments to `ClickException`. Actually, looking at the code, `ClickException` only takes `message` as a parameter. Adding `ctx` as a second positional parameter would break backward compatibility.
+
+Actually, I could make it a keyword-only parameter. But that would still change the signature.
+
+Actually, looking at the requirements again, they don't require backward compatibility for the `ClickException` constructor. They only say "Behaviour not described above must not change." So changing the constructor might be acceptable if it doesn't break existing tests.
+
+But actually, I think there's a better approach. Instead of modifying `ClickException.__init__`, we could try to get the current context another way. Let me check if there's a thread-local context stack in Click...
+
+Actually, looking at the `Context` class in `core.py`, I see `with ctx:` pushes the context onto a stack. Let me check if that stack is accessible...
+
+Looking at the `Context` class, when you do `with ctx:`, it calls `self.push()`. Let me see what `push()` does...
+
+Actually, I don't see a `push()` method in the provided code snippets. But there might be one.
+
+Actually, I think I'm overcomplicating this. Let me look at the actual use case: when `ClickException` is raised from a command callback, there should be a current context because the command is being invoked with a context.
+
+Actually, I just realized: when `ctx.invoke()` is called on a command callback, and the callback raises `ClickException`, the exception will be caught somewhere in Click's infrastructure. At that point, there should be a current context.
+
+But how does `ClickException.show()` get access to it?
+
+Actually, I think the issue is that `ClickException` doesn't need to store the context because when `show()` is called, it's called from within the context of error handling where the context might be available.
+
+Let me think about this differently. Maybe I should look for where `show()` is actually called in the Click codebase. But I don't have that code.
+
+Actually, let me re-examine my approach. What if instead of checking `self.ctx` in `ClickException.show()`, we try to get the current context from somewhere? Or what if we pass the context to `show()`?
+
+Looking at the `show()` method signature, it only takes `file`. What if we modify it to also accept a context? But that would be a breaking change.
+
+Actually, I think I need to step back. The requirements say we need to implement `color_errors`. The examples show it working with `ClickException`. So there must be a way.
+
+Let me look at the `UsageError` class. It stores `self.ctx`. When is `UsageError` created? It's created by `ctx.fail()`. So `ctx.fail()` passes the context to `UsageError`.
+
+Similarly, when `ClickException` is raised from a command, maybe we should capture the current context. But `ClickException` can be raised anywhere, not just from Click code.
+
+Actually, I think the solution is: when `ClickException.show()` is called, if there's no `self.ctx`, we don't color the error prefix. That's fine because if there's no context, we don't know the `color_errors` setting anyway.
+
+But for the requirements to work, when `ClickException` is raised from a command with `color_errors=True`, there needs to be a context attached.
+
+How does Click attach a context to exceptions? Let me check `ctx.fail()`:
+
+Actually, I don't see `ctx.fail()` in the provided code. But `ctx.fail()` probably creates a `UsageError` with the context.
+
+For `ClickException` raised directly, there's no context attached. But maybe we can attach one. Or maybe when Click catches an exception, it attaches the current context to it.
+
+Actually, I think I need to look for where exceptions are caught and shown. There might be code that attaches the current context to exceptions.
+
+Given the constraints, I think the best approach is:
+1. Modify `ClickException` to store an optional context
+2. Make the context parameter optional with a default of `None` to maintain backward compatibility
+
+Actually, that would change the constructor signature, which might break existing code. But the requirements don't forbid it if it doesn't break existing tests.
+
+Actually, let me check if there are any tests that create `ClickException` with positional arguments beyond the message. If not, adding a second positional parameter might be okay.
+
+Actually, I think I should make it a keyword argument to avoid breaking changes:
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        # The context will be removed by the time we print the message, so cache
+        # the color settings here to be used later on (in `show`)
+        self.show_color = resolve_color_default()
+        self.message = message
+```
+
+NEW:
+```
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        # The context will be removed by the time we print the message, so cache
+        # the color settings here to be used later on (in `show`)
+        self.show_color = resolve_color_default()
+        self.message = message
+        self.ctx = ctx
+```
+
+But wait, I need to import `Context`. Let me check the imports at the top of `exceptions.py`:
+
+Actually, I don't have the full file, but looking at line 79, I see `Context` is used in `UsageError`. So `Context` must be imported. Let me check if it's imported:
+
+Looking at line 79: `ctx: Context | None`. So `Context` is imported. Good.
+
+Actually, wait. I need to check if `Context` is imported at the module level or just in type annotations. Let me see the beginning of the file...
+
+I don't have the beginning of the file, but since `Context` is used in type annotations, it must be imported.
+
+Actually, I just realized another issue. My modified `ClickException.show()` checks `if hasattr(self, 'ctx')`. But if I add `ctx` to `ClickException.__init__`, then all `ClickException` instances will have `ctx` attribute (possibly `None`). So I don't need `hasattr()` anymore.
+
+Let me update the `ClickException.show()` method:
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        message = self.format_message()
+        # Check if we should color the error prefix
+        if hasattr(self, 'ctx') and self.ctx is not None and self.ctx.color_errors:
+            # Only color the prefix if color is enabled globally
+            if self.ctx.color:
+                echo(
+                    f"\033[31mError:\033[0m {message}",
+                    file=file,
+                    color=False,  # Don't let echo add color, we already did
+                )
+                return
+        
+        echo(
+            _("Error: {message}").format(message=message),
+            file=file,
+            color=self.show_color,
+        )
+```
+
+NEW:
+```
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        message = self.format_message()
+        # Check if we should color the error prefix
+        if self.ctx is not None and self.ctx.color_errors:
+            # Only color the prefix if color is enabled globally
+            if self.ctx.color:
+                echo(
+                    f"\033[31mError:\033[0m {message}",
+                    file=file,
+                    color=False,  # Don't let echo add color, we already did
+                )
+                return
+        
+        echo(
+            _("Error: {message}").format(message=message),
+            file=file,
+            color=self.show_color,
+        )
+```
+
+Actually, wait. I need to also update `UsageError.__init__` because it calls `super().__init__(message)` but doesn't pass `ctx`. Let me fix that:
+
+PATH: src/click/exceptions.py
+OLD:
+```
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+```
+
+NEW:
+```
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message, ctx)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+```
+
+Actually, that's redundant because `super().__init__` will set `self.ctx = ctx`. So I can remove the `self.ctx = ctx` line:
+
+Actually, no, I should keep it for clarity. But actually, `ClickException.__init__` sets `self.ctx = ctx`, so `UsageError.__init__` doesn't need to.
+
+Actually, let me think about this. If `ClickException.__init__` sets `self.ctx = ctx`, then `UsageError.__init__` doesn't need to set it again. But `UsageError.__init__` also sets `self.cmd` based on `self.ctx`. So if we don't set `self.ctx` in `UsageError.__init__`, `self.cmd` will be `None` because `self.ctx` hasn't been set yet (it's set in `super().__init__`).
+
+Actually, Python evaluates arguments before calling the function. So when we call `super().__init__(message, ctx)`, it sets `self.ctx = ctx`. Then when we evaluate `self.ctx.command`, `self.ctx` has been set. So it should work.
+
+Actually, let me trace through the execution:
+1. `UsageError.__init__(message, ctx)` is called
+2. `super().__init__(message, ctx)` is called (calls `ClickException.__init__`)
+3. `ClickException.__init__` sets `self

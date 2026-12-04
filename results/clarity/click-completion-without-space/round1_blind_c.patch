@@ -1,0 +1,19 @@
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -90,11 +90,16 @@
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        *,
++        add_space: bool = True,
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(add_space, bool):
++            raise TypeError("add_space must be a boolean")
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        self.add_space: bool = add_space
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:

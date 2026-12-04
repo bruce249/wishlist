@@ -1,5 +1,6 @@
 import sys
 
+from factory.clarity import main as clarity_main
 from factory.mine import main as mine_main
 from factory.triage import main as triage_main
 
@@ -12,7 +13,10 @@ def main() -> None:
     if command == "triage":
         triage_main()
         return
-    print("usage: python -m factory mine|triage", file=sys.stderr)
+    if command == "clarity":
+        clarity_main()
+        return
+    print("usage: python -m factory mine|triage|clarity", file=sys.stderr)
     sys.exit(2)
 
 
