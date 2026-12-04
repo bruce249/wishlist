@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist — judge walkthrough</title>
+<style>
+  :root {
+    --bg: #efece4;
+    --paper: #f7f5f0;
+    --ink: #1a1814;
+    --muted: #4e4940;
+    --rule: #cfc8ba;
+    --green: #143d28;
+    --green-bg: #e4efe7;
+    --rust: #6e3018;
+    --rust-bg: #f4e6dc;
+    --header: #1a1814;
+    --header-ink: #f4f0e6;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  header {
+    background: var(--header);
+    color: var(--header-ink);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    flex: 0 0 auto;
+  }
+  .brand { font-weight: 650; letter-spacing: 0.04em; font-size: 14px; }
+  .brand span { color: #c8c2b4; font-weight: 450; letter-spacing: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+  nav button, .pager button {
+    background: transparent;
+    color: var(--header-ink);
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 13px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  nav button[aria-current="true"] {
+    border-color: #8d8778;
+    background: #2a2722;
+  }
+  nav button:hover, .pager button:hover { border-color: #8d8778; }
+  .pager { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; }
+  .pager button { min-width: 32px; }
+  main { flex: 1; overflow: auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 40px; }
+  .panel { display: block; }
+  body.js .panel { display: none; }
+  body.js .panel.active { display: block; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.2; }
+  h2 { font-size: 15px; margin: 22px 0 8px; font-weight: 650; }
+  p { margin: 0 0 12px; }
+  a { color: var(--green); }
+  .lead { font-size: 18px; max-width: 68ch; }
+  .facts {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    margin: 18px 0;
+  }
+  .facts div { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+  .facts div:nth-child(odd) {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+  }
+  .closeq {
+    border-left: 3px solid var(--green);
+    padding: 4px 0 4px 14px;
+    margin: 16px 0 0;
+    font-size: 17px;
+  }
+  .note {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .card {
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 10px 10px 8px;
+    cursor: pointer;
+    min-height: 100%;
+  }
+  .card[aria-pressed="true"] {
+    border-color: var(--green);
+    box-shadow: inset 3px 0 0 var(--green);
+  }
+  .card:hover { border-color: #8d8778; }
+  .issue { font-family: var(--mono); font-size: 18px; font-weight: 650; }
+  .tid { font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-word; margin: 2px 0 6px; }
+  .meta { font-size: 13px; margin: 0 0 8px; }
+  .stats { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .stats th { text-align: left; font-weight: 550; color: var(--muted); padding: 1px 6px 1px 0; vertical-align: top; }
+  .stats td { font-family: var(--mono); padding: 1px 0; vertical-align: top; }
+  .task-detail { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px 16px; margin-top: 4px; }
+  body.js .task-detail { display: none; }
+  body.js .task-detail.active { display: block; }
+  .req { margin: 0; padding-left: 1.2em; }
+  .req li { margin: 0 0 6px; }
+  .paths { margin: 0; padding-left: 1.1em; }
+  .paths li { font-family: var(--mono); font-size: 12px; margin: 0 0 4px; word-break: break-all; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .reward-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .reward {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+  }
+  .reward .num { font-family: var(--mono); font-size: 40px; line-height: 1; font-weight: 650; }
+  .reward.oracle .num { color: var(--green); }
+  .reward .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.data th, table.data td { border-bottom: 1px solid var(--rule); text-align: left; padding: 6px 8px 6px 0; vertical-align: top; }
+  table.data th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  table.data td.num, table.data th.num { text-align: right; font-family: var(--mono); }
+  table.data td.path { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+  .matrix { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+  .matrix th, .matrix td {
+    border: 1px solid var(--rule);
+    padding: 8px 4px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .matrix th { background: var(--paper); font-weight: 600; font-size: 12px; }
+  .matrix th.corner, .matrix th.rowh { text-align: left; padding-left: 8px; font-family: var(--sans); }
+  .matrix td.diag { background: var(--green-bg); color: var(--green); font-weight: 700; }
+  .matrix td.off { color: var(--ink); }
+  pre.diff {
+    background: #1a1814;
+    color: #f3efe6;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 12px 14px;
+    overflow: auto;
+    margin: 8px 0 0;
+  }
+  pre.diff .add { color: #b7e0c2; }
+  pre.diff .del { color: #f0b4a4; }
+  .callout {
+    background: var(--rust-bg);
+    border-left: 3px solid var(--rust);
+    padding: 8px 12px;
+    margin: 8px 0;
+  }
+  .ok {
+    background: var(--green-bg);
+    border-left: 3px solid var(--green);
+    padding: 8px 12px;
+    margin: 8px 0;
+  }
+  .rates { display: flex; gap: 18px; align-items: baseline; margin: 8px 0 4px; }
+  .rates .big { font-family: var(--mono); font-size: 36px; font-weight: 650; line-height: 1; }
+  .rates .arrow { color: var(--muted); font-size: 22px; }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  .strip article { background: var(--paper); border: 1px solid var(--rule); padding: 12px; }
+  .strip h2 { margin: 0 0 6px; font-size: 14px; }
+  .src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  footer {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--rule);
+    padding: 6px 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  @media (max-width: 1100px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split, .reward-pair, .strip, .facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">WISHLIST <span>judge walkthrough</span></div>
+  <nav aria-label="Sections">
+    <button type="button" data-go="0">1 Problem</button>
+    <button type="button" data-go="1">2 Tasks</button>
+    <button type="button" data-go="2">3 Harbor</button>
+    <button type="button" data-go="3">4 Mutation</button>
+    <button type="button" data-go="4">5 Clarity</button>
+    <button type="button" data-go="5">6 Variation</button>
+    <button type="button" data-go="6">7 Limits</button>
+  </nav>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="Previous section">←</button>
+    <span id="pos">1 / 7</span>
+    <button type="button" id="next" aria-label="Next section">→</button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+
+<section class="panel active" id="sec-problem" aria-labelledby="h-problem">
+  <p class="kicker">01 · The problem</p>
+  <h1 id="h-problem">Five unbuilt Click features, each checked only against its spec.</h1>
+  <p class="lead">Coding benchmarks need realistic, verifiable feature tasks. These come from Click users' own unbuilt feature requests.</p>
+  <p>Wishlist mines the Click issue tracker for features real users asked for that were never built, then turns each accepted request into a Harbor task with a spec, a reference patch, and hidden tests. Every task is a feature Click users actually asked for, and every hidden test checks only what the spec says.</p>
+  <div class="facts">
+    <div>Base</div>
+    <div>Click 8.5.1, commit <span class="src">cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</span>. Baseline: 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 16.40s.</div>
+    <div>What is graded</div>
+    <div>A hidden test checks a rule the spec states. Feature tests fail on that base commit and on origin/main <span class="src">08b803cf32ceb2ae6a772c62d5da42757a897d44</span>.</div>
+    <div>Harbor</div>
+    <div>Acceptance is two nop rewards of 0.0 and two oracle rewards of 1.0. Issue 2361's log also keeps earlier development runs (nop 0.0667, oracle 0.0).</div>
+    <div>Mutation</div>
+    <div>Kill rates 1.0, 0.9474, 0.8889, 0.9655, 0.9375. Target 0.85. Lowest is 0.8889.</div>
+    <div>Clarity</div>
+    <div>Six spec gaps fixed (2 on issue 1431, 4 on issue 831). <span class="src">test_diffs</span> is empty on every task. Blind pass after, three decimal places: 0.190, 1.000, 0.083, 0.167, 0.389.</div>
+  </div>
+  <p class="closeq">5 real feature requests, 5 validated Harbor tasks, every hidden test checks only what the spec says.</p>
+  <p class="src">Figures from results/validation_report.json, results/variation.json, results/clarity/*/clarity.json, results/mutation/*/mutants.json. Blind rates on the cards use the three-decimal form from README.md. Stored floats are in the task panel.</p>
+</section>
+
+<section class="panel" id="sec-tasks" aria-labelledby="h-tasks">
+  <p class="kicker">02 · The five tasks</p>
+  <h1 id="h-tasks">Each card is one issue. Click it for the spec and the Harbor logs.</h1>
+  <div class="cards" role="list">
+    <button type="button" class="card" data-task="api" aria-pressed="false">
+      <div class="issue">#2361</div>
+      <div class="tid">click-provide-public-api-for</div>
+      <p class="meta">context_or_envvar<br>src/click/utils.py</p>
+      <table class="stats">
+        <tr><th>req / tests</th><td>7 / 14</td></tr>
+        <tr><th>nop</th><td>0.0, 0.0667, 0.0, 0.0</td></tr>
+        <tr><th>oracle</th><td>0.0, 1.0, 1.0, 1.0</td></tr>
+        <tr><th>kill</th><td>1.0</td></tr>
+        <tr><th>blind</th><td>0.190 → 0.190</td></tr>
+        <tr><th>gaps</th><td>0</td></tr>
+      </table>
+    </button>
+    <button type="button" class="card" data-task="prompt" aria-pressed="false">
+      <div class="issue">#2875</div>
+      <div class="tid">click-customize-prompt-text</div>
+      <p class="meta">prompt<br>src/click/termui.py</p>
+      <table class="stats">
+        <tr><th>req / tests</th><td>7 / 15</td></tr>
+        <tr><th>nop</th><td>0.0, 0.0</td></tr>
+        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
+        <tr><th>kill</th><td>0.9474</td></tr>
+        <tr><th>blind</th><td>1.000 → 1.000</td></tr>
+        <tr><th>gaps</th><td>0</td></tr>
+      </table>
+    </button>
+    <button type="button" class="card" data-task="color" aria-pressed="false">
+      <div class="issue">#944</div>
+      <div class="tid">click-color-exception-messages</div>
+      <p class="meta">help_formatting<br>src/click/exceptions.py</p>
+      <table class="stats">
+        <tr><th>req / tests</th><td>6 / 12</td></tr>
+        <tr><th>nop</th><td>0.0, 0.0</td></tr>
+        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
+        <tr><th>kill</th><td>0.8889</td></tr>
+        <tr><th>blind</th><td>0.083 → 0.083</td></tr>
+        <tr><th>gaps</th><td>0</td></tr>
+      </table>
+    </button>
+    <button type="button" class="card" data-task="space" aria-pressed="false">
+      <div class="issue">#1431</div>
+      <div class="tid">click-completion-without-space</div>
+      <p class="meta">shell_completion<br>src/click/shell_completion.py</p>
+      <table class="stats">
+        <tr><th>req / tests</th><td>6 / 12</td></tr>
+        <tr><th>nop</th><td>0.0, 0.0</td></tr>
+        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
+        <tr><th>kill</th><td>0.9655</td></tr>
+        <tr><th>blind</th><td>0.028 → 0.167</td></tr>
+        <tr><th>gaps</th><td>2</td></tr>
+      </table>
+    </button>
+    <button type="button" class="card" data-task="parent" aria-pressed="true">
+      <div class="issue">#831</div>
+      <div class="tid">click-invoke-parent-options</div>
+      <p class="meta">testing_utility<br>src/click/testing.py</p>
+      <table class="stats">
+        <tr><th>req / tests</th><td>6 / 12</td></tr>
+        <tr><th>nop</th><td>0.0, 0.0</td></tr>
+        <tr><th>oracle</th><td>1.0, 1.0</td></tr>
+        <tr><th>kill</th><td>0.9375</td></tr>
+        <tr><th>blind</th><td>0.083 → 0.389</td></tr>
+        <tr><th>gaps</th><td>4</td></tr>
+      </table>
+    </button>
+  </div>
+
+  <article class="task-detail" id="task-api" hidden>
+    <p class="kicker">Issue 2361 · context_or_envvar · src/click/utils.py</p>
+    <h2 style="margin-top:0">Configurable stdout/stderr via Context Variables</h2>
+    <p>Add context stdout and stderr overrides for click.echo. Source: <a href="https://github.com/pallets/click/issues/2361">pallets/click#2361</a>. Patched files: src/click/core.py, src/click/utils.py.</p>
+    <p>Stored blind pass rate 0.19047619047619047 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 25 killed, 0 survived, 1 equivalent, 26 total, kill rate 1.0.</p>
+    <h2>Requirements, from instruction.md</h2>
+    <ol class="req">
+      <li>R1. A new context setting named <code>stdout</code> allows specifying a <code>TextIO</code> instance to use for output instead of the default stdout.</li>
+      <li>R2. A new context setting named <code>stderr</code> allows specifying a <code>TextIO</code> instance to use for error output instead of the default stderr.</li>
+      <li>R3. When either <code>stdout</code> or <code>stderr</code> is set in the context, all calls to <code>click.echo</code>, <code>click.secho</code>, and similar output functions use those streams instead of the system defaults.</li>
+      <li>R4. If neither <code>stdout</code> nor <code>stderr</code> is set, <code>click.echo</code> keeps the stream selection it has today.</li>
+      <li>R5. Setting a non-TextIO object as <code>stdout</code> or <code>stderr</code> raises a <code>TypeError</code> with message <code>"stdout must be a TextIO instance"</code> or <code>"stderr must be a TextIO instance"</code>.</li>
+      <li>R6. <code>click.echo(..., file=some_file)</code> writes to <code>some_file</code> even when the context has <code>stdout</code> or <code>stderr</code> set.</li>
+      <li>R7. <code>click.echo(..., err=True)</code> writes to the context <code>stderr</code> when <code>file</code> is omitted and <code>stderr</code> is set. <code>click.secho</code> follows the same rules because it forwards <code>file</code> and <code>err</code> to <code>click.echo</code>.</li>
+    </ol>
+    <h2>Harbor logs</h2>
+    <ul class="paths">
+      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/result.json · nop 0.0</li>
+      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/result.json · nop 0.0667</li>
+      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/result.json · nop 0.0</li>
+      <li>results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/result.json · nop 0.0</li>
+      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/result.json · oracle 0.0</li>
+      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/result.json · oracle 1.0</li>
+      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/result.json · oracle 1.0</li>
+      <li>results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/result.json · oracle 1.0</li>
+    </ul>
+    <p class="src">Open tasks/click-provide-public-api-for/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
+  </article>
+
+  <article class="task-detail" id="task-prompt" hidden>
+    <p class="kicker">Issue 2875 · prompt · src/click/termui.py</p>
+    <h2 style="margin-top:0">Custom prompt text</h2>
+    <p>Add an opt-in builder for prompt and confirmation text. Source: <a href="https://github.com/pallets/click/issues/2875">pallets/click#2875</a>. Patched files: src/click/core.py, src/click/termui.py.</p>
+    <p>Stored blind pass rate 1.0 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 18 killed, 1 survived, 1 equivalent, 20 total, kill rate 0.9474.</p>
+    <h2>Requirements, from instruction.md</h2>
+    <ol class="req">
+      <li>R1. When <code>prompt_builder</code> is passed to <code>click.prompt</code>, the text shown to the user is exactly the string the builder returns.</li>
+      <li>R2. <code>click.prompt</code> calls the builder with six positional arguments, in this order: the prompt text, the prompt suffix, the <code>show_default</code> value, the <code>default</code> value, the <code>show_choices</code> value, and the <code>type</code>.</li>
+      <li>R3. <code>@click.option(..., prompt=True, prompt_builder=fn)</code> and <code>click.Option(..., prompt_builder=fn)</code> use that builder when the option prompts.</li>
+      <li>R4. The builder is not called when the option value is given on the command line, and it is not called when the value comes from the option's <code>envvar</code>.</li>
+      <li>R5. If the builder returns anything other than a <code>str</code>, Click raises <code>TypeError</code> with the message <code>prompt_builder must return a string</code>.</li>
+      <li>R6. <code>click.prompt(..., confirmation_prompt=True)</code> calls the builder a second time.</li>
+      <li>R7. <code>click.confirm(..., prompt_builder=fn)</code> calls the builder once before reading input.</li>
+    </ol>
+    <h2>Harbor logs</h2>
+    <ul class="paths">
+      <li>results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/result.json · nop 0.0</li>
+      <li>results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/result.json · nop 0.0</li>
+      <li>results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/result.json · oracle 1.0</li>
+      <li>results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/result.json · oracle 1.0</li>
+    </ul>
+    <p class="src">Open tasks/click-customize-prompt-text/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
+  </article>
+
+  <article class="task-detail" id="task-color" hidden>
+    <p class="kicker">Issue 944 · help_formatting · src/click/exceptions.py</p>
+    <h2 style="margin-top:0">Colored exception prefix</h2>
+    <p>Add an opt-in red prefix for Click exception messages. Source: <a href="https://github.com/pallets/click/issues/944">pallets/click#944</a>. Patched files: src/click/core.py, src/click/exceptions.py.</p>
+    <p>Stored blind pass rate 0.08333333333333333 before and after. Spec gaps fixed: 0. Over-specified fixed: 0. Mutation 24 killed, 3 survived, 2 equivalent, 29 total, kill rate 0.8889.</p>
+    <h2>Requirements, from instruction.md</h2>
+    <ol class="req">
+      <li>R1. <code>Context(color_errors=True)</code> and <code>context_settings={"color_errors": True}</code> on <code>click.command</code> or <code>click.group</code> make <code>ClickException.show</code> style only the <code>Error:</code> prefix in red.</li>
+      <li>R2. <code>color_errors=False</code> and an omitted <code>color_errors</code> leave the error line unstyled.</li>
+      <li>R3. <code>UsageError</code>, including a missing required option and a bad parameter, uses the same prefix rule.</li>
+      <li>R4. The prefix rule keeps working with the existing <code>show_envvar</code> hint and with the runner's <code>color</code> flag.</li>
+      <li>R5. A child context inherits <code>color_errors</code> from its parent when the child does not set it.</li>
+      <li>R6. A value that is not a bool, including the string <code>yes</code> and the integer <code>1</code>, raises <code>TypeError</code> with the message <code>color_errors must be a boolean</code>.</li>
+    </ol>
+    <h2>Harbor logs</h2>
+    <ul class="paths">
+      <li>results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/result.json · nop 0.0</li>
+      <li>results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/result.json · nop 0.0</li>
+      <li>results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/result.json · oracle 1.0</li>
+      <li>results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/result.json · oracle 1.0</li>
+    </ul>
+    <p class="src">Open tasks/click-color-exception-messages/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
+  </article>
+
+  <article class="task-detail" id="task-space" hidden>
+    <p class="kicker">Issue 1431 · shell_completion · src/click/shell_completion.py</p>
+    <h2 style="margin-top:0">Completion suggestions without a trailing space</h2>
+    <p>Let completion suggestions opt out of a trailing space. Source: <a href="https://github.com/pallets/click/issues/1431">pallets/click#1431</a>. Patched files: src/click/core.py, src/click/shell_completion.py.</p>
+    <p>Stored blind pass rate 0.027777777777777776 before, 0.16666666666666666 after (shown as 0.028 → 0.167). Spec gaps fixed: 2. Over-specified fixed: 0. Mutation 28 killed, 1 survived, 1 equivalent, 30 total, kill rate 0.9655.</p>
+    <h2>Requirements, from instruction.md</h2>
+    <ol class="req">
+      <li>R1. <code>CompletionItem</code> takes a keyword-only <code>add_space</code> argument that defaults to <code>True</code>.</li>
+      <li>R2. <code>click.option</code> and <code>click.Option</code> take <code>complete_add_space</code>, defaulting to <code>True</code>.</li>
+      <li>R3. Strings returned from an option's <code>shell_complete</code> function become <code>CompletionItem</code> values that use the option's <code>complete_add_space</code>.</li>
+      <li>R4. Help text stays attached when space is suppressed.</li>
+      <li>R5. The installed completion scripts recognize the prefix.</li>
+      <li>R6. A non-boolean <code>add_space</code> raises <code>TypeError</code> with the message <code>add_space must be a boolean</code>.</li>
+    </ol>
+    <h2>Harbor logs</h2>
+    <ul class="paths">
+      <li>results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/result.json · nop 0.0</li>
+      <li>results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/result.json · nop 0.0</li>
+      <li>results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/result.json · oracle 1.0</li>
+      <li>results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/result.json · oracle 1.0</li>
+    </ul>
+    <p class="src">Open tasks/click-completion-without-space/instruction.md, task.toml, tests/traceability.json, solution/solution.patch.</p>
+  </article>
+
+  <article class="task-detail active" id="task-parent">
+    <p class="kicker">Issue 831 · testing_utility · src/click/testing.py</p>
+    <h2 style="margin-top:0">Invoke a subcommand with its parent options</h2>
+    <p>Let CliRunner invoke a subcommand with its parent group's options. Source: <a href="https://github.com/pallets/click/issues/831">pallets/click#831</a>. Patched files: src/click/testing.py. This is the task the demo script opens.</p>
+    <p>Stored blind pass rate 0.08333333333333333 before, 0.3888888888888889 after (shown as 0.083 → 0.389). Spec gaps fixed: 4. Over-specified fixed: 0. Mutation 15 killed, 1 survived, 1 equivalent, 17 total, kill rate 0.9375.</p>
+    <h2>Requirements, from instruction.md</h2>
+    <ol class="req">
+      <li>R1. <code>CliRunner.invoke(subcommand, args, parent=group, parent_args=...)</code> runs <code>group</code>, then <code>subcommand</code>.</li>
+      <li>R2. Omitting <code>parent_args</code> is the same as an empty list: the group's defaults apply.</li>
+      <li>R3. Parent options keep their existing <code>envvar</code> behavior, and other keyword arguments of <code>invoke</code> are still forwarded to <code>Command.main</code> of the group.</li>
+      <li>R4. A bad parent option fails before the subcommand callback runs.</li>
+      <li>R5. <code>parent_args</code> without <code>parent</code> raises <code>TypeError</code> with the message <code>parent is required when parent_args is set</code>.</li>
+      <li>R6. If <code>parent.get_command</code> never returns the same object as the command passed to <code>invoke</code>, the runner raises <code>click.UsageError</code> to the caller with the message <code>'{command.name}' is not a command on '{parent.name}'.</code></li>
+    </ol>
+    <h2>Harbor logs</h2>
+    <ul class="paths">
+      <li>results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json · nop 0.0</li>
+      <li>results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json · nop 0.0</li>
+      <li>results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json · oracle 1.0</li>
+      <li>results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json · oracle 1.0</li>
+    </ul>
+    <p class="src">Open tasks/click-invoke-parent-options/instruction.md, task.toml, tests/traceability.json (6 requirements, 12 tests), solution/solution.patch.</p>
+  </article>
+</section>
+
+<section class="panel" id="sec-harbor" aria-labelledby="h-harbor">
+  <p class="kicker">03 · Harbor</p>
+  <h1 id="h-harbor">Nop 0.0, then oracle 1.0.</h1>
+  <p>Walkthrough task <code>click-invoke-parent-options</code>, Harbor 0.25.0 from the project virtualenv. Recorded job rewards, not the nested trial files.</p>
+  <div class="reward-pair">
+    <div class="reward">
+      <div class="lbl">NOP</div>
+      <div class="num">0.0</div>
+      <p class="src">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/result.json</p>
+      <p class="src">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/result.json</p>
+    </div>
+    <div class="reward oracle">
+      <div class="lbl">ORACLE</div>
+      <div class="num">1.0</div>
+      <p class="src">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/result.json</p>
+      <p class="src">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/result.json</p>
+    </div>
+  </div>
+  <p class="src">harbor run -p tasks/click-invoke-parent-options -a nop -k 1 -o results/harbor/click-invoke-parent-options/nop --no-delete -y</p>
+  <p class="src">Same command with -a oracle. Errors on these four jobs: 0.</p>
+  <h2>Every recorded job reward</h2>
+  <table class="data">
+    <thead>
+      <tr><th>Task</th><th>Agent</th><th class="num">Reward</th><th>Result directory</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-44-10/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0667</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-03/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__14-47-42/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/nop/2026-12-04__15-40-42/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">0.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-45-07/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-47-04/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__14-48-04/</td></tr>
+      <tr><td>click-provide-public-api-for</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-provide-public-api-for/oracle/2026-12-04__15-40-42/</td></tr>
+      <tr><td>click-customize-prompt-text</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-53-40/</td></tr>
+      <tr><td>click-customize-prompt-text</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-customize-prompt-text/nop/2026-12-04__15-54-30/</td></tr>
+      <tr><td>click-customize-prompt-text</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-53-39/</td></tr>
+      <tr><td>click-customize-prompt-text</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-customize-prompt-text/oracle/2026-12-04__15-54-30/</td></tr>
+      <tr><td>click-color-exception-messages</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-color-exception-messages/nop/2026-12-04__16-03-22/</td></tr>
+      <tr><td>click-color-exception-messages</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-color-exception-messages/nop/2026-12-04__16-04-39/</td></tr>
+      <tr><td>click-color-exception-messages</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-03-23/</td></tr>
+      <tr><td>click-color-exception-messages</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-color-exception-messages/oracle/2026-12-04__16-04-39/</td></tr>
+      <tr><td>click-completion-without-space</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-completion-without-space/nop/2026-12-04__16-06-17/</td></tr>
+      <tr><td>click-completion-without-space</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-completion-without-space/nop/2026-12-04__16-07-19/</td></tr>
+      <tr><td>click-completion-without-space</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-completion-without-space/oracle/2026-12-04__16-06-17/</td></tr>
+      <tr><td>click-completion-without-space</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-completion-without-space/oracle/2026-12-04__16-07-20/</td></tr>
+      <tr><td>click-invoke-parent-options</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-07-43/</td></tr>
+      <tr><td>click-invoke-parent-options</td><td>nop</td><td class="num">0.0</td><td class="path">results/harbor/click-invoke-parent-options/nop/2026-12-04__16-08-13/</td></tr>
+      <tr><td>click-invoke-parent-options</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-07-43/</td></tr>
+      <tr><td>click-invoke-parent-options</td><td>oracle</td><td class="num">1.0</td><td class="path">results/harbor/click-invoke-parent-options/oracle/2026-12-04__16-08-12/</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The 0.0667 nop and the 0.0 oracle on click-provide-public-api-for are earlier development runs. Later nop runs on that task are 0.0 and later oracle runs are 1.0. <code>make validate</code> requires two nop rewards of 0.0 and two oracle rewards of 1.0. The other four tasks have exactly those two pairs.</p>
+</section>
+
+<section class="panel" id="sec-mutation" aria-labelledby="h-mutation">
+  <p class="kicker">04 · Mutation</p>
+  <h1 id="h-mutation">One survivor. Every kill rate stays above 0.85.</h1>
+  <div class="split">
+    <div>
+      <p><code>click-customize-prompt-text</code> mutant <code>m04</code>. Operator <code>revert_hunk</code>. File <code>src/click/core.py</code>. Killed false. Equivalent false. Killing test null.</p>
+      <p>Description: revert hunk 4 @@ -3531,7 +3534,7 @@ class Option(Parameter): in src/click/core.py. Note: feature and regression suites passed.</p>
+      <p class="callout">The mutant drops <code>prompt_builder</code> on the confirmation call. <code>confirm(self.prompt, default, prompt_builder=self.prompt_builder)</code> becomes <code>confirm(self.prompt, default)</code>. No additional test was added to kill it.</p>
+      <pre class="diff">--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3535,5 +3535,5 @@
+             else:
+                 default = bool(default)
+<span class="del">-            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)</span>
+<span class="add">+            return confirm(self.prompt, default)</span></pre>
+      <p class="src">Nearby mutant m02, revert hunk 2 @@ -2999,6 +3000,7 @@ class Option(Parameter): in src/click/core.py, is killed by tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt.</p>
+    </div>
+    <div>
+      <table class="data">
+        <thead>
+          <tr><th>Task</th><th class="num">Killed</th><th class="num">Survived</th><th class="num">Equiv.</th><th class="num">Total</th><th class="num">Kill rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2361 streams</td><td class="num">25</td><td class="num">0</td><td class="num">1</td><td class="num">26</td><td class="num">1.0</td></tr>
+          <tr><td>2875 prompt</td><td class="num">18</td><td class="num">1</td><td class="num">1</td><td class="num">20</td><td class="num">0.9474</td></tr>
+          <tr><td>944 color</td><td class="num">24</td><td class="num">3</td><td class="num">2</td><td class="num">29</td><td class="num">0.8889</td></tr>
+          <tr><td>1431 nospace</td><td class="num">28</td><td class="num">1</td><td class="num">1</td><td class="num">30</td><td class="num">0.9655</td></tr>
+          <tr><td>831 parent</td><td class="num">15</td><td class="num">1</td><td class="num">1</td><td class="num">17</td><td class="num">0.9375</td></tr>
+        </tbody>
+      </table>
+      <p>Target 0.85 on non-equivalent mutants. The lowest stored rate is 0.8889. Six non-equivalent mutants still survive. No extra test was added for them.</p>
+      <ul class="req">
+        <li><code>m04</code> prompt, above: confirmation call omits <code>prompt_builder</code>.</li>
+        <li><code>m09</code> color, revert hunk 9 @@ -83,6 +109,8 @@ class UsageError: drops <code>self.color_errors = ctx.color_errors</code> in <code>src/click/exceptions.py</code>.</li>
+        <li><code>m25</code> color: flip False at src/click/exceptions.py:71, so the fallback becomes True.</li>
+        <li><code>m26</code> color: return None before the added statement in <code>UsageError.__init__</code> (src/click/exceptions.py:112).</li>
+        <li><code>m08</code> completion: revert hunk 8 @@ -145,6 +166,8 @@ _SOURCE_ZSH, dropping the zsh <code>completions_nospace</code> arrays in <code>src/click/shell_completion.py</code>.</li>
+        <li><code>m12</code> parent: swap <code>or</code> at src/click/testing.py:683, so <code>parent.name or ""</code> becomes <code>parent.name and ''</code>.</li>
+      </ul>
+      <p class="src">Each note says the feature and regression suites passed. Issue 2361 has no surviving non-equivalent mutant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="sec-clarity" aria-labelledby="h-clarity">
+  <p class="kicker">05 · Clarity</p>
+  <h1 id="h-clarity">The fix was four spec sentences. The tests were not weakened.</h1>
+  <p>Worked example: <code>click-invoke-parent-options</code>, issue 831, the largest recorded spec-gap count (4). File <code>results/clarity/click-invoke-parent-options/clarity.json</code>.</p>
+  <div class="rates">
+    <div><div class="src">before</div><div class="big">0.083</div></div>
+    <div class="arrow">→</div>
+    <div><div class="src">after</div><div class="big">0.389</div></div>
+  </div>
+  <p class="src">Stored floats: 0.08333333333333333 → 0.3888888888888889. Shown to three decimal places, as in README.md.</p>
+  <p>Round 1 blind pass rate 0.08333333333333333. First spec gap: <code>tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback</code>, label B, code <code>spec_gap</code>. <code>quote_in_spec</code> is false. Failed by blind_a, blind_b, and blind_c.</p>
+  <div class="callout">The runner must ensure that the group callback is executed before the subcommand, with <code>parent_args</code> applied to the group.</div>
+  <p>Round 1 observations on that test:</p>
+  <ul class="req">
+    <li>blind_a, Qwen/Qwen3-Coder-30B-A3B-Instruct: NameError: name 'Group' is not defined.</li>
+    <li>blind_b, Qwen/Qwen3-Coder-30B-A3B-Instruct: NameError: name 'Group' is not defined.</li>
+    <li>blind_c, deepseek-ai/DeepSeek-V3.2: UnboundLocalError: cannot access local variable 'Group' where it is not associated with a value.</li>
+  </ul>
+  <h2>Sentences inserted after R6</h2>
+  <p><code>spec_diffs</code> adds these four sentences to <code>instruction.md</code>. <code>test_diffs</code> is an empty string. Nothing in the hidden tests was relaxed.</p>
+  <pre class="diff"><span class="add">+ The runner must ensure that the group callback is executed before the subcommand, with `parent_args` applied to the group.</span>
+
+<span class="add">+ The subcommand's context must have `ctx.parent.command` pointing to the group and `ctx.info_name` set to the subcommand's registered name.</span>
+
+<span class="add">+ When `parent_args` is omitted, the group must be invoked with its default option values.</span>
+
+<span class="add">+ If `parent_args` is a string, it must be split using the same shell-like rules used for `args`.</span></pre>
+  <p>Round 2 hidden results: blind_a 1/12 (pass rate 0.08333333333333333), blind_b 1/12 (0.08333333333333333), blind_c 12/12 (1.0). The same first test still fails for blind_a.</p>
+  <h2>The other task that was actually fixed</h2>
+  <p><code>click-completion-without-space</code>, issue 1431: 2 spec gaps, 0 over-specified. Stored blind pass rate 0.027777777777777776 → 0.16666666666666666 (shown 0.028 → 0.167). <code>test_diffs</code> is empty. The added sentences require the bash and zsh scripts to include <code>compopt -o nospace</code> and <code>${type#nospace:}</code>, and the fish and PowerShell scripts to include <code>string match -q "nospace:*"</code>, <code>StartsWith('nospace:')</code>, and <code>Substring(8)</code>.</p>
+  <p class="ok">Six spec gaps fixed in total. The other three tasks fixed 0. Their stored rates stay 0.19047619047619047, 1.0, and 0.08333333333333333.</p>
+</section>
+
+<section class="panel" id="sec-variation" aria-labelledby="h-variation">
+  <p class="kicker">06 · Variation</p>
+  <h1 id="h-variation">Cross-task matrix. Off-diagonal cells are 0.0.</h1>
+  <p>Patch along the row, hidden tests down the column. Scores from <code>results/variation.json</code>. Diagonal target 1.0. Off-diagonal target 0.0. <code>off_diagonal_nonzero</code> is empty.</p>
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th class="corner">Patch \ tests</th>
+        <th>2361<br>streams</th>
+        <th>2875<br>prompt</th>
+        <th>944<br>color</th>
+        <th>1431<br>nospace</th>
+        <th>831<br>parent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th class="rowh">2361 streams</th>
+        <td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td>
+      </tr>
+      <tr>
+        <th class="rowh">2875 prompt</th>
+        <td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td>
+      </tr>
+      <tr>
+        <th class="rowh">944 color</th>
+        <td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td><td class="off">0.0</td>
+      </tr>
+      <tr>
+        <th class="rowh">1431 nospace</th>
+        <td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td><td class="off">0.0</td>
+      </tr>
+      <tr>
+        <th class="rowh">831 parent</th>
+        <td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="off">0.0</td><td class="diag">1.0</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Six file-Jaccard pairs are 0.3333 and share only <code>src/click/core.py</code>. That overlap is a shared core.py edit, not the same feature. Function Jaccard max is 0.0909. Every cross-task off-diagonal cell is 0.0.</p>
+  <p class="src">File target was below 0.3. Those six pairs were left as they are. Function-overlap pairs at or above 0.3: 0. The 0.0909 pair is click-provide-public-api-for with click-color-exception-messages, intersecting only src/click/core.py:Context.__init__.</p>
+</section>
+
+<section class="panel" id="sec-limits" aria-labelledby="h-limits">
+  <p class="kicker">07 · Limits</p>
+  <h1 id="h-limits">What a judge should not have to infer.</h1>
+  <div class="strip">
+    <article>
+      <h2>Hand-written patches</h2>
+      <p>Instruction, test, and patch files that were written by hand are logged in <code>MANUAL_FIXES.md</code>, with the reason and the date. Clarity edits after tag v1-valid are logged there too. The tag was not moved.</p>
+    </article>
+    <article>
+      <h2>Replay checks the manifest</h2>
+      <p>Replay read 937 cache files, network_calls 0, api_keys_used false. <code>manifest_matches_tasks</code> is true. <code>cache_byte_match</code> is false: the cache does not hold the final task bytes. <code>results/manifest.json</code> is the sha256 of 55 files under <code>tasks/</code>.</p>
+    </article>
+    <article>
+      <h2>Host make passed</h2>
+      <p>Host <code>make</code> is the path that was checked. Harbor 0.25.0 lives in the project virtualenv. The optional Linux pipeline container does not share that virtualenv, and it was not the path that passed.</p>
+    </article>
+  </div>
+  <p class="closeq">5 real feature requests, 5 validated Harbor tasks, every hidden test checks only what the spec says.</p>
+</section>
+
+</div>
+</main>
+<footer>← → or 1–7 move sections · click a task card · blind rates on cards are three decimal places · stored floats are in the open task</footer>
+<script>
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("nav button"));
+  var index = 0;
+  var pos = document.getElementById("pos");
+  var main = document.getElementById("main");
+
+  function show(i) {
+    index = (i + panels.length) % panels.length;
+    panels.forEach(function (panel, n) {
+      panel.classList.toggle("active", n === index);
+    });
+    tabs.forEach(function (tab, n) {
+      if (n === index) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+    pos.textContent = (index + 1) + " / " + panels.length;
+    main.scrollTop = 0;
+  }
+
+  document.body.classList.add("js");
+  show(0);
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      show(Number(tab.getAttribute("data-go")));
+    });
+  });
+  document.getElementById("prev").addEventListener("click", function () { show(index - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(index + 1); });
+
+  document.addEventListener("keydown", function (event) {
+    var key = event.key;
+    if (key === "ArrowRight" || key === "ArrowLeft") {
+      event.preventDefault();
+      show(index + (key === "ArrowRight" ? 1 : -1));
+      return;
+    }
+    if (key >= "1" && key <= "7") {
+      event.preventDefault();
+      show(Number(key) - 1);
+    }
+  });
+
+  var details = {
+    api: document.getElementById("task-api"),
+    prompt: document.getElementById("task-prompt"),
+    color: document.getElementById("task-color"),
+    space: document.getElementById("task-space"),
+    parent: document.getElementById("task-parent")
+  };
+  function selectTask(id) {
+    Object.keys(details).forEach(function (key) {
+      var open = key === id;
+      details[key].classList.toggle("active", open);
+      details[key].hidden = !open;
+    });
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.setAttribute("aria-pressed", card.getAttribute("data-task") === id ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      selectTask(card.getAttribute("data-task"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
