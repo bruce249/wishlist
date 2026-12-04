@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__12-24-35",
+    "jobs_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\hello-world\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\scratch\\hello-world"
+        }
+    ]
+}

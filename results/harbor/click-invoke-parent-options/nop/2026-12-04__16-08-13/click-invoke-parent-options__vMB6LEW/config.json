@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-invoke-parent-options"
+    },
+    "trial_name": "click-invoke-parent-options__vMB6LEW",
+    "trials_dir": "results\\harbor\\click-invoke-parent-options\\nop\\2026-12-04__16-08-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bef844c5-7aff-4abe-a9ed-e27009fc8dd7"
+}

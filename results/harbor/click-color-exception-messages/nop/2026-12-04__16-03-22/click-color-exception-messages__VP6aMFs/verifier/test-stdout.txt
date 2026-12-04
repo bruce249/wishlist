@@ -1,0 +1,281 @@
+{"reward": 0.0, "pass_to_pass": 2434, "fail_to_pass": 12, "fail_to_pass_passed": 0}
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 33471 items / 31000 deselected / 2471 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_color_errors.py FFFFFFFFFFFF                                  [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 15%]
+tests/test_compat.py ................................................... [ 17%]
+........................................................................ [ 20%]
+....................................................                     [ 22%]
+tests/test_context.py ..............................                     [ 23%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 80%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+_________________ test_r1_click_exception_styles_error_prefix __________________
+
+    def test_r1_click_exception_styles_error_prefix():
+        @click.command(context_settings={"color_errors": True})
+        def cli():
+            raise click.ClickException("boom")
+    
+        result = CliRunner().invoke(cli, color=True)
+        assert result.exit_code == 1
+>       assert result.output == f"{STYLED} boom\n"
+E       AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+E         
+E         - [31mError:[0m boom
+
+tests/test_color_errors.py:18: AssertionError
+______________________ test_r1_message_body_is_not_styled ______________________
+
+    def test_r1_message_body_is_not_styled():
+        @click.command(context_settings={"color_errors": True})
+        def cli():
+            raise click.ClickException("Error: already")
+    
+        result = CliRunner().invoke(cli, color=True)
+        assert result.exit_code == 1
+>       assert result.output == f"{STYLED} Error: already\n"
+E       AssertionError: assert '' == '\x1b[31mErro...or: already\n'
+E         
+E         - [31mError:[0m Error: already
+
+tests/test_color_errors.py:28: AssertionError
+___________________ test_r2_explicit_false_keeps_plain_error ___________________
+
+    def test_r2_explicit_false_keeps_plain_error():
+        @click.command(context_settings={"color_errors": False})
+        def cli():
+            raise click.ClickException("boom")
+    
+        result = CliRunner().invoke(cli, color=True)
+        assert result.exit_code == 1
+>       assert result.output == "Error: boom\n"
+E       AssertionError: assert '' == 'Error: boom\n'
+E         
+E         - Error: boom
+
+tests/test_color_errors.py:39: AssertionError
+___________________ test_r2_omitted_flag_is_false_on_context ___________________
+
+    def test_r2_omitted_flag_is_false_on_context():
+        ctx = click.Context(click.Command("cli"))
+>       assert ctx.color_errors is False
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'color_errors'
+
+tests/test_color_errors.py:45: AttributeError
+________________ test_r3_usage_error_styles_only_the_error_line ________________
+
+    def test_r3_usage_error_styles_only_the_error_line():
+        @click.command(context_settings={"color_errors": True})
+        @click.option("--name", required=True)
+        def cli(name):
+            click.echo(name)
+    
+        result = CliRunner().invoke(cli, color=True)
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+
+tests/test_color_errors.py:55: AssertionError
+_________________ test_r3_bad_parameter_styles_only_the_prefix _________________
+
+    def test_r3_bad_parameter_styles_only_the_prefix():
+        @click.command(context_settings={"color_errors": True})
+        @click.option("--count", type=int)
+        def cli(count):
+            click.echo(count)
+    
+        result = CliRunner().invoke(cli, ["--count", "nope"], color=True)
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+
+tests/test_color_errors.py:71: AssertionError
+___________________ test_r4_show_envvar_hint_stays_unstyled ____________________
+
+    def test_r4_show_envvar_hint_stays_unstyled():
+        @click.command(context_settings={"color_errors": True})
+        @click.option("--foo", envvar="bar", show_envvar=True, required=True)
+        def cli(foo):
+            click.echo(foo)
+    
+        result = CliRunner().invoke(cli, color=True)
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+
+tests/test_color_errors.py:85: AssertionError
+_________________ test_r4_runner_color_false_strips_the_prefix _________________
+
+    def test_r4_runner_color_false_strips_the_prefix():
+        @click.command(context_settings={"color_errors": True})
+        @click.option("--foo", envvar="bar", show_envvar=True, required=True)
+        def cli(foo):
+            click.echo(foo)
+    
+        result = CliRunner().invoke(cli, color=False)
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+
+tests/test_color_errors.py:98: AssertionError
+____________________ test_r5_subcommand_inherits_group_flag ____________________
+
+    def test_r5_subcommand_inherits_group_flag():
+        @click.group(context_settings={"color_errors": True})
+        def cli():
+            pass
+    
+        @cli.command()
+        def sub():
+            raise click.ClickException("boom")
+    
+        result = CliRunner().invoke(cli, ["sub"], color=True)
+        assert result.exit_code == 1
+>       assert result.output == f"{STYLED} boom\n"
+E       AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+E         
+E         - [31mError:[0m boom
+
+tests/test_color_errors.py:114: AssertionError
+___________________ test_r5_subcommand_false_overrides_group ___________________
+
+    def test_r5_subcommand_false_overrides_group():
+        @click.group(context_settings={"color_errors": True})
+        def cli():
+            pass
+    
+        @cli.command(context_settings={"color_errors": False})
+        def sub():
+            raise click.ClickException("boom")
+    
+        result = CliRunner().invoke(cli, ["sub"], color=True)
+        assert result.exit_code == 1
+>       assert result.output == "Error: boom\n"
+E       AssertionError: assert '' == 'Error: boom\n'
+E         
+E         - Error: boom
+
+tests/test_color_errors.py:128: AssertionError
+_____________________ test_r6_context_rejects_non_boolean ______________________
+
+    def test_r6_context_rejects_non_boolean():
+        command = click.Command("cli")
+        with pytest_raises(TypeError, "color_errors must be a boolean"):
+>           click.Context(command, color_errors="yes")
+E           TypeError: Context.__init__() got an unexpected keyword argument 'color_errors'
+
+tests/test_color_errors.py:135: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r6_context_rejects_non_boolean():
+        command = click.Command("cli")
+>       with pytest_raises(TypeError, "color_errors must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 
+E       - Context.__init__() got an unexpected keyword argument 'color_errors'
+E       + color_errors must be a boolean
+
+tests/test_color_errors.py:134: AssertionError
+_________________ test_r6_command_settings_reject_non_boolean __________________
+
+    def test_r6_command_settings_reject_non_boolean():
+        @click.command(context_settings={"color_errors": "yes"})
+        def cli():
+            click.echo("ran")
+    
+        result = CliRunner().invoke(cli)
+        assert result.exit_code == 1
+        assert type(result.exception) is TypeError
+>       assert str(result.exception) == "color_errors must be a boolean"
+E       assert "Context.__in...color_errors'" == 'color_errors... be a boolean'
+E         
+E         - color_errors must be a boolean
+E         + Context.__init__() got an unexpected keyword argument 'color_errors'
+
+tests/test_color_errors.py:148: AssertionError
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED tests/test_color_errors.py::test_r1_click_exception_styles_error_prefix
+FAILED tests/test_color_errors.py::test_r1_message_body_is_not_styled - Asser...
+FAILED tests/test_color_errors.py::test_r2_explicit_false_keeps_plain_error
+FAILED tests/test_color_errors.py::test_r2_omitted_flag_is_false_on_context
+FAILED tests/test_color_errors.py::test_r3_usage_error_styles_only_the_error_line
+FAILED tests/test_color_errors.py::test_r3_bad_parameter_styles_only_the_prefix
+FAILED tests/test_color_errors.py::test_r4_show_envvar_hint_stays_unstyled - ...
+FAILED tests/test_color_errors.py::test_r4_runner_color_false_strips_the_prefix
+FAILED tests/test_color_errors.py::test_r5_subcommand_inherits_group_flag - A...
+FAILED tests/test_color_errors.py::test_r5_subcommand_false_overrides_group
+FAILED tests/test_color_errors.py::test_r6_context_rejects_non_boolean - Asse...
+FAILED tests/test_color_errors.py::test_r6_command_settings_reject_non_boolean
+=== 12 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.69s ===

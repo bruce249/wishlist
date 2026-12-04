@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-04__14-47-04",
+    "jobs_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\click-provide-public-api-for\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\tasks\\click-provide-public-api-for"
+        }
+    ]
+}

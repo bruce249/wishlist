@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-completion-without-space"
+    },
+    "trial_name": "click-completion-without-space__Cazch2C",
+    "trials_dir": "results\\harbor\\click-completion-without-space\\nop\\2026-12-04__16-06-17",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cbc12fdf-f8e0-4ca7-be12-9db44e7da5cb"
+}

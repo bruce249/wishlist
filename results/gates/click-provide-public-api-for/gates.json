@@ -1,0 +1,384 @@
+{
+  "task_id": "click-provide-public-api-for",
+  "upstream_absent": {
+    "passed": true,
+    "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "main_subject": "Python 3.11 cleanups (#3921)",
+    "feature_tests": 14,
+    "failed": 14,
+    "failed_tests": [
+      "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo",
+      "tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current",
+      "tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo",
+      "tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current",
+      "tests/test_context_streams.py::test_r3_secho_uses_context_stdout",
+      "tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent",
+      "tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty",
+      "tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout",
+      "tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr",
+      "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout",
+      "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr",
+      "tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout",
+      "tests/test_context_streams.py::test_r7_secho_err_uses_stderr",
+      "tests/test_context_streams.py::test_scope_positional_cleanup_still_works"
+    ],
+    "passed_tests": [],
+    "merged_prs_mentioning_issue": [],
+    "log": "results/gates/click-provide-public-api-for/upstream_pytest.txt",
+    "detail": "14 of 14 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2361."
+  },
+  "mutation": {
+    "passed": true,
+    "total": 26,
+    "killed": 25,
+    "survived": 0,
+    "equivalent": 1,
+    "kill_rate": 1.0,
+    "target": 0.85,
+    "mutants_path": "results/mutation/click-provide-public-api-for/mutants.json"
+  },
+  "stability": {
+    "passed": true,
+    "image": "click-provide-public-api-for__nlnb6wd__env-main:latest",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "pytest": "9.0.2",
+    "repeats": 3,
+    "feature_tests": 14,
+    "fail_on_base": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 1,
+          "summary": "14 failed in 0.02s",
+          "counts": {
+            "failed": 14
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_secho_uses_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_secho_err_uses_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_scope_positional_cleanup_still_works"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-provide-public-api-for/stability/fail_on_base_1.txt",
+          "outcome": "exit 1; 14 failed; 14 failed in 0.02s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 1,
+          "summary": "14 failed in 0.02s",
+          "counts": {
+            "failed": 14
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_secho_uses_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_secho_err_uses_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_scope_positional_cleanup_still_works"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-provide-public-api-for/stability/fail_on_base_2.txt",
+          "outcome": "exit 1; 14 failed; 14 failed in 0.02s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 1,
+          "summary": "14 failed in 0.03s",
+          "counts": {
+            "failed": 14
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_secho_uses_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_r7_secho_err_uses_stderr"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_context_streams.py::test_scope_positional_cleanup_still_works"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-provide-public-api-for/stability/fail_on_base_3.txt",
+          "outcome": "exit 1; 14 failed; 14 failed in 0.03s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 1; 14 failed; 14 failed in 0.02s",
+        "exit 1; 14 failed; 14 failed in 0.02s",
+        "exit 1; 14 failed; 14 failed in 0.03s"
+      ]
+    },
+    "pass_with_patch": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 0,
+          "summary": "2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s",
+          "counts": {
+            "passed": 2448,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-provide-public-api-for/stability/pass_with_patch_1.txt",
+          "outcome": "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 0,
+          "summary": "2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.26s",
+          "counts": {
+            "passed": 2448,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-provide-public-api-for/stability/pass_with_patch_2.txt",
+          "outcome": "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.26s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 0,
+          "summary": "2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.29s",
+          "counts": {
+            "passed": 2448,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-provide-public-api-for/stability/pass_with_patch_3.txt",
+          "outcome": "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.29s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s",
+        "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.26s",
+        "exit 0; 2448 passed; 24 skipped; 1 xfailed; 31000 deselected; 2448 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.29s"
+      ]
+    },
+    "stopped": "",
+    "less": "/usr/bin/less"
+  },
+  "leakage": {
+    "passed": true,
+    "instruction": {
+      "test_filenames": [],
+      "test_code": [],
+      "reference_beyond_interface": [],
+      "example_assert_lines": [
+        {
+          "line": 47,
+          "text": "assert out.getvalue() == \"Captured\\n\""
+        },
+        {
+          "line": 48,
+          "text": "assert ctx.stdout is out"
+        }
+      ]
+    },
+    "dockerfile": {
+      "path": "tasks/click-provide-public-api-for/environment/Dockerfile",
+      "build_context_files": [
+        "Dockerfile"
+      ],
+      "copies_tests_or_solution": false,
+      "hits": []
+    },
+    "evidence": "tasks/click-provide-public-api-for/environment/Dockerfile has no COPY or ADD. It installs git and less, clones pallets/click, checks out cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, and pip-installs that checkout with pytest==9.0.2. environment/ contains only ['Dockerfile'], so tests/ and solution/ are outside the build context. instruction.md does not name a test file, import pytest, or include a private helper from solution.patch. Assert lines are in the Examples section and state the public behaviour."
+  }
+}

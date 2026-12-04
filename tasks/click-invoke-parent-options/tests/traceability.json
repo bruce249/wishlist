@@ -1,0 +1,26 @@
+{
+  "R1": [
+    "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+    "tests/test_parent_invoke.py::test_r1_parent_context_is_the_group"
+  ],
+  "R2": [
+    "tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default",
+    "tests/test_parent_invoke.py::test_r2_string_parent_args_are_split"
+  ],
+  "R3": [
+    "tests/test_parent_invoke.py::test_r3_parent_envvar_is_used",
+    "tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value"
+  ],
+  "R4": [
+    "tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error",
+    "tests/test_parent_invoke.py::test_r4_missing_required_parent_option"
+  ],
+  "R5": [
+    "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent",
+    "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group"
+  ],
+  "R6": [
+    "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error",
+    "tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+  ]
+}

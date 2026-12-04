@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "results\\harbor\\click-customize-prompt-text\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-customize-prompt-text"
+        }
+    ]
+}

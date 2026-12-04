@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-customize-prompt-text"
+    },
+    "trial_name": "click-customize-prompt-text__KkvYgFu",
+    "trials_dir": "results\\harbor\\click-customize-prompt-text\\oracle\\2026-12-04__15-54-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "58a2faca-7b66-44fe-82ce-e63ff7b30208"
+}

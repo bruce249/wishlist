@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\scratch\\hello-separate"
+    },
+    "trial_name": "hello-separate__i8ZwGPk",
+    "trials_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\hello-separate-artifacts\\oracle\\2026-12-04__12-26-46",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b3d71632-03b2-418b-aed1-b79526cddd0d"
+}

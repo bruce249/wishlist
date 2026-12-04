@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-customize-prompt-text"
+    },
+    "trial_name": "click-customize-prompt-text__CFsxhwg",
+    "trials_dir": "results\\harbor\\click-customize-prompt-text\\nop\\2026-12-04__15-53-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3cb9fa36-a188-4569-9dda-00d9ac5168bc"
+}

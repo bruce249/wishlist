@@ -1,0 +1,63 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+      
+      - [31mError:[0m boom
+/app/tests/test_color_errors.py:18: AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+E   AssertionError: assert '' == '\x1b[31mErro...or: already\n'
+      
+      - [31mError:[0m Error: already
+/app/tests/test_color_errors.py:28: AssertionError: assert '' == '\x1b[31mErro...or: already\n'
+E   AssertionError: assert '' == 'Error: boom\n'
+      
+      - Error: boom
+/app/tests/test_color_errors.py:39: AssertionError: assert '' == 'Error: boom\n'
+E   AttributeError: 'Context' object has no attribute 'color_errors'
+/app/tests/test_color_errors.py:45: AttributeError: 'Context' object has no attribute 'color_errors'
+E   assert 1 == 2
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+/app/tests/test_color_errors.py:55: assert 1 == 2
+E   assert 1 == 2
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+/app/tests/test_color_errors.py:71: assert 1 == 2
+E   assert 1 == 2
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+/app/tests/test_color_errors.py:85: assert 1 == 2
+E   assert 1 == 2
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'color_errors'")>.exit_code
+/app/tests/test_color_errors.py:98: assert 1 == 2
+E   AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+      
+      - [31mError:[0m boom
+/app/tests/test_color_errors.py:114: AssertionError: assert '' == '\x1b[31mError:\x1b[0m boom\n'
+E   AssertionError: assert '' == 'Error: boom\n'
+      
+      - Error: boom
+/app/tests/test_color_errors.py:128: AssertionError: assert '' == 'Error: boom\n'
+E   TypeError: Context.__init__() got an unexpected keyword argument 'color_errors'
+
+During handling of the above exception, another exception occurred:
+E   AssertionError: 
+    - Context.__init__() got an unexpected keyword argument 'color_errors'
+    + color_errors must be a boolean
+/app/tests/test_color_errors.py:134: AssertionError:
+E   assert "Context.__in...color_errors'" == 'color_errors... be a boolean'
+      
+      - color_errors must be a boolean
+      + Context.__init__() got an unexpected keyword argument 'color_errors'
+/app/tests/test_color_errors.py:148: assert "Context.__in...color_errors'" == 'color_errors... be a boolean'
+=========================== short test summary info ============================
+FAILED tests/test_color_errors.py::test_r1_click_exception_styles_error_prefix
+FAILED tests/test_color_errors.py::test_r1_message_body_is_not_styled - Asser...
+FAILED tests/test_color_errors.py::test_r2_explicit_false_keeps_plain_error
+FAILED tests/test_color_errors.py::test_r2_omitted_flag_is_false_on_context
+FAILED tests/test_color_errors.py::test_r3_usage_error_styles_only_the_error_line
+FAILED tests/test_color_errors.py::test_r3_bad_parameter_styles_only_the_prefix
+FAILED tests/test_color_errors.py::test_r4_show_envvar_hint_stays_unstyled - ...
+FAILED tests/test_color_errors.py::test_r4_runner_color_false_strips_the_prefix
+FAILED tests/test_color_errors.py::test_r5_subcommand_inherits_group_flag - A...
+FAILED tests/test_color_errors.py::test_r5_subcommand_false_overrides_group
+FAILED tests/test_color_errors.py::test_r6_context_rejects_non_boolean - Asse...
+FAILED tests/test_color_errors.py::test_r6_command_settings_reject_non_boolean
+12 failed in 0.04s
+

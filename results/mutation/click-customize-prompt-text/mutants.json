@@ -1,0 +1,232 @@
+{
+  "task_id": "click-customize-prompt-text",
+  "total": 20,
+  "killed": 18,
+  "survived": 1,
+  "equivalent": 1,
+  "kill_rate": 0.9474,
+  "target": 0.85,
+  "mutants": [
+    {
+      "id": "m01",
+      "operator": "revert_hunk",
+      "description": "revert hunk 1 @@ -2964,6 +2964,7 @@ class Option(Parameter): in src/click/core.py",
+      "file": "src/click/core.py",
+      "killed": false,
+      "equivalent": true,
+      "killing_test": null,
+      "note": "Equivalent: the mutant only removes or rewrites docstrings or annotation-only assignments. Those lines are not executed. Feature tests passed, and the AST of executable statements matches the patched file. Changed lines: -    prompt_builder: t.Callable[..., str] | None",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2965,5 +2965,4 @@\n     prompt: str | None\n     confirmation_prompt: bool | str\n-    prompt_builder: t.Callable[..., str] | None\n     prompt_required: bool\n     hide_input: bool\n",
+      "equivalent_justification": "Equivalent: the mutant only removes or rewrites docstrings or annotation-only assignments. Those lines are not executed. Feature tests passed, and the AST of executable statements matches the patched file. Changed lines: -    prompt_builder: t.Callable[..., str] | None"
+    },
+    {
+      "id": "m02",
+      "operator": "revert_hunk",
+      "description": "revert hunk 2 @@ -2999,6 +3000,7 @@ class Option(Parameter): in src/click/core.py",
+      "file": "src/click/core.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3001,5 +3001,4 @@\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n-        prompt_builder: t.Callable[..., str] | None = None,\n         **attrs: t.Any,\n     ) -> None:\n"
+    },
+    {
+      "id": "m03",
+      "operator": "revert_hunk",
+      "description": "revert hunk 3 @@ -3024,6 +3026,7 @@ class Option(Parameter): in src/click/core.py",
+      "file": "src/click/core.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+      "note": "",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3027,5 +3027,4 @@\n         self.prompt = prompt_text\n         self.confirmation_prompt = confirmation_prompt\n-        self.prompt_builder = prompt_builder\n         self.prompt_required = prompt_required\n         self.hide_input = hide_input\n"
+    },
+    {
+      "id": "m04",
+      "operator": "revert_hunk",
+      "description": "revert hunk 4 @@ -3531,7 +3534,7 @@ class Option(Parameter): in src/click/core.py",
+      "file": "src/click/core.py",
+      "killed": false,
+      "equivalent": false,
+      "killing_test": null,
+      "note": "feature and regression suites passed",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3535,5 +3535,5 @@\n             else:\n                 default = bool(default)\n-            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)\n+            return confirm(self.prompt, default)\n \n         # If show_default is given, provide this to `prompt` as well,\n"
+    },
+    {
+      "id": "m05",
+      "operator": "revert_hunk",
+      "description": "revert hunk 5 @@ -3549,6 +3552,7 @@ class Option(Parameter): in src/click/core.py",
+      "file": "src/click/core.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+      "note": "",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3553,5 +3553,4 @@\n             confirmation_prompt=self.confirmation_prompt,\n             value_proc=lambda x: self.process_value(ctx, x),\n-            prompt_builder=self.prompt_builder,\n             **prompt_kwargs,\n         )\n"
+    },
+    {
+      "id": "m06",
+      "operator": "revert_hunk",
+      "description": "revert hunk 6 @@ -125,6 +125,24 @@ def _build_prompt( in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -124,22 +124,4 @@\n             default_preview = f\" [{_format_default(default)}]\"\n     return f\"{prompt}{default_preview}{suffix}\"\n-\n-\n-def _render_prompt(\n-    builder: t.Callable[..., str] | None,\n-    text: str,\n-    suffix: str,\n-    show_default: bool | str = False,\n-    default: object | None = None,\n-    show_choices: bool = True,\n-    type: object | None = None,\n-) -> str:\n-    \"\"\"Use ``builder`` when the caller supplied one, otherwise the default prompt.\"\"\"\n-    if builder is None:\n-        return _build_prompt(text, suffix, show_default, default, show_choices, type)\n-    rendered = builder(text, suffix, show_default, default, show_choices, type)\n-    if not isinstance(rendered, str):\n-        raise TypeError(\"prompt_builder must return a string\")\n-    return rendered\n \n \n"
+    },
+    {
+      "id": "m07",
+      "operator": "revert_hunk",
+      "description": "revert hunk 7 @@ -176,6 +194,8 @@ def prompt( in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -195,6 +195,4 @@\n     err: bool = False,\n     show_choices: bool = True,\n-    *,\n-    prompt_builder: t.Callable[..., str] | None = None,\n ) -> V:\n     \"\"\"Prompts a user for input.  This is a convenience function that can\n"
+    },
+    {
+      "id": "m08",
+      "operator": "revert_hunk",
+      "description": "revert hunk 8 @@ -247,15 +267,17 @@ def prompt( in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -268,6 +268,6 @@\n         value_proc = convert_type(type, default)\n \n-    prompt = _render_prompt(\n-        prompt_builder, text, prompt_suffix, show_default, default, show_choices, type\n+    prompt = _build_prompt(\n+        text, prompt_suffix, show_default, default, show_choices, type\n     )\n \n@@ -276,7 +276,5 @@\n             confirmation_prompt = _(\"Repeat for confirmation\")\n \n-        confirmation_prompt = _render_prompt(\n-            prompt_builder, confirmation_prompt, prompt_suffix\n-        )\n+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)\n \n     while True:\n"
+    },
+    {
+      "id": "m09",
+      "operator": "revert_hunk",
+      "description": "revert hunk 9 @@ -293,6 +315,8 @@ def confirm( in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -316,6 +316,4 @@\n     show_default: bool = True,\n     err: bool = False,\n-    *,\n-    prompt_builder: t.Callable[..., str] | None = None,\n ) -> bool:\n     \"\"\"Prompts for confirmation (yes/no question).\n"
+    },
+    {
+      "id": "m10",
+      "operator": "revert_hunk",
+      "description": "revert hunk 10 @@ -318,7 +342,8 @@ def confirm( in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -343,6 +343,5 @@\n         Added the ``err`` parameter.\n     \"\"\"\n-    prompt = _render_prompt(\n-        prompt_builder,\n+    prompt = _build_prompt(\n         text,\n         prompt_suffix,\n"
+    },
+    {
+      "id": "m11",
+      "operator": "early_return_none",
+      "description": "return None before added statement in __init__ (src/click/core.py:3029)",
+      "file": "src/click/core.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3027,4 +3027,5 @@\n         self.prompt = prompt_text\n         self.confirmation_prompt = confirmation_prompt\n+        return None\n         self.prompt_builder = prompt_builder\n         self.prompt_required = prompt_required\n"
+    },
+    {
+      "id": "m12",
+      "operator": "early_return_none",
+      "description": "return None before added statement in prompt_for_value (src/click/core.py:3537)",
+      "file": "src/click/core.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params0-args0-[y/N]-y-True]",
+      "note": "killed by regression suite",
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3535,4 +3535,5 @@\n             else:\n                 default = bool(default)\n+            return None\n             return confirm(self.prompt, default, prompt_builder=self.prompt_builder)\n \n"
+    },
+    {
+      "id": "m13",
+      "operator": "early_return_none",
+      "description": "return None before added statement in _render_prompt (src/click/termui.py:138)",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -136,4 +136,5 @@\n ) -> str:\n     \"\"\"Use ``builder`` when the caller supplied one, otherwise the default prompt.\"\"\"\n+    return None\n     if builder is None:\n         return _build_prompt(text, suffix, show_default, default, show_choices, type)\n"
+    },
+    {
+      "id": "m14",
+      "operator": "boolean_negation",
+      "description": "flip False at src/click/termui.py:132",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -130,5 +130,5 @@\n     text: str,\n     suffix: str,\n-    show_default: bool | str = False,\n+    show_default: bool | str = True,\n     default: object | None = None,\n     show_choices: bool = True,\n"
+    },
+    {
+      "id": "m15",
+      "operator": "boolean_negation",
+      "description": "flip True at src/click/termui.py:134",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -132,5 +132,5 @@\n     show_default: bool | str = False,\n     default: object | None = None,\n-    show_choices: bool = True,\n+    show_choices: bool = False,\n     type: object | None = None,\n ) -> str:\n"
+    },
+    {
+      "id": "m16",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/termui.py:138",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -136,5 +136,5 @@\n ) -> str:\n     \"\"\"Use ``builder`` when the caller supplied one, otherwise the default prompt.\"\"\"\n-    if builder is None:\n+    if builder is not None:\n         return _build_prompt(text, suffix, show_default, default, show_choices, type)\n     rendered = builder(text, suffix, show_default, default, show_choices, type)\n"
+    },
+    {
+      "id": "m17",
+      "operator": "boolean_negation",
+      "description": "drop not at src/click/termui.py:141",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -139,5 +139,5 @@\n         return _build_prompt(text, suffix, show_default, default, show_choices, type)\n     rendered = builder(text, suffix, show_default, default, show_choices, type)\n-    if not isinstance(rendered, str):\n+    if isinstance(rendered, str):\n         raise TypeError(\"prompt_builder must return a string\")\n     return rendered\n"
+    },
+    {
+      "id": "m18",
+      "operator": "early_return_none",
+      "description": "return None before added statement in prompt (src/click/termui.py:270)",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -268,4 +268,5 @@\n         value_proc = convert_type(type, default)\n \n+    return None\n     prompt = _render_prompt(\n         prompt_builder, text, prompt_suffix, show_default, default, show_choices, type\n"
+    },
+    {
+      "id": "m19",
+      "operator": "early_return_none",
+      "description": "return None before added statement in confirm (src/click/termui.py:345)",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -343,4 +343,5 @@\n         Added the ``err`` parameter.\n     \"\"\"\n+    return None\n     prompt = _render_prompt(\n         prompt_builder,\n"
+    },
+    {
+      "id": "m20",
+      "operator": "string_literal",
+      "description": "change pinned 'prompt_builder must return a string' in src/click/termui.py",
+      "file": "src/click/termui.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error",
+      "note": "",
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -140,5 +140,5 @@\n     rendered = builder(text, suffix, show_default, default, show_choices, type)\n     if not isinstance(rendered, str):\n-        raise TypeError(\"prompt_builder must return a string\")\n+        raise TypeError(\"prompt_builder must return a str\")\n     return rendered\n \n"
+    }
+  ]
+}

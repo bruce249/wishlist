@@ -1,0 +1,199 @@
+{
+  "task_id": "click-invoke-parent-options",
+  "total": 17,
+  "killed": 15,
+  "survived": 1,
+  "equivalent": 1,
+  "kill_rate": 0.9375,
+  "target": 0.85,
+  "mutants": [
+    {
+      "id": "m01",
+      "operator": "revert_hunk",
+      "description": "revert hunk 1 @@ -600,6 +600,9 @@ class CliRunner: in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -601,7 +601,4 @@\n         catch_exceptions: bool | None = None,\n         color: bool = False,\n-        *,\n-        parent: Command | None = None,\n-        parent_args: str | cabc.Sequence[str] | None = None,\n         **extra: t.Any,\n     ) -> Result:\n"
+    },
+    {
+      "id": "m02",
+      "operator": "revert_hunk",
+      "description": "revert hunk 2 @@ -622,6 +625,14 @@ class CliRunner: in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": false,
+      "equivalent": true,
+      "killing_test": null,
+      "note": "Equivalent: the mutant only removes or rewrites docstrings or annotation-only assignments. Those lines are not executed. Feature tests passed, and the AST of executable statements matches the patched file. Changed lines: -        :param parent: when set, invoke this group instead of ``cli`` and -            insert the subcommand name after ``parent_args``. ``cli`` must -            be the same object registered on the group. The group callback -            runs, so its options are available to the subcommand. -        :param parent_args: options and arguments for ``parent`` only. Do -            not include the subcommand name. A string is split with",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -626,12 +626,4 @@\n         :param color: whether the output should contain color codes. The\n                       application can still override this explicitly.\n-        :param parent: when set, invoke this group instead of ``cli`` and\n-            insert the subcommand name after ``parent_args``. ``cli`` must\n-            be the same object registered on the group. The group callback\n-            runs, so its options are available to the subcommand.\n-        :param parent_args: options and arguments for ``parent`` only. Do\n-            not include the subcommand name. A string is split with\n-            :func:`shlex.split`, the same way ``args`` is. Requires\n-            ``parent``.\n \n         .. versionadded:: 8.2\n",
+      "equivalent_justification": "Equivalent: the mutant only removes or rewrites docstrings or annotation-only assignments. Those lines are not executed. Feature tests passed, and the AST of executable statements matches the patched file. Changed lines: -        :param parent: when set, invoke this group instead of ``cli`` and -            insert the subcommand name after ``parent_args``. ``cli`` must -            be the same object registered on the group. The group callback -            runs, so its options are available to the subcommand. -        :param parent_args: options and arguments for ``parent`` only. Do -            not include the subcommand name. A string is split with"
+    },
+    {
+      "id": "m03",
+      "operator": "revert_hunk",
+      "description": "revert hunk 3 @@ -645,6 +656,43 @@ class CliRunner: in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -657,41 +657,4 @@\n             traceback if available.\n         \"\"\"\n-        if parent_args is not None and parent is None:\n-            raise TypeError(\"parent is required when parent_args is set\")\n-\n-        if parent is not None:\n-            from .core import Group\n-            from .exceptions import UsageError\n-\n-            if not isinstance(parent, Group):\n-                raise TypeError(\"parent must be a Group\")\n-\n-            if isinstance(parent_args, str):\n-                prefix = shlex.split(parent_args)\n-            elif parent_args is None:\n-                prefix = []\n-            else:\n-                prefix = list(parent_args)\n-\n-            if isinstance(args, str):\n-                child_args = shlex.split(args)\n-            elif args is None:\n-                child_args = []\n-            else:\n-                child_args = list(args)\n-\n-            probe = parent.context_class(parent, info_name=parent.name or \"\")\n-            found: str | None = None\n-            for cmd_name in parent.list_commands(probe):\n-                if parent.get_command(probe, cmd_name) is cli:\n-                    found = cmd_name\n-                    break\n-\n-            if found is None:\n-                raise UsageError(f\"'{cli.name}' is not a command on '{parent.name}'.\")\n-\n-            args = [*prefix, found, *child_args]\n-            cli = parent\n-\n         exc_info = None\n         if catch_exceptions is None:\n"
+    },
+    {
+      "id": "m04",
+      "operator": "early_return_none",
+      "description": "return None before added statement in invoke (src/click/testing.py:659)",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -657,4 +657,5 @@\n             traceback if available.\n         \"\"\"\n+        return None\n         if parent_args is not None and parent is None:\n             raise TypeError(\"parent is required when parent_args is set\")\n"
+    },
+    {
+      "id": "m05",
+      "operator": "bool_swap",
+      "description": "swap and at src/click/testing.py:659",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -657,5 +657,5 @@\n             traceback if available.\n         \"\"\"\n-        if parent_args is not None and parent is None:\n+        if parent_args is not None or parent is None:\n             raise TypeError(\"parent is required when parent_args is set\")\n \n"
+    },
+    {
+      "id": "m06",
+      "operator": "comparison_flip",
+      "description": "flip IsNot at src/click/testing.py:659",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -657,5 +657,5 @@\n             traceback if available.\n         \"\"\"\n-        if parent_args is not None and parent is None:\n+        if parent_args is None and parent is None:\n             raise TypeError(\"parent is required when parent_args is set\")\n \n"
+    },
+    {
+      "id": "m07",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/testing.py:659",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -657,5 +657,5 @@\n             traceback if available.\n         \"\"\"\n-        if parent_args is not None and parent is None:\n+        if parent_args is not None and parent is not None:\n             raise TypeError(\"parent is required when parent_args is set\")\n \n"
+    },
+    {
+      "id": "m08",
+      "operator": "comparison_flip",
+      "description": "flip IsNot at src/click/testing.py:662",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -660,5 +660,5 @@\n             raise TypeError(\"parent is required when parent_args is set\")\n \n-        if parent is not None:\n+        if parent is None:\n             from .core import Group\n             from .exceptions import UsageError\n"
+    },
+    {
+      "id": "m09",
+      "operator": "boolean_negation",
+      "description": "drop not at src/click/testing.py:666",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -664,5 +664,5 @@\n             from .exceptions import UsageError\n \n-            if not isinstance(parent, Group):\n+            if isinstance(parent, Group):\n                 raise TypeError(\"parent must be a Group\")\n \n"
+    },
+    {
+      "id": "m10",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/testing.py:671",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -669,5 +669,5 @@\n             if isinstance(parent_args, str):\n                 prefix = shlex.split(parent_args)\n-            elif parent_args is None:\n+            elif parent_args is not None:\n                 prefix = []\n             else:\n"
+    },
+    {
+      "id": "m11",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/testing.py:678",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -676,5 +676,5 @@\n             if isinstance(args, str):\n                 child_args = shlex.split(args)\n-            elif args is None:\n+            elif args is not None:\n                 child_args = []\n             else:\n"
+    },
+    {
+      "id": "m12",
+      "operator": "bool_swap",
+      "description": "swap or at src/click/testing.py:683",
+      "file": "src/click/testing.py",
+      "killed": false,
+      "equivalent": false,
+      "killing_test": null,
+      "note": "feature and regression suites passed",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -681,5 +681,5 @@\n                 child_args = list(args)\n \n-            probe = parent.context_class(parent, info_name=parent.name or \"\")\n+            probe = parent.context_class(parent, info_name=parent.name and '')\n             found: str | None = None\n             for cmd_name in parent.list_commands(probe):\n"
+    },
+    {
+      "id": "m13",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/testing.py:686",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -684,5 +684,5 @@\n             found: str | None = None\n             for cmd_name in parent.list_commands(probe):\n-                if parent.get_command(probe, cmd_name) is cli:\n+                if parent.get_command(probe, cmd_name) is not cli:\n                     found = cmd_name\n                     break\n"
+    },
+    {
+      "id": "m14",
+      "operator": "comparison_flip",
+      "description": "flip Is at src/click/testing.py:690",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -688,5 +688,5 @@\n                     break\n \n-            if found is None:\n+            if found is not None:\n                 raise UsageError(f\"'{cli.name}' is not a command on '{parent.name}'.\")\n \n"
+    },
+    {
+      "id": "m15",
+      "operator": "string_literal",
+      "description": "change pinned 'parent is required when parent_args is set' in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -658,5 +658,5 @@\n         \"\"\"\n         if parent_args is not None and parent is None:\n-            raise TypeError(\"parent is required when parent_args is set\")\n+            raise TypeError(\"parent is optional when parent_args is set\")\n \n         if parent is not None:\n"
+    },
+    {
+      "id": "m16",
+      "operator": "string_literal",
+      "description": "change pinned 'parent must be a Group' in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -665,5 +665,5 @@\n \n             if not isinstance(parent, Group):\n-                raise TypeError(\"parent must be a Group\")\n+                raise TypeError(\"parent must be a Command\")\n \n             if isinstance(parent_args, str):\n"
+    },
+    {
+      "id": "m17",
+      "operator": "string_literal",
+      "description": "change pinned 'is not a command on' in src/click/testing.py",
+      "file": "src/click/testing.py",
+      "killed": true,
+      "equivalent": false,
+      "killing_test": "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error",
+      "note": "",
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -689,5 +689,5 @@\n \n             if found is None:\n-                raise UsageError(f\"'{cli.name}' is not a command on '{parent.name}'.\")\n+                raise UsageError(f\"'{cli.name}' is not registered on '{parent.name}'.\")\n \n             args = [*prefix, found, *child_args]\n"
+    }
+  ]
+}

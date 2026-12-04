@@ -1,0 +1,501 @@
+{"reward": 0.0, "pass_to_pass": 2434, "fail_to_pass": 12, "fail_to_pass_passed": 0}
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 33471 items / 31000 deselected / 2471 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_completion_space.py FFFFFFFFFFFF                              [ 22%]
+tests/test_context.py ..............................                     [ 23%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 80%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+______________ test_r1_default_add_space_keeps_historical_format _______________
+
+    def test_r1_default_add_space_keeps_historical_format():
+        cli = click.Command("cli")
+        item = CompletionItem("notes")
+>       assert item.add_space is True
+E       assert None is True
+E        +  where None = <click.shell_completion.CompletionItem object at 0x7ae8930c5a00>.add_space
+
+tests/test_completion_space.py:28: AssertionError
+_________________ test_r1_false_prefixes_type_for_every_shell __________________
+
+    def test_r1_false_prefixes_type_for_every_shell():
+        cli = click.Command("cli")
+        item = CompletionItem("src", type="file", add_space=False)
+>       assert _completer("bash", cli).format_completion(item) == "nospace:file,src"
+E       AssertionError: assert 'file,src' == 'nospace:file,src'
+E         
+E         - nospace:file,src
+E         + file,src
+
+tests/test_completion_space.py:38: AssertionError
+__________________ test_r2_option_flag_completion_omits_space __________________
+
+    def test_r2_option_flag_completion_omits_space():
+        @click.command()
+>       @click.option("--json", is_flag=True, complete_add_space=False, help="emit json")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_completion_space.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae8930ef230>
+param_decls = ('--json',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'emit json', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+_________________ test_r2_default_option_flag_still_uses_plain _________________
+
+    def test_r2_default_option_flag_still_uses_plain():
+        @click.command()
+>       @click.option("--yaml", is_flag=True, complete_add_space=True, help="emit yaml")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_completion_space.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae893074080>
+param_decls = ('--yaml',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'emit yaml', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+__________________ test_r3_string_completions_use_option_flag __________________
+
+    def test_r3_string_completions_use_option_flag():
+        def complete(ctx, param, incomplete):
+            return [item for item in ("red", "blue") if item.startswith(incomplete)]
+    
+        @click.command()
+>       @click.option("--color", shell_complete=complete, complete_add_space=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_completion_space.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae893076090>
+param_decls = ('--color',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': False, 'shell_complete': <function test_r3_string_completions_use_option_flag.<locals>.complete at 0x7ae8930df9c0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+_________________ test_r3_completion_items_keep_their_own_flag _________________
+
+    def test_r3_completion_items_keep_their_own_flag():
+        def complete(ctx, param, incomplete):
+            return [
+                CompletionItem("red", add_space=True),
+                CompletionItem("blue", help="the sea", add_space=False),
+            ]
+    
+        @click.command()
+>       @click.option("--color", shell_complete=complete, complete_add_space=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_completion_space.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae8930ef4d0>
+param_decls = ('--color',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': False, 'shell_complete': <function test_r3_completion_items_keep_their_own_flag.<locals>.complete at 0x7ae8930deca0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+________________ test_r4_help_is_kept_when_space_is_suppressed _________________
+
+    def test_r4_help_is_kept_when_space_is_suppressed():
+        cli = click.Command("cli")
+        item = CompletionItem("notes", help="first\nsecond\tthird", add_space=False)
+>       assert (
+            _completer("fish", cli).format_completion(item)
+            == "nospace:plain,notes\tfirst\\nsecond third"
+        )
+E       AssertionError: assert 'plain,notes\...nsecond third' == 'nospace:plai...nsecond third'
+E         
+E         - nospace:plain,notes	first\nsecond third
+E         ? --------
+E         + plain,notes	first\nsecond third
+
+tests/test_completion_space.py:120: AssertionError
+_____________ test_r4_hidden_skipped_and_multiple_still_completes ______________
+
+    def test_r4_hidden_skipped_and_multiple_still_completes():
+        @click.command()
+        @click.option("--tag", multiple=True, complete_add_space=False, help="a tag")
+>       @click.option("--secret", hidden=True, complete_add_space=False, help="nope")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_completion_space.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae8930774d0>
+param_decls = ('--secret',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'nope', hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+_________________ test_r5_bash_and_zsh_source_request_no_space _________________
+
+    def test_r5_bash_and_zsh_source_request_no_space():
+        cli = click.Command("cli")
+        bash = _completer("bash", cli).source()
+        zsh = _completer("zsh", cli).source()
+>       assert "compopt -o nospace" in bash
+E       assert 'compopt -o nospace' in '_cli_completion() {\n    local IFS=$\'\\n\'\n    local response\n\n    response=$(env COMP_WORDS="${COMP_WORDS[*]}" C...return 0\n}\n\n_cli_completion_setup() {\n    complete -o nosort -F _cli_completion cli\n}\n\n_cli_completion_setup;\n'
+
+tests/test_completion_space.py:158: AssertionError
+_____________ test_r5_fish_and_powershell_source_recognize_prefix ______________
+
+    def test_r5_fish_and_powershell_source_recognize_prefix():
+        cli = click.Command("cli")
+        fish = _completer("fish", cli).source()
+        powershell = _completer("powershell", cli).source()
+>       assert 'string match -q "nospace:*"' in fish
+E       assert 'string match -q "nospace:*"' in 'function _cli_completion;\n    set -l response (env _CLI_COMPLETE=fish_complete COMP_WORDS=(commandline -cp) COMP_CWO...ho $metadata[2];\n        end;\n    end;\nend;\n\ncomplete --no-files --command cli --arguments "(_cli_completion)";\n'
+
+tests/test_completion_space.py:168: AssertionError
+_________________ test_r6_completion_item_rejects_non_boolean __________________
+
+    def test_r6_completion_item_rejects_non_boolean():
+>       with pytest.raises(TypeError, match="^add_space must be a boolean$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'TypeError'>
+
+tests/test_completion_space.py:174: Failed
+______________________ test_r6_option_rejects_non_boolean ______________________
+
+    def test_r6_option_rejects_non_boolean():
+        with pytest.raises(TypeError, match="^complete_add_space must be a boolean$"):
+>           click.Option(["--json"], complete_add_space="no")
+
+tests/test_completion_space.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ae8930ee420>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_add_space': 'no'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+src/click/core.py:3004: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r6_option_rejects_non_boolean():
+>       with pytest.raises(TypeError, match="^complete_add_space must be a boolean$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 
+E       - Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E       + complete_add_space must be a boolean
+
+tests/test_completion_space.py:181: AssertionError
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format
+FAILED tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell
+FAILED tests/test_completion_space.py::test_r2_option_flag_completion_omits_space
+FAILED tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain
+FAILED tests/test_completion_space.py::test_r3_string_completions_use_option_flag
+FAILED tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag
+FAILED tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed
+FAILED tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes
+FAILED tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space
+FAILED tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix
+FAILED tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean
+FAILED tests/test_completion_space.py::test_r6_option_rejects_non_boolean - A...
+=== 12 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.00s ===

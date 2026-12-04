@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-04__16-07-43",
+    "jobs_dir": "results\\harbor\\click-invoke-parent-options\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-invoke-parent-options"
+        }
+    ]
+}

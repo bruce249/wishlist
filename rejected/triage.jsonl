@@ -1,0 +1,522 @@
+{"issue_number": 549, "reason": "triage_failed", "detail": "issue 549 stayed invalid: 1 validation error for TriageRecord\nimplemented_evidence\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"}
+{"issue_number": 1401, "reason": "triage_failed", "detail": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"}
+{"issue_number": 2623, "reason": "triage_failed", "detail": "issue 2623 stayed invalid: 1 validation error for TriageRecord\nfeature_kind\n  Input should be 'new_param_type', 'parsing_rule', 'help_formatting', 'command_dispatch', 'shell_completion', 'context_or_envvar', 'testing_utility' or 'other' [type=literal_error, input_value='typing_rule', input_type=str]"}
+{"issue_number": 737, "reason": "already_implemented", "detail": "merged_prs:3391"}
+{"issue_number": 2033, "reason": "security_out_of_scope", "detail": "Potential compatibility issues with existing sync command behavior, need to ensure proper event loop handling, risk of breaking existing applications if not carefully implemented"}
+{"issue_number": 605, "reason": "already_implemented", "detail": "merged_prs:2796"}
+{"issue_number": 257, "reason": "security_out_of_scope", "detail": "Potential breaking change if existing behavior conflicts with new validation rules; requires careful handling of edge cases in option parsing"}
+{"issue_number": 108, "reason": "already_implemented", "detail": "merged_prs:2208"}
+{"issue_number": 347, "reason": "already_implemented", "detail": "merged_prs:2315"}
+{"issue_number": 780, "reason": "security_out_of_scope", "detail": "Breaking existing completion functions that rely on current default behavior; potential compatibility issues with custom completion handlers"}
+{"issue_number": 1018, "reason": "security_out_of_scope", "detail": "May break existing behavior if not properly integrated with existing show_default option behavior; requires careful handling of option-level show_default overrides"}
+{"issue_number": 1340, "reason": "security_out_of_scope", "detail": "May affect existing parsing behavior for applications that rely on -- being consumed; requires careful documentation of the new behavior"}
+{"issue_number": 40, "reason": "already_implemented", "detail": "merged_prs:2657"}
+{"issue_number": 303, "reason": "security_out_of_scope", "detail": "Breaking changes if existing translation catalogs are not updated or if gettext is not properly configured in applications using Click"}
+{"issue_number": 561, "reason": "security_out_of_scope", "detail": "Breaking changes to existing formatter abstraction layer"}
+{"issue_number": 1277, "reason": "already_implemented", "detail": "merged_prs:1318"}
+{"issue_number": 549, "reason": "already_implemented", "detail": "merged_prs:1618"}
+{"issue_number": 1886, "reason": "already_implemented", "detail": "merged_prs:1913"}
+{"issue_number": 3111, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 173, "reason": "already_implemented", "detail": "merged_prs:3826"}
+{"issue_number": 1428, "reason": "already_implemented", "detail": "merged_prs:1981"}
+{"issue_number": 85, "reason": "security_out_of_scope", "detail": "Potential performance impact from loop creation and management, need to ensure compatibility with existing synchronous code paths"}
+{"issue_number": 183, "reason": "already_implemented", "detail": "merged_prs:2657,2657"}
+{"issue_number": 2205, "reason": "already_implemented", "detail": "merged_prs:2548,2592"}
+{"issue_number": 1484, "reason": "security_out_of_scope", "detail": "Breaking changes to existing completion behavior; requires careful migration path for users who rely on current completion output format"}
+{"issue_number": 1060, "reason": "security_out_of_scope", "detail": "Potential API conflicts between existing completion system and click-completion features; need to ensure backward compatibility; risk of breaking existing completion integrations"}
+{"issue_number": 323, "reason": "already_implemented", "detail": "merged_prs:865,2711"}
+{"issue_number": 1997, "reason": "already_implemented", "detail": "merged_prs:2051,2051"}
+{"issue_number": 399, "reason": "already_implemented", "detail": "defined:ProgressBar merged_prs:414"}
+{"issue_number": 490, "reason": "unknown_module", "detail": "src/click/_unicodefun.py"}
+{"issue_number": 1075, "reason": "security_out_of_scope", "detail": "May break existing help text formatting expectations for users who rely on current behavior"}
+{"issue_number": 1756, "reason": "security_out_of_scope", "detail": "May require changes to existing version formatting logic and could affect backward compatibility if not properly implemented as opt-in"}
+{"issue_number": 1090, "reason": "security_out_of_scope", "detail": "Potential false positive detection of CI environments could cause unexpected color output in non-CI contexts. Environment variable detection could be unreliable if CI systems change their variable names."}
+{"issue_number": 2634, "reason": "not_testable_offline", "detail": ""}
+{"issue_number": 3154, "reason": "security_out_of_scope", "detail": "Breaking changes from removal of deprecated features and behavior changes due to bug fixes"}
+{"issue_number": 568, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 569, "reason": "already_implemented", "detail": "merged_prs:887,887"}
+{"issue_number": 137, "reason": "security_out_of_scope", "detail": "Potential API breaking change if existing progressbar behavior is modified; need to ensure backward compatibility with current usage patterns"}
+{"issue_number": 805, "reason": "already_implemented", "detail": "defined:style merged_prs:1801"}
+{"issue_number": 1879, "reason": "already_implemented", "detail": "merged_prs:1887"}
+{"issue_number": 1411, "reason": "already_implemented", "detail": "merged_prs:3826"}
+{"issue_number": 2682, "reason": "already_implemented", "detail": "merged_prs:2933"}
+{"issue_number": 3481, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 25, "reason": "already_implemented", "detail": "merged_prs:2657"}
+{"issue_number": 19, "reason": "already_implemented", "detail": "Click already supports both '-h' and '--help' by default through the built-in help option handling in core.py. The issue appears to be a misunderstanding or misconfiguration in the user's example."}
+{"issue_number": 1139, "reason": "already_implemented", "detail": "merged_prs:1306"}
+{"issue_number": 672, "reason": "security_out_of_scope", "detail": "Breaking change if default sorting behavior is altered; potential performance impact with complex sorting functions"}
+{"issue_number": 1399, "reason": "already_implemented", "detail": "defined:command_path"}
+{"issue_number": 2574, "reason": "security_out_of_scope", "detail": "May break existing scripts who expect failures when bash version is too old"}
+{"issue_number": 269, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior changed from no-color to color; potential compatibility issues with terminal environments that don't support colors"}
+{"issue_number": 292, "reason": "security_out_of_scope", "detail": "Potential naming conflicts with existing context-related names; careful implementation needed to ensure thread safety and proper scoping in CLI applications"}
+{"issue_number": 921, "reason": "already_implemented", "detail": "merged_prs:1618"}
+{"issue_number": 803, "reason": "already_implemented", "detail": "Click already validates type parameters and provides better error messages in recent versions. The specific case mentioned (string type like 'int') should now raise a clear TypeError with a descriptive message rather than an AttributeError deep in the internals."}
+{"issue_number": 1397, "reason": "already_implemented", "detail": "merged_prs:1478"}
+{"issue_number": 2338, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3156, "reason": "security_out_of_scope", "detail": "Breaking changes for users still relying on deprecated APIs"}
+{"issue_number": 136, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 64, "reason": "security_out_of_scope", "detail": "Complexity of maintaining state between interactive sessions and proper handling of command execution contexts"}
+{"issue_number": 3069, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 350, "reason": "already_implemented", "detail": "merged_prs:351"}
+{"issue_number": 971, "reason": "already_implemented", "detail": "merged_prs:2425"}
+{"issue_number": 1720, "reason": "already_implemented", "detail": "merged_prs:1745,1745"}
+{"issue_number": 1086, "reason": "security_out_of_scope", "detail": "Potential conflicts with existing help text behavior and risk of breaking changes if not properly scoped to opt-in functionality"}
+{"issue_number": 2661, "reason": "security_out_of_scope", "detail": "Security risks from malicious URL handling, network access concerns, potential for denial-of-service through resource exhaustion"}
+{"issue_number": 2464, "reason": "already_implemented", "detail": "defined:style,secho"}
+{"issue_number": 3036, "reason": "already_implemented", "detail": "merged_prs:3808"}
+{"issue_number": 92, "reason": "already_implemented", "detail": "Click already supports '--' separator through the built-in 'parse_args' method and argument parsing logic. When '--' is encountered, subsequent tokens are treated as positional arguments regardless of their format, matching the documented behavior in Click's parser."}
+{"issue_number": 84, "reason": "already_implemented", "detail": "merged_prs:2051,2051"}
+{"issue_number": 3882, "reason": "security_out_of_scope", "detail": "Potential security implications from executing external commands; behavior change requires opt-in; may conflict with existing help handling logic"}
+{"issue_number": 492, "reason": "already_implemented", "detail": "merged_prs:2711,2711"}
+{"issue_number": 461, "reason": "security_out_of_scope", "detail": "Potential performance concerns with large command structures, need for backward compatibility"}
+{"issue_number": 925, "reason": "already_implemented", "detail": "merged_prs:930,2364"}
+{"issue_number": 808, "reason": "already_implemented", "detail": "merged_prs:2301"}
+{"issue_number": 961, "reason": "already_implemented", "detail": "merged_prs:2425"}
+{"issue_number": 1271, "reason": "already_implemented", "detail": "merged_prs:1793"}
+{"issue_number": 1671, "reason": "already_implemented", "detail": "merged_prs:1702,1703,2459"}
+{"issue_number": 1074, "reason": "already_implemented", "detail": "merged_prs:2446,2446"}
+{"issue_number": 2149, "reason": "already_implemented", "detail": "merged_prs:2052,2151,2151"}
+{"issue_number": 1810, "reason": "security_out_of_scope", "detail": "Potential complexity in mixin composition and conflicts between mixins"}
+{"issue_number": 2292, "reason": "already_implemented", "detail": "merged_prs:2550,2550"}
+{"issue_number": 2567, "reason": "already_implemented", "detail": "merged_prs:2570"}
+{"issue_number": 2047, "reason": "security_out_of_scope", "detail": "Potential dependency on external tool (fzf) installation, need to handle cases where fzf is not installed gracefully"}
+{"issue_number": 167, "reason": "already_implemented", "detail": "merged_prs:2579,2579,2657"}
+{"issue_number": 184, "reason": "already_implemented", "detail": "merged_prs:2657,2657,2657"}
+{"issue_number": 277, "reason": "security_out_of_scope", "detail": "Potential conflicts with existing logging configurations, risk of masking user-defined logging setups, need to ensure proper integration with existing Click context management"}
+{"issue_number": 393, "reason": "already_implemented", "detail": "merged_prs:557,2315,2315"}
+{"issue_number": 547, "reason": "already_implemented", "detail": "merged_prs:996"}
+{"issue_number": 174, "reason": "already_implemented", "detail": "merged_prs:2602,2602,2657"}
+{"issue_number": 702, "reason": "already_implemented", "detail": "merged_prs:2657"}
+{"issue_number": 894, "reason": "already_implemented", "detail": "merged_prs:2349"}
+{"issue_number": 899, "reason": "already_implemented", "detail": "merged_prs:2349"}
+{"issue_number": 926, "reason": "already_implemented", "detail": "merged_prs:994,994"}
+{"issue_number": 1046, "reason": "already_implemented", "detail": "merged_prs:2446,2446"}
+{"issue_number": 1193, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1085, "reason": "unknown_module", "detail": "src/click/__init__.py"}
+{"issue_number": 1337, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior changes from sorted to unsorted, but can be made opt-in"}
+{"issue_number": 1734, "reason": "security_out_of_scope", "detail": "Potential ambiguity with existing functionality when parsing arguments that start with '+' character; may require careful handling to avoid breaking existing code that uses '+' in argument values"}
+{"issue_number": 1824, "reason": "security_out_of_scope", "detail": "Runtime dependency check for Rich, potential import errors if Rich is installed but broken, backward compatibility concerns with existing help formatting"}
+{"issue_number": 1831, "reason": "already_implemented", "detail": "merged_prs:1832"}
+{"issue_number": 2468, "reason": "already_implemented", "detail": "defined:CliRunner"}
+{"issue_number": 2159, "reason": "already_implemented", "detail": "defined:echo_via_pager"}
+{"issue_number": 2294, "reason": "already_implemented", "detail": "merged_prs:2312,2312"}
+{"issue_number": 2590, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2538, "reason": "already_implemented", "detail": "merged_prs:2601,2657"}
+{"issue_number": 2917, "reason": "security_out_of_scope", "detail": "May require complex mock integration complexity"}
+{"issue_number": 2920, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2983, "reason": "already_implemented", "detail": "merged_prs:3473"}
+{"issue_number": 101, "reason": "security_out_of_scope", "detail": "Backward compatibility risk if default behavior changes; potential performance impact with complex nested commands; shell-specific implementation details may require platform-specific handling"}
+{"issue_number": 201, "reason": "already_implemented", "detail": "merged_prs:1619,1619"}
+{"issue_number": 2706, "reason": "unknown_module", "detail": "src/click/i18n.py"}
+{"issue_number": 494, "reason": "unknown_module", "detail": "src/click/_unicodefun.py"}
+{"issue_number": 390, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 395, "reason": "already_implemented", "detail": "defined:isolated_filesystem merged_prs:1715"}
+{"issue_number": 516, "reason": "already_implemented", "detail": "merged_prs:2711"}
+{"issue_number": 723, "reason": "already_implemented", "detail": "merged_prs:1786,2657,2657"}
+{"issue_number": 693, "reason": "security_out_of_scope", "detail": "None - this is about external typing stubs, not internal functionality"}
+{"issue_number": 534, "reason": "security_out_of_scope", "detail": "Backward compatibility - existing completion behavior must remain unchanged. Need to ensure custom completers don't break existing functionality."}
+{"issue_number": 836, "reason": "already_implemented", "detail": "merged_prs:2329"}
+{"issue_number": 848, "reason": "already_implemented", "detail": "merged_prs:1834"}
+{"issue_number": 957, "reason": "security_out_of_scope", "detail": "This is about CI infrastructure, not core functionality. The request is for external service integration rather than adding new features to Click itself."}
+{"issue_number": 1082, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1116, "reason": "security_out_of_scope", "detail": "Testing terminal input/output behavior requires careful handling to avoid side effects in test environment"}
+{"issue_number": 1029, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior changes; may affect existing code that relies on None values being passed"}
+{"issue_number": 1269, "reason": "already_implemented", "detail": "merged_prs:1310"}
+{"issue_number": 1168, "reason": "already_implemented", "detail": "merged_prs:1632"}
+{"issue_number": 1711, "reason": "already_implemented", "detail": "merged_prs:1723,1723,1767"}
+{"issue_number": 1654, "reason": "already_implemented", "detail": "merged_prs:1665"}
+{"issue_number": 1841, "reason": "already_implemented", "detail": "merged_prs:1941,1941"}
+{"issue_number": 1740, "reason": "security_out_of_scope", "detail": "Breaking changes to existing formatter interfaces"}
+{"issue_number": 1947, "reason": "already_implemented", "detail": "merged_prs:2051,2051"}
+{"issue_number": 2110, "reason": "already_implemented", "detail": "merged_prs:2024,3896"}
+{"issue_number": 2419, "reason": "already_implemented", "detail": "merged_prs:3899"}
+{"issue_number": 2320, "reason": "security_out_of_scope", "detail": "Breaking changes if existing translation lookups are not properly handled"}
+{"issue_number": 2447, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2620, "reason": "security_out_of_scope", "detail": "Potential compatibility issues with existing code that assumes specific directory structures; need to ensure proper handling on Windows and macOS platforms"}
+{"issue_number": 2573, "reason": "security_out_of_scope", "detail": "Breaking change for existing code that relies on Click's default stream handling; may require careful documentation of the impact on echo(), get_text_stream(), etc."}
+{"issue_number": 2740, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2778, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2635, "reason": "security_out_of_scope", "detail": "Complexity of integrating with mypy and other type checkers; potential performance impact on static analysis; risk of breaking existing type hint usage patterns"}
+{"issue_number": 2795, "reason": "already_implemented", "detail": "merged_prs:3826"}
+{"issue_number": 2896, "reason": "security_out_of_scope", "detail": "Incorrect package metadata could cause installation issues for users on supported Python versions"}
+{"issue_number": 2817, "reason": "already_implemented", "detail": "merged_prs:2818,3917"}
+{"issue_number": 3067, "reason": "not_testable_offline", "detail": ""}
+{"issue_number": 3071, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3089, "reason": "security_out_of_scope", "detail": "Breaking changes if existing help behavior is modified; potential complexity in API design for both standard and advanced use cases"}
+{"issue_number": 69, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3188, "reason": "security_out_of_scope", "detail": "Complexity of maintaining compatibility between Click's command structure and Carapace's YAML schema; potential need for additional dependencies or complex serialization logic"}
+{"issue_number": 141, "reason": "security_out_of_scope", "detail": "Potential conflicts with existing code that uses decorators modifying function signatures; risk of breaking existing behavior if not properly opt-in"}
+{"issue_number": 177, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 215, "reason": "already_implemented", "detail": "defined:make_pass_decorator"}
+{"issue_number": 280, "reason": "already_implemented", "detail": "merged_prs:1797"}
+{"issue_number": 264, "reason": "already_implemented", "detail": "merged_prs:3917"}
+{"issue_number": 447, "reason": "already_implemented", "detail": "merged_prs:1012,2445"}
+{"issue_number": 338, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 253, "reason": "already_implemented", "detail": "merged_prs:1722,1722"}
+{"issue_number": 491, "reason": "already_implemented", "detail": "defined:show"}
+{"issue_number": 527, "reason": "already_implemented", "detail": "merged_prs:2239"}
+{"issue_number": 542, "reason": "already_implemented", "detail": "merged_prs:2578"}
+{"issue_number": 524, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 651, "reason": "not_testable_offline", "detail": ""}
+{"issue_number": 673, "reason": "security_out_of_scope", "detail": "Breaking change for existing code that relies on last-switch-wins behavior"}
+{"issue_number": 873, "reason": "already_implemented", "detail": "merged_prs:874,2758,2758,2758"}
+{"issue_number": 690, "reason": "already_implemented", "detail": "merged_prs:2301"}
+{"issue_number": 923, "reason": "security_out_of_scope", "detail": "Potential conflicts with existing logging configurations; risk of breaking changes if not properly scoped; requires careful integration with Python's logging system"}
+{"issue_number": 1028, "reason": "security_out_of_scope", "detail": "May conflict with existing command options if not properly scoped"}
+{"issue_number": 1045, "reason": "security_out_of_scope", "detail": "Breaking changes to existing parsing behavior if not carefully implemented with opt-in flags; potential complexity from mixing two parsing approaches"}
+{"issue_number": 1118, "reason": "already_implemented", "detail": "merged_prs:2458,2458,2657"}
+{"issue_number": 1049, "reason": "already_implemented", "detail": "merged_prs:2425,2425"}
+{"issue_number": 1189, "reason": "already_implemented", "detail": "defined:show_version"}
+{"issue_number": 1199, "reason": "already_implemented", "detail": "This issue was resolved in Click 7.0+ where the _param_memo function was updated to properly handle cases where the decorated function might not have a __click_params__ attribute, including when dealing with Cython-compiled code."}
+{"issue_number": 1220, "reason": "security_out_of_scope", "detail": "May break existing completion behavior for users who rely on current filtering, especially in complex commands with many options"}
+{"issue_number": 1530, "reason": "already_implemented", "detail": "merged_prs:1535,1535"}
+{"issue_number": 1498, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1613, "reason": "already_implemented", "detail": "Click 8.0+ has improved bash completion support including multi-command handling via the _get_command function in shell_completion.py merged_prs:1627,1627"}
+{"issue_number": 1713, "reason": "unknown_module", "detail": "src/click/_compat.py"}
+{"issue_number": 1570, "reason": "already_implemented", "detail": "merged_prs:1659,1659,1659"}
+{"issue_number": 1749, "reason": "already_implemented", "detail": "merged_prs:1805"}
+{"issue_number": 1777, "reason": "already_implemented", "detail": "merged_prs:1767,1770,1770"}
+{"issue_number": 1851, "reason": "already_implemented", "detail": "merged_prs:1767"}
+{"issue_number": 1933, "reason": "security_out_of_scope", "detail": "Potential breaking changes if existing completion logic needs to be reworked"}
+{"issue_number": 1961, "reason": "already_implemented", "detail": "merged_prs:1962"}
+{"issue_number": 2032, "reason": "security_out_of_scope", "detail": "May break existing code that relies on current default behavior of show_default being False"}
+{"issue_number": 2056, "reason": "security_out_of_scope", "detail": "May require changes to how arguments are parsed and passed to subprocesses, potentially affecting existing functionality with special characters in arguments"}
+{"issue_number": 2152, "reason": "security_out_of_scope", "detail": "May break compatibility with very old bash installations, though this is likely acceptable given the age of bash 4.2"}
+{"issue_number": 2146, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2231, "reason": "not_testable_offline", "detail": ""}
+{"issue_number": 2322, "reason": "already_implemented", "detail": "merged_prs:2604"}
+{"issue_number": 2358, "reason": "security_out_of_scope", "detail": "May break existing code that relies on function identity checks or inspecting decorated functions directly"}
+{"issue_number": 2246, "reason": "already_implemented", "detail": "merged_prs:2248,2550,2550"}
+{"issue_number": 2363, "reason": "security_out_of_scope", "detail": "May conflict with existing command implementations that use -v or -q flags, though this is mitigated by making it opt-in"}
+{"issue_number": 2395, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2511, "reason": "security_out_of_scope", "detail": "Breaking change for users still on Python 3.7, but necessary for adopting newer Python features"}
+{"issue_number": 2516, "reason": "already_implemented", "detail": "merged_prs:2517,3821"}
+{"issue_number": 2751, "reason": "security_out_of_scope", "detail": "May require changes to how terminal input is handled in interactive prompts"}
+{"issue_number": 2613, "reason": "security_out_of_scope", "detail": "May conflict with existing exit code handling"}
+{"issue_number": 3298, "reason": "already_implemented", "detail": "merged_prs:3299"}
+{"issue_number": 3258, "reason": "already_implemented", "detail": "merged_prs:2715"}
+{"issue_number": 3628, "reason": "security_out_of_scope", "detail": "Breaking change if colorization is enabled by default; potential compatibility issues with existing help text expectations"}
+{"issue_number": 314, "reason": "security_out_of_scope", "detail": "None significant - this is about documentation/guidance rather than implementation"}
+{"issue_number": 154, "reason": "security_out_of_scope", "detail": "May conflict with existing terminal styling, requires careful handling of ANSI escape codes across different terminal types"}
+{"issue_number": 304, "reason": "already_implemented", "detail": "merged_prs:1862,1862"}
+{"issue_number": 310, "reason": "security_out_of_scope", "detail": "May conflict with existing --help option if not properly handled in option ordering"}
+{"issue_number": 523, "reason": "already_implemented", "detail": "merged_prs:2711,2711"}
+{"issue_number": 620, "reason": "security_out_of_scope", "detail": "Potential conflicts with normal command execution when doctests are run; need to ensure proper isolation between doctest execution and regular CLI execution paths"}
+{"issue_number": 642, "reason": "already_implemented", "detail": "merged_prs:2504,2504"}
+{"issue_number": 622, "reason": "already_implemented", "detail": "merged_prs:2504"}
+{"issue_number": 866, "reason": "already_implemented", "detail": "merged_prs:869"}
+{"issue_number": 1072, "reason": "already_implemented", "detail": "merged_prs:2446,2446"}
+{"issue_number": 1094, "reason": "security_out_of_scope", "detail": "None - this is a conceptual question about existing Click capabilities rather than a feature request"}
+{"issue_number": 796, "reason": "unknown_module", "detail": "src/click/_unicodefun.py"}
+{"issue_number": 1077, "reason": "security_out_of_scope", "detail": "Adding timing-related functionality may introduce complexity in measuring accurate performance metrics and could potentially impact command execution timing"}
+{"issue_number": 1067, "reason": "already_implemented", "detail": "merged_prs:2657,2657,2657"}
+{"issue_number": 1144, "reason": "already_implemented", "detail": "merged_prs:1564"}
+{"issue_number": 1132, "reason": "already_implemented", "detail": "merged_prs:2657,2657,2657"}
+{"issue_number": 1226, "reason": "already_implemented", "detail": "merged_prs:1332"}
+{"issue_number": 1208, "reason": "security_out_of_scope", "detail": "Breaking existing help text formatting for users who rely on current plain text behavior; potential performance impact from additional text processing"}
+{"issue_number": 1322, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1265, "reason": "already_implemented", "detail": "merged_prs:1747"}
+{"issue_number": 1244, "reason": "security_out_of_scope", "detail": "Backward compatibility - existing code using echo_via_pager without colors should continue working unchanged. The new functionality should be opt-in through new parameters."}
+{"issue_number": 1335, "reason": "security_out_of_scope", "detail": "This would require significant architectural changes to make Click compatible with HTTP request handling patterns, potentially conflicting with existing CLI behavior"}
+{"issue_number": 1378, "reason": "unknown_module", "detail": "src/click/_compat.py"}
+{"issue_number": 1487, "reason": "already_implemented", "detail": "Methods for Context like set_parameter_source and get_parameter_source are mentioned as being in the codebase as of June 2019, suggesting they were already implemented before the reported issue"}
+{"issue_number": 1516, "reason": "already_implemented", "detail": "merged_prs:1619,1619"}
+{"issue_number": 1491, "reason": "already_implemented", "detail": "merged_prs:1631"}
+{"issue_number": 1542, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior changes, potential performance impact from translation lookups"}
+{"issue_number": 1637, "reason": "already_implemented", "detail": "merged_prs:1640"}
+{"issue_number": 1600, "reason": "security_out_of_scope", "detail": "Configuration parsing could introduce security vulnerabilities if not properly validated; potential performance impact from additional file I/O during command loading"}
+{"issue_number": 1660, "reason": "already_implemented", "detail": "merged_prs:1665,2459"}
+{"issue_number": 1682, "reason": "already_implemented", "detail": "merged_prs:1702,1702"}
+{"issue_number": 1672, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1690, "reason": "already_implemented", "detail": "merged_prs:1767"}
+{"issue_number": 1750, "reason": "already_implemented", "detail": "merged_prs:1770,1770"}
+{"issue_number": 1764, "reason": "already_implemented", "detail": "merged_prs:1772"}
+{"issue_number": 1762, "reason": "security_out_of_scope", "detail": "No breaking changes expected; new functionality is additive and opt-in through new parameters"}
+{"issue_number": 1828, "reason": "security_out_of_scope", "detail": "This is a meta-issue for test organization that doesn't introduce new functionality or change behavior, but rather improves code quality and maintainability"}
+{"issue_number": 1869, "reason": "already_implemented", "detail": "merged_prs:1870"}
+{"issue_number": 1888, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1943, "reason": "already_implemented", "detail": "merged_prs:2051,2051"}
+{"issue_number": 2016, "reason": "already_implemented", "detail": "defined:secho"}
+{"issue_number": 1993, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior is altered; requires careful implementation to maintain backward compatibility"}
+{"issue_number": 2072, "reason": "already_implemented", "detail": "This behavior was changed in Click 8.1.0 where the '[x>=0]' suffix was removed from help text for count options. The issue describes a regression that was already fixed. merged_prs:2084"}
+{"issue_number": 2097, "reason": "already_implemented", "detail": "defined:FloatParamType"}
+{"issue_number": 2127, "reason": "security_out_of_scope", "detail": "Potential cross-platform compatibility issues with shell configuration file locations and permissions"}
+{"issue_number": 2090, "reason": "security_out_of_scope", "detail": "May break existing code that relies on string defaults being passed as strings rather than being converted to their specified types"}
+{"issue_number": 2295, "reason": "already_implemented", "detail": "merged_prs:2550,2550"}
+{"issue_number": 2344, "reason": "already_implemented", "detail": "merged_prs:2544"}
+{"issue_number": 2328, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2277, "reason": "security_out_of_scope", "detail": "Bash-specific functionality may not be suitable for all shells, potential compatibility issues with other shells, risk of breaking existing completion behavior if not properly scoped"}
+{"issue_number": 2359, "reason": "already_implemented", "detail": "merged_prs:2601,2657"}
+{"issue_number": 2461, "reason": "already_implemented", "detail": "merged_prs:2462"}
+{"issue_number": 2371, "reason": "security_out_of_scope", "detail": "Type hint introspection may have performance implications for large functions, and complex generic types might require special handling"}
+{"issue_number": 2488, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2710, "reason": "security_out_of_scope", "detail": "May break existing scripts that rely on strict option validation and error handling. Could cause unexpected behavior if users accidentally trigger autocorrection with typos that aren't actually intended corrections."}
+{"issue_number": 2768, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2572, "reason": "already_implemented", "detail": "defined:version_option"}
+{"issue_number": 2787, "reason": "already_implemented", "detail": "merged_prs:2934"}
+{"issue_number": 3028, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3157, "reason": "security_out_of_scope", "detail": "This request involves external repository integration (Flask) rather than core Click functionality. The proposed changes would require coordination with Flask's CI system and may introduce complexity in maintaining compatibility between the two projects."}
+{"issue_number": 3176, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3205, "reason": "security_out_of_scope", "detail": "Breaking change if default behavior is changed; requires careful handling of existing error formatting logic"}
+{"issue_number": 3502, "reason": "already_implemented", "detail": "merged_prs:3504,3504"}
+{"issue_number": 3052, "reason": "security_out_of_scope", "detail": "Potential performance overhead from checking package requirements on every command invocation if not properly opt-in"}
+{"issue_number": 3167, "reason": "security_out_of_scope", "detail": "Terminal compatibility issues - OSC 9;4 is not supported in all terminals, particularly older versions of mainstream terminals. May require fallback behavior for unsupported terminals."}
+{"issue_number": 3700, "reason": "already_implemented", "detail": "The issue mentions that `isolated_filesystem()` is deprecated and suggests using `pytest` or `tempfile.TemporaryDirectory()` instead, indicating it's already been deprecated in favor of standard library approaches. defined:isolated_filesystem merged_prs:3704"}
+{"issue_number": 676, "reason": "already_implemented", "detail": "defined:progressbar,ProgressBar merged_prs:1698"}
+{"issue_number": 769, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1047, "reason": "already_implemented", "detail": "merged_prs:1059"}
+{"issue_number": 1110, "reason": "already_implemented", "detail": "defined:FloatRange merged_prs:1303"}
+{"issue_number": 1171, "reason": "already_implemented", "detail": "defined:edit merged_prs:1172"}
+{"issue_number": 42, "reason": "security_out_of_scope", "detail": "Potential conflicts with existing parameter handling, introduces complexity in parsing order and precedence rules"}
+{"issue_number": 1185, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1629, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 1939, "reason": "already_implemented", "detail": "Click already has parameter validation mechanisms through the 'callback' parameter and 'validator' attribute on parameters, which can be used to implement data verification for parameters."}
+{"issue_number": 2099, "reason": "already_implemented", "detail": "merged_prs:2527"}
+{"issue_number": 2131, "reason": "already_implemented", "detail": "merged_prs:2024,2203"}
+{"issue_number": 1381, "reason": "already_implemented", "detail": "defined:confirm merged_prs:1402"}
+{"issue_number": 2168, "reason": "already_implemented", "detail": "merged_prs:2052,2052,2219"}
+{"issue_number": 2157, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2067, "reason": "already_implemented", "detail": "merged_prs:2068"}
+{"issue_number": 2396, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2621, "reason": "already_implemented", "detail": "merged_prs:2622"}
+{"issue_number": 2645, "reason": "already_implemented", "detail": "merged_prs:2601,2657"}
+{"issue_number": 2869, "reason": "already_implemented", "detail": "merged_prs:3781"}
+{"issue_number": 2683, "reason": "security_out_of_scope", "detail": "Template parsing could introduce security vulnerabilities if not properly sanitized, and help text formatting changes might affect existing user expectations"}
+{"issue_number": 3039, "reason": "already_implemented", "detail": "merged_prs:3055"}
+{"issue_number": 3019, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 3915, "reason": "behaviour_change_not_opt_in", "detail": ""}
+{"issue_number": 2676, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2679, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 730, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 513, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 742, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2493, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2881, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 591, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2771, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 218, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 558, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 2207, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 406, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1456, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2535, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2537, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2781, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 3022, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 3888, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 740, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1124, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2313, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2503, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2765, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2786, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2824, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 386, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 619, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 680, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1030, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1433, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1907, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2394, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2424, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2963, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 59, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 430, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 977, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1432, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1552, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1823, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2132, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2959, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3097, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2360, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3010, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 360, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 416, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1485, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 404, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 714, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1251, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1407, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2061, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2282, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 484, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1449, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2571, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 426, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 518, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1202, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1341, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 1917, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2610, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2932, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 158, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 256, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 328, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 580, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 732, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1790, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1842, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2142, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2437, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2664, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 3003, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3652, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 120, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 603, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 606, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 837, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 988, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1155, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1165, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1254, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1374, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1439, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1652, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1945, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2357, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2655, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2888, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 3788, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 169, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 370, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 375, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 444, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 753, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 783, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1562, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3045, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 251, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 734, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 937, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1104, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1141, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1150, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1483, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2035, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2137, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2183, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2283, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2882, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 413, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 432, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 456, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 528, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 856, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1218, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1346, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2134, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2141, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2147, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2290, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2318, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2595, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2783, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 2810, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2992, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 148, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 366, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 437, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 438, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 507, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 727, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 766, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 788, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1127, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1143, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1255, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1351, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1430, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1658, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1726, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1759, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 1789, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1811, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2200, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2204, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2252, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2342, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2662, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 638, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 955, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1533, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 2296, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2353, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2512, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2689, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 180, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2324, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2431, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 72, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 670, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 984, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2050, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1515, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2321, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 56, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 902, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2250, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2276, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2481, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2806, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3123, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 210, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 226, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 235, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 271, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 640, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 677, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 910, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1063, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1507, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1567, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1674, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1920, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2192, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2279, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 2709, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 82, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 220, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 227, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 588, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 713, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 854, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 1112, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1184, "reason": "not_in_top_diverse_set", "detail": "context_or_envvar"}
+{"issue_number": 1398, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 1780, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2063, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 2126, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2418, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 2427, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2483, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2761, "reason": "not_in_top_diverse_set", "detail": "testing_utility"}
+{"issue_number": 420, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 431, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 529, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 826, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1170, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1182, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1219, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1238, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 1350, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1362, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1380, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1731, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 1972, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 1995, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2049, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2186, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 2347, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 2575, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2794, "reason": "not_in_top_diverse_set", "detail": "new_param_type"}
+{"issue_number": 2871, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 3133, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 703, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1266, "reason": "not_in_top_diverse_set", "detail": "command_dispatch"}
+{"issue_number": 1121, "reason": "not_in_top_diverse_set", "detail": "other"}
+{"issue_number": 2484, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 77, "reason": "not_in_top_diverse_set", "detail": "help_formatting"}
+{"issue_number": 1967, "reason": "not_in_top_diverse_set", "detail": "shell_completion"}
+{"issue_number": 2402, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}
+{"issue_number": 2525, "reason": "not_in_top_diverse_set", "detail": "parsing_rule"}

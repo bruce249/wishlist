@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__14-44-10",
+    "jobs_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\click-provide-public-api-for\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\tasks\\click-provide-public-api-for"
+        }
+    ]
+}

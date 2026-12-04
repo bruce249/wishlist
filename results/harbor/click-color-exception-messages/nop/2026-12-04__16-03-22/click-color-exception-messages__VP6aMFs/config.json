@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-color-exception-messages"
+    },
+    "trial_name": "click-color-exception-messages__VP6aMFs",
+    "trials_dir": "results\\harbor\\click-color-exception-messages\\nop\\2026-12-04__16-03-22",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "23a0e0aa-1475-49f3-b3ff-b612cf1745cf"
+}

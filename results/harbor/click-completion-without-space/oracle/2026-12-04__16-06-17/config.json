@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results\\harbor\\click-completion-without-space\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-completion-without-space"
+        }
+    ]
+}

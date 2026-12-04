@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "results\\harbor\\click-color-exception-messages\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-color-exception-messages"
+        }
+    ]
+}

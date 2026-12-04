@@ -1,0 +1,231 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8209a11 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1443,7 +1443,9 @@ class Command:
+                     continue
+ 
+                 results.extend(
+-                    CompletionItem(name, help=param.help)
++                    CompletionItem(
++                        name, help=param.help, add_space=param.complete_add_space
++                    )
+                     for name in [*param.opts, *param.secondary_opts]
+                     if name.startswith(incomplete)
+                 )
+@@ -2881,7 +2883,8 @@ class Parameter(ABC):
+             if results and isinstance(results[0], str):
+                 from click.shell_completion import CompletionItem
+ 
+-                results = [CompletionItem(c) for c in results]
++                add_space = getattr(self, "complete_add_space", True)
++                results = [CompletionItem(c, add_space=add_space) for c in results]
+ 
+             return t.cast("list[CompletionItem]", results)
+ 
+@@ -2932,6 +2935,9 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param complete_add_space: when false, completions for this option's
++        names and for string values from its ``shell_complete`` function
++        ask the shell not to append a space. Defaults to true.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2999,8 +3005,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        complete_add_space: bool = True,
+         **attrs: t.Any,
+     ) -> None:
++        if not isinstance(complete_add_space, bool):
++            raise TypeError("complete_add_space must be a boolean")
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3053,6 +3063,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.complete_add_space = complete_add_space
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..12ae8a4 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -78,29 +78,45 @@ class CompletionItem(t.Generic[_ValueT_co]):
+     :param type: Tells the shell script to provide special completion
+         support for the type. Click uses ``"dir"`` and ``"file"``.
+     :param help: String shown next to the value if supported.
++    :param add_space: When false, shell completion should not append a
++        space after this suggestion. The formatted type is prefixed with
++        ``nospace:``. Defaults to true, which keeps the historical format.
+     :param kwargs: Arbitrary metadata. The built-in implementations
+         don't use this, but custom type completions paired with custom
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "add_space", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        *,
++        add_space: bool = True,
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(add_space, bool):
++            raise TypeError("add_space must be a boolean")
++
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        self.add_space: bool = add_space
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+         return self._info.get(name)
+ 
+ 
++def _completion_type(item: CompletionItem[t.Any]) -> str:
++    """Return the type token shells read, with a nospace prefix when asked."""
++    if item.add_space:
++        return item.type
++    return f"nospace:{item.type}"
++
++
+ # Only Bash >= 4.4 has the nosort option.
+ _SOURCE_BASH = """\
+ %(complete_func)s() {
+@@ -113,6 +129,11 @@ _SOURCE_BASH = """\
+     for completion in $response; do
+         IFS=',' read type value <<< "$completion"
+ 
++        if [[ $type == nospace:* ]]; then
++            compopt -o nospace
++            type=${type#nospace:}
++        fi
++
+         if [[ $type == 'dir' ]]; then
+             COMPREPLY=()
+             compopt -o dirnames
+@@ -145,6 +166,8 @@ _SOURCE_ZSH = """\
+ %(complete_func)s() {
+     local -a completions
+     local -a completions_with_descriptions
++    local -a completions_nospace
++    local -a completions_nospace_described
+     local -a response
+     (( ! $+commands[%(prog_name)s] )) && return 1
+ 
+@@ -152,9 +175,20 @@ _SOURCE_ZSH = """\
+ %(complete_var)s=zsh_complete %(prog_name)s)}")
+ 
+     for type key descr in ${response}; do
++        nospace=0
++        if [[ "$type" == nospace:* ]]; then
++            nospace=1
++            type="${type#nospace:}"
++        fi
+         if [[ "$type" == "plain" ]]; then
+             if [[ "$descr" == "_" ]]; then
+-                completions+=("$key")
++                if (( nospace )); then
++                    completions_nospace+=("$key")
++                else
++                    completions+=("$key")
++                fi
++            elif (( nospace )); then
++                completions_nospace_described+=("$key":"$descr")
+             else
+                 completions_with_descriptions+=("$key":"$descr")
+             fi
+@@ -169,9 +203,17 @@ _SOURCE_ZSH = """\
+         _describe -V unsorted completions_with_descriptions -U
+     fi
+ 
++    if [ -n "$completions_nospace_described" ]; then
++        _describe -S '' -V unsorted completions_nospace_described -U
++    fi
++
+     if [ -n "$completions" ]; then
+         compadd -U -V unsorted -a completions
+     fi
++
++    if [ -n "$completions_nospace" ]; then
++        compadd -S '' -U -V unsorted -a completions_nospace
++    fi
+ }
+ 
+ if [[ $zsh_eval_context[-1] == loadautofunc ]]; then
+@@ -197,6 +239,15 @@ COMP_CWORD=(commandline -t) %(prog_name)s);
+             __fish_complete_path $metadata[2];
+         else if test $metadata[1] = "plain";
+             echo $metadata[2];
++        else if string match -q "nospace:*" -- $metadata[1];
++            set -l kind (string replace -r "^nospace:" "" -- $metadata[1]);
++            if test "$kind" = "plain";
++                echo $metadata[2];
++            else if test "$kind" = "dir";
++                __fish_complete_directories $metadata[2];
++            else if test "$kind" = "file";
++                __fish_complete_path $metadata[2];
++            end;
+         end;
+     end;
+ end;
+@@ -243,6 +294,7 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {
+         $value = $lines[$i + 1]
+         $descr = $lines[$i + 2]
+         if (-not $type) { continue }
++        if ($type.StartsWith('nospace:')) { $type = $type.Substring(8) }
+ 
+         if ($type -eq 'plain') {
+             $tip = if ($descr -and $descr -ne '_') { $descr } else { $value }
+@@ -441,7 +493,7 @@ class BashComplete(ShellComplete):
+         return args, incomplete
+ 
+     def format_completion(self, item: CompletionItem[t.Any]) -> str:
+-        return f"{item.type},{item.value}"
++        return f"{_completion_type(item)},{item.value}"
+ 
+ 
+ class ZshComplete(ShellComplete):
+@@ -473,7 +525,7 @@ class ZshComplete(ShellComplete):
+         # (The zsh completion script is potentially widely deployed, and thus harder to
+         # fix than this method.)
+         value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+-        return f"{item.type}\n{value}\n{help_}"
++        return f"{_completion_type(item)}\n{value}\n{help_}"
+ 
+ 
+ class FishComplete(ShellComplete):
+@@ -508,9 +560,9 @@ class FishComplete(ShellComplete):
+         # character followed by the argument description.
+         if item.help:
+             help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+-            return f"{item.type},{item.value}\t{help_}"
++            return f"{_completion_type(item)},{item.value}\t{help_}"
+ 
+-        return f"{item.type},{item.value}"
++        return f"{_completion_type(item)},{item.value}"
+ 
+ 
+ class PowerShellComplete(ShellComplete):
+@@ -544,7 +596,7 @@ class PowerShellComplete(ShellComplete):
+             help_ = item.help.replace("\r", " ").replace("\n", " ")
+         else:
+             help_ = "_"
+-        return f"{item.type}\n{item.value}\n{help_}"
++        return f"{_completion_type(item)}\n{item.value}\n{help_}"
+ 
+ 
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {

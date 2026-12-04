@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\hello-separate-artifacts\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\scratch\\hello-separate"
+        }
+    ]
+}

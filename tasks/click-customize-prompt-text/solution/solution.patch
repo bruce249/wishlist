@@ -1,0 +1,123 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2cfcedf 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2964,6 +2964,7 @@ class Option(Parameter):
+ 
+     prompt: str | None
+     confirmation_prompt: bool | str
++    prompt_builder: t.Callable[..., str] | None
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
+@@ -2999,6 +3000,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        prompt_builder: t.Callable[..., str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3024,6 +3026,7 @@ class Option(Parameter):
+ 
+         self.prompt = prompt_text
+         self.confirmation_prompt = confirmation_prompt
++        self.prompt_builder = prompt_builder
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
+@@ -3531,7 +3534,7 @@ class Option(Parameter):
+             # get [Y/n] or [y/N] depending on the truthy value of the default.
+             else:
+                 default = bool(default)
+-            return confirm(self.prompt, default)
++            return confirm(self.prompt, default, prompt_builder=self.prompt_builder)
+ 
+         # If show_default is given, provide this to `prompt` as well,
+         # otherwise we use `prompt`'s default behavior
+@@ -3549,6 +3552,7 @@ class Option(Parameter):
+             show_choices=self.show_choices,
+             confirmation_prompt=self.confirmation_prompt,
+             value_proc=lambda x: self.process_value(ctx, x),
++            prompt_builder=self.prompt_builder,
+             **prompt_kwargs,
+         )
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..0155efc 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -125,6 +125,24 @@ def _build_prompt(
+     return f"{prompt}{default_preview}{suffix}"
+ 
+ 
++def _render_prompt(
++    builder: t.Callable[..., str] | None,
++    text: str,
++    suffix: str,
++    show_default: bool | str = False,
++    default: object | None = None,
++    show_choices: bool = True,
++    type: object | None = None,
++) -> str:
++    """Use ``builder`` when the caller supplied one, otherwise the default prompt."""
++    if builder is None:
++        return _build_prompt(text, suffix, show_default, default, show_choices, type)
++    rendered = builder(text, suffix, show_default, default, show_choices, type)
++    if not isinstance(rendered, str):
++        raise TypeError("prompt_builder must return a string")
++    return rendered
++
++
+ def _format_default(default: V) -> V | str:
+     if isinstance(default, (io.IOBase, _LazyFile)):
+         name = getattr(default, "name", None)
+@@ -176,6 +194,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    *,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -247,15 +267,17 @@ def prompt(
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+-    prompt = _build_prompt(
+-        text, prompt_suffix, show_default, default, show_choices, type
++    prompt = _render_prompt(
++        prompt_builder, text, prompt_suffix, show_default, default, show_choices, type
+     )
+ 
+     if confirmation_prompt:
+         if confirmation_prompt is True:
+             confirmation_prompt = _("Repeat for confirmation")
+ 
+-        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
++        confirmation_prompt = _render_prompt(
++            prompt_builder, confirmation_prompt, prompt_suffix
++        )
+ 
+     while True:
+         while True:
+@@ -293,6 +315,8 @@ def confirm(
+     prompt_suffix: str = ": ",
+     show_default: bool = True,
+     err: bool = False,
++    *,
++    prompt_builder: t.Callable[..., str] | None = None,
+ ) -> bool:
+     """Prompts for confirmation (yes/no question).
+ 
+@@ -318,7 +342,8 @@ def confirm(
+     .. versionadded:: 4.0
+         Added the ``err`` parameter.
+     """
+-    prompt = _build_prompt(
++    prompt = _render_prompt(
++        prompt_builder,
+         text,
+         prompt_suffix,
+         show_default,

@@ -1,0 +1,58 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+E   AssertionError: assert '' == 'X\n'
+      
+      - X
+----------------------------- Captured stdout call -----------------------------
+X
+/app/tests/test_context_streams.py:33: AssertionError: assert '' == 'X\n'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+E   AssertionError: assert '' == 'bad\n'
+      
+      - bad
+----------------------------- Captured stderr call -----------------------------
+bad
+/app/tests/test_context_streams.py:53: AssertionError: assert '' == 'bad\n'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+E   AttributeError: 'Context' object has no attribute 'stdout'
+/app/tests/test_context_streams.py:81: AttributeError: 'Context' object has no attribute 'stdout'
+E   assert "Context.scop...ment 'stdout'" == 'stdout must ...xtIO instance'
+      
+      - stdout must be a TextIO instance
+      + Context.scope() got an unexpected keyword argument 'stdout'
+/app/tests/test_context_streams.py:91: assert "Context.scop...ment 'stdout'" == 'stdout must ...xtIO instance'
+E   Failed: DID NOT RAISE <class 'TypeError'>
+/app/tests/test_context_streams.py:97: Failed: DID NOT RAISE <class 'TypeError'>
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+E   TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+/usr/local/lib/python3.12/contextlib.py:105: TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+=========================== short test summary info ============================
+FAILED tests/test_context_streams.py::test_r1_scope_stdout_captures_echo - Ty...
+FAILED tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current
+FAILED tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo
+FAILED tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current
+FAILED tests/test_context_streams.py::test_r3_secho_uses_context_stdout - Typ...
+FAILED tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent
+FAILED tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty
+FAILED tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout
+FAILED tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr
+FAILED tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout
+FAILED tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr
+FAILED tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout
+FAILED tests/test_context_streams.py::test_r7_secho_err_uses_stderr - TypeErr...
+FAILED tests/test_context_streams.py::test_scope_positional_cleanup_still_works
+14 failed in 0.02s
+

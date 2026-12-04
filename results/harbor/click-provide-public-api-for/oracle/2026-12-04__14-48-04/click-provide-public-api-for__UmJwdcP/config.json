@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\tasks\\click-provide-public-api-for"
+    },
+    "trial_name": "click-provide-public-api-for__UmJwdcP",
+    "trials_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\click-provide-public-api-for\\oracle\\2026-12-04__14-48-04",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "90200fd0-4a9c-41c1-96ba-87158ba45184"
+}

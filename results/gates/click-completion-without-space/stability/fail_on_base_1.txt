@@ -1,0 +1,54 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+E   assert None is True
+     +  where None = <click.shell_completion.CompletionItem object at 0x72f2b0ab2d80>.add_space
+/app/tests/test_completion_space.py:28: assert None is True
+E   AssertionError: assert 'file,src' == 'nospace:file,src'
+      
+      - nospace:file,src
+      + file,src
+/app/tests/test_completion_space.py:38: AssertionError: assert 'file,src' == 'nospace:file,src'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E   AssertionError: assert 'plain,notes\...nsecond third' == 'nospace:plai...nsecond third'
+      
+      - nospace:plain,notes	first\nsecond third
+      ? --------
+      + plain,notes	first\nsecond third
+/app/tests/test_completion_space.py:120: AssertionError: assert 'plain,notes\...nsecond third' == 'nospace:plai...nsecond third'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+E   assert 'compopt -o nospace' in '_cli_completion() {\n    local IFS=$\'\\n\'\n    local response\n\n    response=$(env COMP_WORDS="${COMP_WORDS[*]}" C...return 0\n}\n\n_cli_completion_setup() {\n    complete -o nosort -F _cli_completion cli\n}\n\n_cli_completion_setup;\n'
+/app/tests/test_completion_space.py:158: assert 'compopt -o nospace' in '_cli_completion() {\n    local IFS=$\'\\n\'\n    local response\n\n    response=$(env COMP_WORDS="${COMP_WORDS[*]}" C...return 0\n}\n\n_cli_completion_setup() {\n    complete -o nosort -F _cli_completion cli\n}\n\n_cli_completion_setup;\n'
+E   assert 'string match -q "nospace:*"' in 'function _cli_completion;\n    set -l response (env _CLI_COMPLETE=fish_complete COMP_WORDS=(commandline -cp) COMP_CWO...ho $metadata[2];\n        end;\n    end;\nend;\n\ncomplete --no-files --command cli --arguments "(_cli_completion)";\n'
+/app/tests/test_completion_space.py:168: assert 'string match -q "nospace:*"' in 'function _cli_completion;\n    set -l response (env _CLI_COMPLETE=fish_complete COMP_WORDS=(commandline -cp) COMP_CWO...ho $metadata[2];\n        end;\n    end;\nend;\n\ncomplete --no-files --command cli --arguments "(_cli_completion)";\n'
+E   Failed: DID NOT RAISE <class 'TypeError'>
+/app/tests/test_completion_space.py:174: Failed: DID NOT RAISE <class 'TypeError'>
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+
+During handling of the above exception, another exception occurred:
+E   AssertionError: 
+    - Parameter.__init__() got an unexpected keyword argument 'complete_add_space'
+    + complete_add_space must be a boolean
+/app/tests/test_completion_space.py:181: AssertionError:
+=========================== short test summary info ============================
+FAILED tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format
+FAILED tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell
+FAILED tests/test_completion_space.py::test_r2_option_flag_completion_omits_space
+FAILED tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain
+FAILED tests/test_completion_space.py::test_r3_string_completions_use_option_flag
+FAILED tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag
+FAILED tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed
+FAILED tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes
+FAILED tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space
+FAILED tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix
+FAILED tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean
+FAILED tests/test_completion_space.py::test_r6_option_rejects_non_boolean - A...
+12 failed in 0.04s
+

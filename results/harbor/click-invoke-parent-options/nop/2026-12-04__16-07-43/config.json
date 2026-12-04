@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__16-07-43",
+    "jobs_dir": "results\\harbor\\click-invoke-parent-options\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-invoke-parent-options"
+        }
+    ]
+}

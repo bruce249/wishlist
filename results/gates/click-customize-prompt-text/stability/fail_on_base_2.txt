@@ -1,0 +1,65 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:22: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:36: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:55: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:74: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+/app/src/click/core.py:3004: TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+E   assert "prompt() got...ompt_builder'" == 'prompt_build...turn a string'
+      
+      - prompt_builder must return a string
+      + prompt() got an unexpected keyword argument 'prompt_builder'
+/app/tests/test_prompt_builder.py:154: assert "prompt() got...ompt_builder'" == 'prompt_build...turn a string'
+E   assert "confirm() go...ompt_builder'" == 'prompt_build...turn a string'
+      
+      - prompt_builder must return a string
+      + confirm() got an unexpected keyword argument 'prompt_builder'
+/app/tests/test_prompt_builder.py:163: assert "confirm() go...ompt_builder'" == 'prompt_build...turn a string'
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:174: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:199: assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:213: assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:233: assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+E   assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+     +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+/app/tests/test_prompt_builder.py:247: assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+=========================== short test summary info ============================
+FAILED tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt - a...
+FAILED tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten
+FAILED tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments - as...
+FAILED tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded
+FAILED tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder - Typ...
+FAILED tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded
+FAILED tests/test_prompt_builder.py::test_r4_cli_value_skips_builder - TypeEr...
+FAILED tests/test_prompt_builder.py::test_r4_envvar_skips_builder - TypeError...
+FAILED tests/test_prompt_builder.py::test_r5_int_return_raises_type_error - a...
+FAILED tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error
+FAILED tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text
+FAILED tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed
+FAILED tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn
+FAILED tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn
+FAILED tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn
+15 failed in 0.04s
+

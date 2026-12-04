@@ -1,0 +1,73 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..3f4f3d2 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -600,6 +600,9 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        *,
++        parent: Command | None = None,
++        parent_args: str | cabc.Sequence[str] | None = None,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -622,6 +625,14 @@ class CliRunner:
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param parent: when set, invoke this group instead of ``cli`` and
++            insert the subcommand name after ``parent_args``. ``cli`` must
++            be the same object registered on the group. The group callback
++            runs, so its options are available to the subcommand.
++        :param parent_args: options and arguments for ``parent`` only. Do
++            not include the subcommand name. A string is split with
++            :func:`shlex.split`, the same way ``args`` is. Requires
++            ``parent``.
+ 
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+@@ -645,6 +656,43 @@ class CliRunner:
+             The result object has the ``exc_info`` attribute with the
+             traceback if available.
+         """
++        if parent_args is not None and parent is None:
++            raise TypeError("parent is required when parent_args is set")
++
++        if parent is not None:
++            from .core import Group
++            from .exceptions import UsageError
++
++            if not isinstance(parent, Group):
++                raise TypeError("parent must be a Group")
++
++            if isinstance(parent_args, str):
++                prefix = shlex.split(parent_args)
++            elif parent_args is None:
++                prefix = []
++            else:
++                prefix = list(parent_args)
++
++            if isinstance(args, str):
++                child_args = shlex.split(args)
++            elif args is None:
++                child_args = []
++            else:
++                child_args = list(args)
++
++            probe = parent.context_class(parent, info_name=parent.name or "")
++            found: str | None = None
++            for cmd_name in parent.list_commands(probe):
++                if parent.get_command(probe, cmd_name) is cli:
++                    found = cmd_name
++                    break
++
++            if found is None:
++                raise UsageError(f"'{cli.name}' is not a command on '{parent.name}'.")
++
++            args = [*prefix, found, *child_args]
++            cli = parent
++
+         exc_info = None
+         if catch_exceptions is None:
+             catch_exceptions = self.catch_exceptions

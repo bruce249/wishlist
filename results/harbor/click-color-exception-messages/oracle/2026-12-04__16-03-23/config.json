@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results\\harbor\\click-color-exception-messages\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-color-exception-messages"
+        }
+    ]
+}

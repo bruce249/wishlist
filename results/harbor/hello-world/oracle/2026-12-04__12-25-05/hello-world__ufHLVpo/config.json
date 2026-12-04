@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\scratch\\hello-world"
+    },
+    "trial_name": "hello-world__ufHLVpo",
+    "trials_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\hello-world\\oracle\\2026-12-04__12-25-05",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aa47ac13-cb36-4c5c-9f61-ac349df9a0c5"
+}

@@ -1,0 +1,855 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "image": "click-provide-public-api-for__nlnb6wd__env-main:latest",
+  "tasks": [
+    "click-provide-public-api-for",
+    "click-customize-prompt-text",
+    "click-color-exception-messages",
+    "click-completion-without-space",
+    "click-invoke-parent-options"
+  ],
+  "file_jaccard": [
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-customize-prompt-text",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/termui.py"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/exceptions.py"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py",
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/testing.py"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/termui.py"
+      ],
+      "b_only": [
+        "src/click/exceptions.py"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/termui.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py",
+        "src/click/termui.py"
+      ],
+      "b_only": [
+        "src/click/testing.py"
+      ]
+    },
+    {
+      "a": "click-color-exception-messages",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/exceptions.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    },
+    {
+      "a": "click-color-exception-messages",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "b_only": [
+        "src/click/testing.py"
+      ]
+    },
+    {
+      "a": "click-completion-without-space",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py",
+        "src/click/shell_completion.py"
+      ],
+      "b_only": [
+        "src/click/testing.py"
+      ]
+    }
+  ],
+  "function_jaccard": [
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-customize-prompt-text",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/core.py:Context._check_text_stream",
+        "src/click/core.py:Context.scope",
+        "src/click/core.py:Context.stderr",
+        "src/click/core.py:Context.stdout",
+        "src/click/utils.py:echo"
+      ],
+      "b_only": [
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Option.prompt_for_value",
+        "src/click/termui.py:_render_prompt",
+        "src/click/termui.py:confirm",
+        "src/click/termui.py:prompt"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.0909,
+      "intersection": [
+        "src/click/core.py:Context.__init__"
+      ],
+      "a_only": [
+        "src/click/core.py:Context._check_text_stream",
+        "src/click/core.py:Context.scope",
+        "src/click/core.py:Context.stderr",
+        "src/click/core.py:Context.stdout",
+        "src/click/utils.py:echo"
+      ],
+      "b_only": [
+        "src/click/exceptions.py:ClickException.__init__",
+        "src/click/exceptions.py:ClickException.show",
+        "src/click/exceptions.py:UsageError.__init__",
+        "src/click/exceptions.py:UsageError.show",
+        "src/click/exceptions.py:_color_error_line"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-completion-without-space",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/core.py:Context._check_text_stream",
+        "src/click/core.py:Context.scope",
+        "src/click/core.py:Context.stderr",
+        "src/click/core.py:Context.stdout",
+        "src/click/utils.py:echo"
+      ],
+      "b_only": [
+        "src/click/core.py:Command.shell_complete",
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Parameter.shell_complete",
+        "src/click/shell_completion.py:BashComplete.format_completion",
+        "src/click/shell_completion.py:CompletionItem.__init__",
+        "src/click/shell_completion.py:FishComplete.format_completion",
+        "src/click/shell_completion.py:PowerShellComplete.format_completion",
+        "src/click/shell_completion.py:ZshComplete.format_completion",
+        "src/click/shell_completion.py:_completion_type"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/core.py:Context._check_text_stream",
+        "src/click/core.py:Context.scope",
+        "src/click/core.py:Context.stderr",
+        "src/click/core.py:Context.stdout",
+        "src/click/utils.py:echo"
+      ],
+      "b_only": [
+        "src/click/testing.py:CliRunner.invoke"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Option.prompt_for_value",
+        "src/click/termui.py:_render_prompt",
+        "src/click/termui.py:confirm",
+        "src/click/termui.py:prompt"
+      ],
+      "b_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/exceptions.py:ClickException.__init__",
+        "src/click/exceptions.py:ClickException.show",
+        "src/click/exceptions.py:UsageError.__init__",
+        "src/click/exceptions.py:UsageError.show",
+        "src/click/exceptions.py:_color_error_line"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-completion-without-space",
+      "jaccard": 0.0769,
+      "intersection": [
+        "src/click/core.py:Option.__init__"
+      ],
+      "a_only": [
+        "src/click/core.py:Option.prompt_for_value",
+        "src/click/termui.py:_render_prompt",
+        "src/click/termui.py:confirm",
+        "src/click/termui.py:prompt"
+      ],
+      "b_only": [
+        "src/click/core.py:Command.shell_complete",
+        "src/click/core.py:Parameter.shell_complete",
+        "src/click/shell_completion.py:BashComplete.format_completion",
+        "src/click/shell_completion.py:CompletionItem.__init__",
+        "src/click/shell_completion.py:FishComplete.format_completion",
+        "src/click/shell_completion.py:PowerShellComplete.format_completion",
+        "src/click/shell_completion.py:ZshComplete.format_completion",
+        "src/click/shell_completion.py:_completion_type"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Option.prompt_for_value",
+        "src/click/termui.py:_render_prompt",
+        "src/click/termui.py:confirm",
+        "src/click/termui.py:prompt"
+      ],
+      "b_only": [
+        "src/click/testing.py:CliRunner.invoke"
+      ]
+    },
+    {
+      "a": "click-color-exception-messages",
+      "b": "click-completion-without-space",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/exceptions.py:ClickException.__init__",
+        "src/click/exceptions.py:ClickException.show",
+        "src/click/exceptions.py:UsageError.__init__",
+        "src/click/exceptions.py:UsageError.show",
+        "src/click/exceptions.py:_color_error_line"
+      ],
+      "b_only": [
+        "src/click/core.py:Command.shell_complete",
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Parameter.shell_complete",
+        "src/click/shell_completion.py:BashComplete.format_completion",
+        "src/click/shell_completion.py:CompletionItem.__init__",
+        "src/click/shell_completion.py:FishComplete.format_completion",
+        "src/click/shell_completion.py:PowerShellComplete.format_completion",
+        "src/click/shell_completion.py:ZshComplete.format_completion",
+        "src/click/shell_completion.py:_completion_type"
+      ]
+    },
+    {
+      "a": "click-color-exception-messages",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Context.__init__",
+        "src/click/exceptions.py:ClickException.__init__",
+        "src/click/exceptions.py:ClickException.show",
+        "src/click/exceptions.py:UsageError.__init__",
+        "src/click/exceptions.py:UsageError.show",
+        "src/click/exceptions.py:_color_error_line"
+      ],
+      "b_only": [
+        "src/click/testing.py:CliRunner.invoke"
+      ]
+    },
+    {
+      "a": "click-completion-without-space",
+      "b": "click-invoke-parent-options",
+      "jaccard": 0.0,
+      "intersection": [],
+      "a_only": [
+        "src/click/core.py:Command.shell_complete",
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Parameter.shell_complete",
+        "src/click/shell_completion.py:BashComplete.format_completion",
+        "src/click/shell_completion.py:CompletionItem.__init__",
+        "src/click/shell_completion.py:FishComplete.format_completion",
+        "src/click/shell_completion.py:PowerShellComplete.format_completion",
+        "src/click/shell_completion.py:ZshComplete.format_completion",
+        "src/click/shell_completion.py:_completion_type"
+      ],
+      "b_only": [
+        "src/click/testing.py:CliRunner.invoke"
+      ]
+    }
+  ],
+  "file_overlap_above_0_3": [
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-customize-prompt-text",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/termui.py"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/exceptions.py"
+      ]
+    },
+    {
+      "a": "click-provide-public-api-for",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/utils.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-color-exception-messages",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/termui.py"
+      ],
+      "b_only": [
+        "src/click/exceptions.py"
+      ]
+    },
+    {
+      "a": "click-customize-prompt-text",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/termui.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    },
+    {
+      "a": "click-color-exception-messages",
+      "b": "click-completion-without-space",
+      "jaccard": 0.3333,
+      "intersection": [
+        "src/click/core.py"
+      ],
+      "a_only": [
+        "src/click/exceptions.py"
+      ],
+      "b_only": [
+        "src/click/shell_completion.py"
+      ]
+    }
+  ],
+  "function_overlap_above_0_3": [],
+  "requirement_mix": {
+    "by_task": {
+      "click-provide-public-api-for": {
+        "R1": "output",
+        "R2": "output",
+        "R3": "interaction",
+        "R4": "interaction",
+        "R5": "validation",
+        "R6": "interaction",
+        "R7": "interaction"
+      },
+      "click-customize-prompt-text": {
+        "R1": "output",
+        "R2": "interaction",
+        "R3": "interaction",
+        "R4": "interaction",
+        "R5": "validation",
+        "R6": "interaction",
+        "R7": "output"
+      },
+      "click-color-exception-messages": {
+        "R1": "output",
+        "R2": "output",
+        "R3": "output",
+        "R4": "interaction",
+        "R5": "interaction",
+        "R6": "validation"
+      },
+      "click-completion-without-space": {
+        "R1": "output",
+        "R2": "output",
+        "R3": "interaction",
+        "R4": "interaction",
+        "R5": "parsing",
+        "R6": "validation"
+      },
+      "click-invoke-parent-options": {
+        "R1": "interaction",
+        "R2": "parsing",
+        "R3": "interaction",
+        "R4": "error",
+        "R5": "validation",
+        "R6": "error"
+      }
+    },
+    "counts": {
+      "parsing": 2,
+      "validation": 5,
+      "output": 9,
+      "interaction": 14,
+      "error": 2
+    }
+  },
+  "cross_task_matrix": {
+    "rows": [
+      "click-provide-public-api-for",
+      "click-customize-prompt-text",
+      "click-color-exception-messages",
+      "click-completion-without-space",
+      "click-invoke-parent-options"
+    ],
+    "columns": [
+      "click-provide-public-api-for",
+      "click-customize-prompt-text",
+      "click-color-exception-messages",
+      "click-completion-without-space",
+      "click-invoke-parent-options"
+    ],
+    "scores": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "cells": [
+      {
+        "patch": "click-provide-public-api-for",
+        "tests": "click-provide-public-api-for",
+        "score": 1.0,
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "passed_tests": [
+          "test_context_streams.py::test_r1_scope_stdout_captures_echo",
+          "test_context_streams.py::test_r1_assigned_stdout_is_used_while_current",
+          "test_context_streams.py::test_r2_scope_stderr_captures_err_echo",
+          "test_context_streams.py::test_r2_assigned_stderr_is_used_while_current",
+          "test_context_streams.py::test_r3_secho_uses_context_stdout",
+          "test_context_streams.py::test_r3_stdout_and_stderr_are_independent",
+          "test_context_streams.py::test_r4_unset_context_keeps_attributes_empty",
+          "test_context_streams.py::test_r5_scope_rejects_non_text_stdout",
+          "test_context_streams.py::test_r5_assignment_rejects_non_text_stderr",
+          "test_context_streams.py::test_r6_explicit_file_beats_context_stdout",
+          "test_context_streams.py::test_r6_explicit_file_beats_context_stderr",
+          "test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout",
+          "test_context_streams.py::test_r7_secho_err_uses_stderr",
+          "test_context_streams.py::test_scope_positional_cleanup_still_works"
+        ]
+      },
+      {
+        "patch": "click-provide-public-api-for",
+        "tests": "click-customize-prompt-text",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 15,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-provide-public-api-for",
+        "tests": "click-color-exception-messages",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-provide-public-api-for",
+        "tests": "click-completion-without-space",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-provide-public-api-for",
+        "tests": "click-invoke-parent-options",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-customize-prompt-text",
+        "tests": "click-provide-public-api-for",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 14,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-customize-prompt-text",
+        "tests": "click-customize-prompt-text",
+        "score": 1.0,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "passed_tests": [
+          "test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+          "test_prompt_builder.py::test_r1_builder_string_is_not_rewritten",
+          "test_prompt_builder.py::test_r2_prompt_passes_six_arguments",
+          "test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded",
+          "test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+          "test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded",
+          "test_prompt_builder.py::test_r4_cli_value_skips_builder",
+          "test_prompt_builder.py::test_r4_envvar_skips_builder",
+          "test_prompt_builder.py::test_r5_int_return_raises_type_error",
+          "test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+          "test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+          "test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed",
+          "test_prompt_builder.py::test_r7_confirm_false_default_passes_yn",
+          "test_prompt_builder.py::test_r7_confirm_true_default_passes_yn",
+          "test_prompt_builder.py::test_r7_confirm_none_default_passes_yn"
+        ]
+      },
+      {
+        "patch": "click-customize-prompt-text",
+        "tests": "click-color-exception-messages",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-customize-prompt-text",
+        "tests": "click-completion-without-space",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-customize-prompt-text",
+        "tests": "click-invoke-parent-options",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-color-exception-messages",
+        "tests": "click-provide-public-api-for",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 14,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-color-exception-messages",
+        "tests": "click-customize-prompt-text",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 15,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-color-exception-messages",
+        "tests": "click-color-exception-messages",
+        "score": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "passed_tests": [
+          "test_color_errors.py::test_r1_click_exception_styles_error_prefix",
+          "test_color_errors.py::test_r1_message_body_is_not_styled",
+          "test_color_errors.py::test_r2_explicit_false_keeps_plain_error",
+          "test_color_errors.py::test_r2_omitted_flag_is_false_on_context",
+          "test_color_errors.py::test_r3_usage_error_styles_only_the_error_line",
+          "test_color_errors.py::test_r3_bad_parameter_styles_only_the_prefix",
+          "test_color_errors.py::test_r4_show_envvar_hint_stays_unstyled",
+          "test_color_errors.py::test_r4_runner_color_false_strips_the_prefix",
+          "test_color_errors.py::test_r5_subcommand_inherits_group_flag",
+          "test_color_errors.py::test_r5_subcommand_false_overrides_group",
+          "test_color_errors.py::test_r6_context_rejects_non_boolean",
+          "test_color_errors.py::test_r6_command_settings_reject_non_boolean"
+        ]
+      },
+      {
+        "patch": "click-color-exception-messages",
+        "tests": "click-completion-without-space",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-color-exception-messages",
+        "tests": "click-invoke-parent-options",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-completion-without-space",
+        "tests": "click-provide-public-api-for",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 14,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-completion-without-space",
+        "tests": "click-customize-prompt-text",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 15,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-completion-without-space",
+        "tests": "click-color-exception-messages",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-completion-without-space",
+        "tests": "click-completion-without-space",
+        "score": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "passed_tests": [
+          "test_completion_space.py::test_r1_default_add_space_keeps_historical_format",
+          "test_completion_space.py::test_r1_false_prefixes_type_for_every_shell",
+          "test_completion_space.py::test_r2_option_flag_completion_omits_space",
+          "test_completion_space.py::test_r2_default_option_flag_still_uses_plain",
+          "test_completion_space.py::test_r3_string_completions_use_option_flag",
+          "test_completion_space.py::test_r3_completion_items_keep_their_own_flag",
+          "test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed",
+          "test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes",
+          "test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space",
+          "test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix",
+          "test_completion_space.py::test_r6_completion_item_rejects_non_boolean",
+          "test_completion_space.py::test_r6_option_rejects_non_boolean"
+        ]
+      },
+      {
+        "patch": "click-completion-without-space",
+        "tests": "click-invoke-parent-options",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-invoke-parent-options",
+        "tests": "click-provide-public-api-for",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 14,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-invoke-parent-options",
+        "tests": "click-customize-prompt-text",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 15,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-invoke-parent-options",
+        "tests": "click-color-exception-messages",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-invoke-parent-options",
+        "tests": "click-completion-without-space",
+        "score": 0.0,
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "passed_tests": []
+      },
+      {
+        "patch": "click-invoke-parent-options",
+        "tests": "click-invoke-parent-options",
+        "score": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "passed_tests": [
+          "test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+          "test_parent_invoke.py::test_r1_parent_context_is_the_group",
+          "test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default",
+          "test_parent_invoke.py::test_r2_string_parent_args_are_split",
+          "test_parent_invoke.py::test_r3_parent_envvar_is_used",
+          "test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value",
+          "test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error",
+          "test_parent_invoke.py::test_r4_missing_required_parent_option",
+          "test_parent_invoke.py::test_r5_parent_args_require_a_parent",
+          "test_parent_invoke.py::test_r5_parent_must_be_a_group",
+          "test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error",
+          "test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+        ]
+      }
+    ]
+  },
+  "off_diagonal_nonzero": [],
+  "targets": {
+    "file_jaccard_below": 0.3,
+    "function_jaccard_below": 0.3,
+    "off_diagonal_score": 0.0
+  }
+}

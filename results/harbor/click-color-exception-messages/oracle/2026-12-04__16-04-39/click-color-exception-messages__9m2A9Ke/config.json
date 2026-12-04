@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-color-exception-messages"
+    },
+    "trial_name": "click-color-exception-messages__9m2A9Ke",
+    "trials_dir": "results\\harbor\\click-color-exception-messages\\oracle\\2026-12-04__16-04-39",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e765de1f-dcae-431b-8a83-28a4d4bcf335"
+}

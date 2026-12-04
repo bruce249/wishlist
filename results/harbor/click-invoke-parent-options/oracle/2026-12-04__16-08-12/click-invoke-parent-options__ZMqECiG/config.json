@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-invoke-parent-options"
+    },
+    "trial_name": "click-invoke-parent-options__ZMqECiG",
+    "trials_dir": "results\\harbor\\click-invoke-parent-options\\oracle\\2026-12-04__16-08-12",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "17ff57ab-c8a3-48b8-aeb6-25db68dc5973"
+}

@@ -1,0 +1,26 @@
+{
+  "R1": [
+    "tests/test_color_errors.py::test_r1_click_exception_styles_error_prefix",
+    "tests/test_color_errors.py::test_r1_message_body_is_not_styled"
+  ],
+  "R2": [
+    "tests/test_color_errors.py::test_r2_explicit_false_keeps_plain_error",
+    "tests/test_color_errors.py::test_r2_omitted_flag_is_false_on_context"
+  ],
+  "R3": [
+    "tests/test_color_errors.py::test_r3_usage_error_styles_only_the_error_line",
+    "tests/test_color_errors.py::test_r3_bad_parameter_styles_only_the_prefix"
+  ],
+  "R4": [
+    "tests/test_color_errors.py::test_r4_show_envvar_hint_stays_unstyled",
+    "tests/test_color_errors.py::test_r4_runner_color_false_strips_the_prefix"
+  ],
+  "R5": [
+    "tests/test_color_errors.py::test_r5_subcommand_inherits_group_flag",
+    "tests/test_color_errors.py::test_r5_subcommand_false_overrides_group"
+  ],
+  "R6": [
+    "tests/test_color_errors.py::test_r6_context_rejects_non_boolean",
+    "tests/test_color_errors.py::test_r6_command_settings_reject_non_boolean"
+  ]
+}

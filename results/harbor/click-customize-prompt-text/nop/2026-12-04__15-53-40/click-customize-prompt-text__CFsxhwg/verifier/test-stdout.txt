@@ -1,0 +1,515 @@
+{"reward": 0.0, "pass_to_pass": 2434, "fail_to_pass": 15, "fail_to_pass_passed": 0}
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 33474 items / 31000 deselected / 2474 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_formatting.py .....................................           [ 27%]
+tests/test_imports.py .                                                  [ 27%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+..................................................                       [ 56%]
+tests/test_parser.py .......                                             [ 56%]
+tests/test_prompt_builder.py FFFFFFFFFFFFFFF                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_r1_builder_string_is_the_prompt _____________________
+
+    def test_r1_builder_string_is_the_prompt():
+        calls = []
+    
+        @click.command()
+        def ask():
+            click.echo(click.prompt("Name", default="Ada", prompt_builder=_builder(calls)))
+    
+        result = CliRunner().invoke(ask, input="Sam\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:22: AssertionError
+___________________ test_r1_builder_string_is_not_rewritten ____________________
+
+    def test_r1_builder_string_is_not_rewritten():
+        calls = []
+    
+        @click.command()
+        def ask():
+            click.echo(click.prompt("Name", default="Ada", prompt_builder=_builder(calls, "ASK")))
+    
+        result = CliRunner().invoke(ask, input="Sam\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:36: AssertionError
+_____________________ test_r2_prompt_passes_six_arguments ______________________
+
+    def test_r2_prompt_passes_six_arguments():
+        calls = []
+    
+        @click.command()
+        def ask():
+            click.prompt(
+                "Name",
+                default="Ada",
+                show_default="custom",
+                prompt_suffix="? ",
+                prompt_builder=_builder(calls),
+            )
+    
+        result = CliRunner().invoke(ask, input="Ada\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:55: AssertionError
+______________ test_r2_show_default_and_choice_type_are_forwarded ______________
+
+    def test_r2_show_default_and_choice_type_are_forwarded():
+        calls = []
+        kind = click.Choice(["a", "b"])
+    
+        @click.command()
+        def ask():
+            click.prompt(
+                "Group",
+                default="a",
+                type=kind,
+                show_choices=False,
+                prompt_builder=_builder(calls),
+            )
+    
+        result = CliRunner().invoke(ask, input="a\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:74: AssertionError
+______________________ test_r3_option_prompt_uses_builder ______________________
+
+    def test_r3_option_prompt_uses_builder():
+        calls = []
+    
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "blue"]), prompt=True, prompt_builder=_builder(calls, "PICK"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompt_builder.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x766af2db75c0>
+param_decls = ('--color',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = Choice(['red', 'blue']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_builder': <function _builder.<locals>.builder at 0x766af2da9940>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+
+src/click/core.py:3004: TypeError
+________________ test_r3_option_show_choices_false_is_forwarded ________________
+
+    def test_r3_option_show_choices_false_is_forwarded():
+        calls = []
+    
+        @click.command()
+>       @click.option(
+            "--color",
+            type=click.Choice(["red", "blue"]),
+            prompt=True,
+            show_choices=False,
+            prompt_builder=_builder(calls, "PICK"),
+        )
+
+tests/test_prompt_builder.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x766af2db70b0>
+param_decls = ('--color',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = Choice(['red', 'blue']), help = None
+hidden = False, show_choices = False, show_envvar = False, deprecated = False
+attrs = {'prompt_builder': <function _builder.<locals>.builder at 0x766af2dabba0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+
+src/click/core.py:3004: TypeError
+_______________________ test_r4_cli_value_skips_builder ________________________
+
+    def test_r4_cli_value_skips_builder():
+        calls = []
+    
+        @click.command()
+>       @click.option("--name", prompt=True, prompt_builder=_builder(calls))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompt_builder.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x766af2dec0e0>
+param_decls = ('--name',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_builder': <function _builder.<locals>.builder at 0x766af2dab9c0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+
+src/click/core.py:3004: TypeError
+_________________________ test_r4_envvar_skips_builder _________________________
+
+    def test_r4_envvar_skips_builder():
+        calls = []
+    
+        @click.command()
+>       @click.option("--name", prompt=True, envvar="WISH_PROMPT_NAME", prompt_builder=_builder(calls))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompt_builder.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x766af2db76e0>
+param_decls = ('--name',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'WISH_PROMPT_NAME', 'prompt_builder': <function _builder.<locals>.builder at 0x766af2dab1a0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_builder'
+
+src/click/core.py:3004: TypeError
+_____________________ test_r5_int_return_raises_type_error _____________________
+
+    def test_r5_int_return_raises_type_error():
+        def builder(text, suffix, show_default, default, show_choices, type):
+            return 5
+    
+        with pytest.raises(TypeError) as caught:
+            click.prompt("Name", prompt_builder=builder)
+>       assert str(caught.value) == "prompt_builder must return a string"
+E       assert "prompt() got...ompt_builder'" == 'prompt_build...turn a string'
+E         
+E         - prompt_builder must return a string
+E         + prompt() got an unexpected keyword argument 'prompt_builder'
+
+tests/test_prompt_builder.py:154: AssertionError
+________________ test_r5_confirm_none_return_raises_type_error _________________
+
+    def test_r5_confirm_none_return_raises_type_error():
+        def builder(text, suffix, show_default, default, show_choices, type):
+            return None
+    
+        with pytest.raises(TypeError) as caught:
+            click.confirm("Delete", prompt_builder=builder)
+>       assert str(caught.value) == "prompt_builder must return a string"
+E       assert "confirm() go...ompt_builder'" == 'prompt_build...turn a string'
+E         
+E         - prompt_builder must return a string
+E         + confirm() got an unexpected keyword argument 'prompt_builder'
+
+tests/test_prompt_builder.py:163: AssertionError
+______________ test_r6_confirmation_second_call_uses_repeat_text _______________
+
+    def test_r6_confirmation_second_call_uses_repeat_text():
+        calls = []
+    
+        @click.command()
+        def ask():
+            click.echo(click.prompt("Password", confirmation_prompt=True, prompt_builder=_builder(calls)))
+    
+        result = CliRunner().invoke(ask, input="secret\nsecret\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:174: AssertionError
+__________________ test_r6_custom_confirmation_text_is_passed __________________
+
+    def test_r6_custom_confirmation_text_is_passed():
+        calls = []
+    
+        @click.command()
+        def ask():
+            click.echo(
+                click.prompt(
+                    "Password",
+                    confirmation_prompt="Again",
+                    prompt_suffix="> ",
+                    prompt_builder=_builder(calls),
+                )
+            )
+    
+        result = CliRunner().invoke(ask, input="secret\nsecret\n")
+>       assert result.exception is None
+E       assert TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("prompt() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("prompt() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:199: AssertionError
+___________________ test_r7_confirm_false_default_passes_yn ____________________
+
+    def test_r7_confirm_false_default_passes_yn():
+        calls = []
+    
+        @click.command()
+        def ask():
+            answer = click.confirm("Delete", default=False, prompt_builder=_builder(calls, "GO"))
+            click.echo("yes" if answer else "no")
+    
+        result = CliRunner().invoke(ask, input="n\n")
+>       assert result.exception is None
+E       assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:213: AssertionError
+____________________ test_r7_confirm_true_default_passes_yn ____________________
+
+    def test_r7_confirm_true_default_passes_yn():
+        calls = []
+    
+        @click.command()
+        def ask():
+            answer = click.confirm("Delete", default=True, prompt_builder=_builder(calls, "GO"))
+            click.echo("yes" if answer else "no")
+    
+        result = CliRunner().invoke(ask, input="\n")
+>       assert result.exception is None
+E       assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:233: AssertionError
+____________________ test_r7_confirm_none_default_passes_yn ____________________
+
+    def test_r7_confirm_none_default_passes_yn():
+        calls = []
+    
+        @click.command()
+        def ask():
+            answer = click.confirm("Delete", default=None, prompt_builder=_builder(calls, "GO"))
+            click.echo("yes" if answer else "no")
+    
+        result = CliRunner().invoke(ask, input="y\n")
+>       assert result.exception is None
+E       assert TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") is None
+E        +  where TypeError("confirm() got an unexpected keyword argument 'prompt_builder'") = <Result TypeError("confirm() got an unexpected keyword argument 'prompt_builder'")>.exception
+
+tests/test_prompt_builder.py:247: AssertionError
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt - a...
+FAILED tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten
+FAILED tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments - as...
+FAILED tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded
+FAILED tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder - Typ...
+FAILED tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded
+FAILED tests/test_prompt_builder.py::test_r4_cli_value_skips_builder - TypeEr...
+FAILED tests/test_prompt_builder.py::test_r4_envvar_skips_builder - TypeError...
+FAILED tests/test_prompt_builder.py::test_r5_int_return_raises_type_error - a...
+FAILED tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error
+FAILED tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text
+FAILED tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed
+FAILED tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn
+FAILED tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn
+FAILED tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn
+=== 15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.53s ===

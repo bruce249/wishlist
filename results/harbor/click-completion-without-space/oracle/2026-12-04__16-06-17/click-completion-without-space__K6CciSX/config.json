@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-completion-without-space"
+    },
+    "trial_name": "click-completion-without-space__K6CciSX",
+    "trials_dir": "results\\harbor\\click-completion-without-space\\oracle\\2026-12-04__16-06-17",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "959321be-d093-4b83-a8a3-1e1d9ac9270c"
+}

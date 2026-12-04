@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-provide-public-api-for"
+    },
+    "trial_name": "click-provide-public-api-for__NLnb6WD",
+    "trials_dir": "results\\harbor\\click-provide-public-api-for\\oracle\\2026-12-04__15-40-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c23917ec-a28c-4a12-8b60-c5d4eae946f0"
+}

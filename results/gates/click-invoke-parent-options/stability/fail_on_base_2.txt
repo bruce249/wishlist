@@ -1,0 +1,50 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'") is None
+     +  where TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'")>.exception
+/app/tests/test_parent_invoke.py:34: assert TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'") is None
+E   assert 1 == 0
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'")>.exit_code
+/app/tests/test_parent_invoke.py:50: assert 1 == 0
+E   assert 1 == 0
+     +  where 1 = <Result AttributeError("'Group' object has no attribute '_opt_prefixes'")>.exit_code
+/app/tests/test_parent_invoke.py:57: assert 1 == 0
+E   assert 1 == 0
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'")>.exit_code
+/app/tests/test_parent_invoke.py:66: assert 1 == 0
+E   assert 1 == 0
+     +  where 1 = <Result AttributeError("'Group' object has no attribute '_opt_prefixes'")>.exit_code
+/app/tests/test_parent_invoke.py:83: assert 1 == 0
+E   assert 1 == 0
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'")>.exit_code
+/app/tests/test_parent_invoke.py:100: assert 1 == 0
+E   assert 1 == 2
+     +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'parent_args'")>.exit_code
+/app/tests/test_parent_invoke.py:113: assert 1 == 2
+E   assert 1 == 2
+     +  where 1 = <Result AttributeError("'Group' object has no attribute '_opt_prefixes'")>.exit_code
+/app/tests/test_parent_invoke.py:129: assert 1 == 2
+E   Failed: DID NOT RAISE <class 'TypeError'>
+/app/tests/test_parent_invoke.py:136: Failed: DID NOT RAISE <class 'TypeError'>
+E   Failed: DID NOT RAISE <class 'TypeError'>
+/app/tests/test_parent_invoke.py:143: Failed: DID NOT RAISE <class 'TypeError'>
+E   Failed: DID NOT RAISE <class 'click.exceptions.UsageError'>
+/app/tests/test_parent_invoke.py:150: Failed: DID NOT RAISE <class 'click.exceptions.UsageError'>
+E   assert 1 == 0
+     +  where 1 = <Result AttributeError("'Group' object has no attribute '_opt_prefixes'")>.exit_code
+/app/tests/test_parent_invoke.py:166: assert 1 == 0
+=========================== short test summary info ============================
+FAILED tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback
+FAILED tests/test_parent_invoke.py::test_r1_parent_context_is_the_group - ass...
+FAILED tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default
+FAILED tests/test_parent_invoke.py::test_r2_string_parent_args_are_split - as...
+FAILED tests/test_parent_invoke.py::test_r3_parent_envvar_is_used - assert 1 ...
+FAILED tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value
+FAILED tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error
+FAILED tests/test_parent_invoke.py::test_r4_missing_required_parent_option - ...
+FAILED tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent - Fa...
+FAILED tests/test_parent_invoke.py::test_r5_parent_must_be_a_group - Failed: ...
+FAILED tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error
+FAILED tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used - asser...
+12 failed in 0.03s
+

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results\\harbor\\click-provide-public-api-for\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-provide-public-api-for"
+        }
+    ]
+}

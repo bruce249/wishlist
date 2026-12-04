@@ -1,0 +1,16 @@
+[
+  "tests/test_context_streams.py::test_r1_scope_stdout_captures_echo",
+  "tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current",
+  "tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo",
+  "tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current",
+  "tests/test_context_streams.py::test_r3_secho_uses_context_stdout",
+  "tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent",
+    "tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty",
+    "tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout",
+  "tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr",
+  "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout",
+  "tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr",
+  "tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout",
+  "tests/test_context_streams.py::test_r7_secho_err_uses_stderr",
+  "tests/test_context_streams.py::test_scope_positional_cleanup_still_works"
+]

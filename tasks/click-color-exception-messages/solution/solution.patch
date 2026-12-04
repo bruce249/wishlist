@@ -1,0 +1,138 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..08e8b1c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -276,6 +276,11 @@ class Context:
+                   codes are used in texts that Click prints which is by
+                   default not the case.  This for instance would affect
+                   help output.
++    :param color_errors: when true, Click styles the ``Error:`` prefix of
++        exception messages in red. The message text, the usage line, and
++        the help hint stay unstyled. ``None`` inherits the parent context
++        and otherwise means false. A non-boolean value raises
++        ``TypeError``.
+     :param show_default: Show the default value for commands. If this
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+@@ -335,6 +340,7 @@ class Context:
+     resilient_parsing: bool
+     auto_envvar_prefix: str | None
+     color: bool | None
++    color_errors: bool
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+@@ -360,6 +366,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        color_errors: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -501,6 +508,18 @@ class Context:
+         #: Controls if styling output is wanted or not.
+         self.color = color
+ 
++        if color_errors is None and parent is not None:
++            color_errors = parent.color_errors
++
++        if color_errors is None:
++            color_errors = False
++
++        if not isinstance(color_errors, bool):
++            raise TypeError("color_errors must be a boolean")
++
++        #: When true, the ``Error:`` prefix of shown exceptions is red.
++        self.color_errors = color_errors
++
+         if show_default is None and parent is not None:
+             show_default = parent.show_default
+ 
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..bf1a675 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -6,6 +6,7 @@ from gettext import gettext as _
+ from gettext import ngettext
+ 
+ from ._compat import get_text_stderr
++from .globals import get_current_context
+ from .globals import resolve_color_default
+ from .utils import echo
+ from .utils import format_filename
+@@ -23,6 +24,25 @@ def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None
+     return param_hint
+ 
+ 
++def _color_error_line(line: str, color_errors: bool) -> str:
++    """Style only the ``Error:`` prefix when ``color_errors`` is set.
++
++    The remainder of the line, including the space after the colon, is
++    left unchanged. A translated prefix that does not start the line is
++    left unchanged too.
++    """
++    if not color_errors:
++        return line
++
++    prefix = _("Error:")
++    if not line.startswith(prefix):
++        return line
++
++    from .termui import style
++
++    return style(prefix, fg="red") + line[len(prefix) :]
++
++
+ def _format_possibilities(possibilities: list[str]) -> str:
+     possibility_str = ", ".join(repr(p) for p in sorted(possibilities))
+     return ngettext(
+@@ -40,12 +60,15 @@ class ClickException(Exception):
+ 
+     show_color: t.Final[bool | None]
+     message: t.Final[str]
++    color_errors: bool
+ 
+     def __init__(self, message: str) -> None:
+         super().__init__(message)
+         # The context will be removed by the time we print the message, so cache
+         # the color settings here to be used later on (in `show`)
+         self.show_color = resolve_color_default()
++        current = get_current_context(silent=True)
++        self.color_errors = current.color_errors if current is not None else False
+         self.message = message
+ 
+     def format_message(self) -> str:
+@@ -59,7 +82,10 @@ class ClickException(Exception):
+             file = get_text_stderr()
+ 
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            _color_error_line(
++                _("Error: {message}").format(message=self.format_message()),
++                self.color_errors,
++            ),
+             file=file,
+             color=self.show_color,
+         )
+@@ -83,6 +109,8 @@ class UsageError(ClickException):
+         super().__init__(message)
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
++        if ctx is not None:
++            self.color_errors = ctx.color_errors
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+@@ -105,7 +133,10 @@ class UsageError(ClickException):
+             color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            _color_error_line(
++                _("Error: {message}").format(message=self.format_message()),
++                self.color_errors,
++            ),
+             file=file,
+             color=color,
+         )

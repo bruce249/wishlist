@@ -1,0 +1,414 @@
+{"reward": 0.0, "pass_to_pass": 2434, "fail_to_pass": 14, "fail_to_pass_passed": 0}
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 33473 items / 31000 deselected / 2473 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_context_streams.py FFFFFFFFFFFFFF                             [ 23%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 80%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_r1_scope_stdout_captures_echo ______________________
+
+    def test_r1_scope_stdout_captures_echo():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+>       with ctx.scope(stdout=out):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a4bf50>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a499d0>,)
+kwds = {'stdout': <_io.StringIO object at 0x792d994a9fc0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+________________ test_r1_assigned_stdout_is_used_while_current _________________
+
+    def test_r1_assigned_stdout_is_used_while_current():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+        ctx.stdout = out
+        with ctx.scope():
+            click.echo("X")
+>       assert out.getvalue() == "X\n"
+E       AssertionError: assert '' == 'X\n'
+E         
+E         - X
+
+tests/test_context_streams.py:33: AssertionError
+----------------------------- Captured stdout call -----------------------------
+X
+____________________ test_r2_scope_stderr_captures_err_echo ____________________
+
+    def test_r2_scope_stderr_captures_err_echo():
+        hello = _command()
+        ctx = click.Context(hello)
+        err = io.StringIO()
+>       with ctx.scope(stderr=err):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a74fe0>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a76990>,)
+kwds = {'stderr': <_io.StringIO object at 0x792d994a96c0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+________________ test_r2_assigned_stderr_is_used_while_current _________________
+
+    def test_r2_assigned_stderr_is_used_while_current():
+        hello = _command()
+        ctx = click.Context(hello)
+        err = io.StringIO()
+        ctx.stderr = err
+        with ctx.scope():
+            click.echo("bad", err=True)
+>       assert err.getvalue() == "bad\n"
+E       AssertionError: assert '' == 'bad\n'
+E         
+E         - bad
+
+tests/test_context_streams.py:53: AssertionError
+----------------------------- Captured stderr call -----------------------------
+bad
+______________________ test_r3_secho_uses_context_stdout _______________________
+
+    def test_r3_secho_uses_context_stdout():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+>       with ctx.scope(stdout=out):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a75b50>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a77c50>,)
+kwds = {'stdout': <_io.StringIO object at 0x792d994a9b40>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________ test_r3_stdout_and_stderr_are_independent ___________________
+
+    def test_r3_stdout_and_stderr_are_independent():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+        err = io.StringIO()
+>       with ctx.scope(stdout=out, stderr=err):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a77fe0>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a76570>,)
+kwds = {'stderr': <_io.StringIO object at 0x792d994aa5c0>, 'stdout': <_io.StringIO object at 0x792d994a9cc0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+_________________ test_r4_unset_context_keeps_attributes_empty _________________
+
+    def test_r4_unset_context_keeps_attributes_empty():
+        hello = _command()
+        ctx = click.Context(hello)
+        with ctx.scope():
+>           assert ctx.stdout is None
+                   ^^^^^^^^^^
+E           AttributeError: 'Context' object has no attribute 'stdout'
+
+tests/test_context_streams.py:81: AttributeError
+____________________ test_r5_scope_rejects_non_text_stdout _____________________
+
+    def test_r5_scope_rejects_non_text_stdout():
+        hello = _command()
+        ctx = click.Context(hello)
+        with pytest.raises(TypeError) as caught:
+            with ctx.scope(stdout=123):
+                pass
+>       assert str(caught.value) == "stdout must be a TextIO instance"
+E       assert "Context.scop...ment 'stdout'" == 'stdout must ...xtIO instance'
+E         
+E         - stdout must be a TextIO instance
+E         + Context.scope() got an unexpected keyword argument 'stdout'
+
+tests/test_context_streams.py:91: AssertionError
+__________________ test_r5_assignment_rejects_non_text_stderr __________________
+
+    def test_r5_assignment_rejects_non_text_stderr():
+        hello = _command()
+        ctx = click.Context(hello)
+>       with pytest.raises(TypeError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'TypeError'>
+
+tests/test_context_streams.py:97: Failed
+__________________ test_r6_explicit_file_beats_context_stdout __________________
+
+    def test_r6_explicit_file_beats_context_stdout():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+        chosen = io.StringIO()
+>       with ctx.scope(stdout=out):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a75370>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a75790>,)
+kwds = {'stdout': <_io.StringIO object at 0x792d994a8dc0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________ test_r6_explicit_file_beats_context_stderr __________________
+
+    def test_r6_explicit_file_beats_context_stderr():
+        hello = _command()
+        ctx = click.Context(hello)
+        err = io.StringIO()
+        chosen = io.StringIO()
+>       with ctx.scope(stderr=err):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a74110>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a74500>,)
+kwds = {'stderr': <_io.StringIO object at 0x792d994a93c0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+___________________ test_r7_err_flag_uses_stderr_not_stdout ____________________
+
+    def test_r7_err_flag_uses_stderr_not_stdout():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+        err = io.StringIO()
+>       with ctx.scope(stdout=out, stderr=err):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a77d40>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a74890>,)
+kwds = {'stderr': <_io.StringIO object at 0x792d994aa980>, 'stdout': <_io.StringIO object at 0x792d994aa8c0>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+________________________ test_r7_secho_err_uses_stderr _________________________
+
+    def test_r7_secho_err_uses_stderr():
+        hello = _command()
+        ctx = click.Context(hello)
+        err = io.StringIO()
+>       with ctx.scope(stderr=err):
+             ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a8b830>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a88b00>,)
+kwds = {'stderr': <_io.StringIO object at 0x792d994aac80>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stderr'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________ test_scope_positional_cleanup_still_works ___________________
+
+    def test_scope_positional_cleanup_still_works():
+        hello = _command()
+        ctx = click.Context(hello)
+        out = io.StringIO()
+>       with ctx.scope(False, stdout=out):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_context_streams.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x792d98a773b0>
+func = <function Context.scope at 0x792d9f3a1ee0>
+args = (<click.core.Context object at 0x792d98a746b0>, False)
+kwds = {'stdout': <_io.StringIO object at 0x792d9f1bf040>}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.scope() got an unexpected keyword argument 'stdout'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED tests/test_context_streams.py::test_r1_scope_stdout_captures_echo - Ty...
+FAILED tests/test_context_streams.py::test_r1_assigned_stdout_is_used_while_current
+FAILED tests/test_context_streams.py::test_r2_scope_stderr_captures_err_echo
+FAILED tests/test_context_streams.py::test_r2_assigned_stderr_is_used_while_current
+FAILED tests/test_context_streams.py::test_r3_secho_uses_context_stdout - Typ...
+FAILED tests/test_context_streams.py::test_r3_stdout_and_stderr_are_independent
+FAILED tests/test_context_streams.py::test_r4_unset_context_keeps_attributes_empty
+FAILED tests/test_context_streams.py::test_r5_scope_rejects_non_text_stdout
+FAILED tests/test_context_streams.py::test_r5_assignment_rejects_non_text_stderr
+FAILED tests/test_context_streams.py::test_r6_explicit_file_beats_context_stdout
+FAILED tests/test_context_streams.py::test_r6_explicit_file_beats_context_stderr
+FAILED tests/test_context_streams.py::test_r7_err_flag_uses_stderr_not_stdout
+FAILED tests/test_context_streams.py::test_r7_secho_err_uses_stderr - TypeErr...
+FAILED tests/test_context_streams.py::test_scope_positional_cleanup_still_works
+=== 14 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.05s ===

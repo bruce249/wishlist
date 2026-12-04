@@ -1,0 +1,357 @@
+{
+  "task_id": "click-completion-without-space",
+  "upstream_absent": {
+    "passed": true,
+    "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "main_subject": "Python 3.11 cleanups (#3921)",
+    "feature_tests": 12,
+    "failed": 12,
+    "failed_tests": [
+      "tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format",
+      "tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell",
+      "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space",
+      "tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain",
+      "tests/test_completion_space.py::test_r3_string_completions_use_option_flag",
+      "tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag",
+      "tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed",
+      "tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes",
+      "tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space",
+      "tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix",
+      "tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean",
+      "tests/test_completion_space.py::test_r6_option_rejects_non_boolean"
+    ],
+    "passed_tests": [],
+    "merged_prs_mentioning_issue": [],
+    "detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request."
+  },
+  "mutation": {
+    "passed": true,
+    "total": 30,
+    "killed": 28,
+    "survived": 1,
+    "equivalent": 1,
+    "kill_rate": 0.9655,
+    "target": 0.85,
+    "mutants_path": "results/mutation/click-completion-without-space/mutants.json"
+  },
+  "stability": {
+    "passed": true,
+    "image": "click-completion-without-space__oxuexfg__env-main:latest",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "pytest": "9.0.2",
+    "repeats": 3,
+    "feature_tests": 12,
+    "fail_on_base": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 1,
+          "summary": "12 failed in 0.04s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_string_completions_use_option_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_option_rejects_non_boolean"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-completion-without-space/stability/fail_on_base_1.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.04s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 1,
+          "summary": "12 failed in 0.04s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_string_completions_use_option_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_option_rejects_non_boolean"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-completion-without-space/stability/fail_on_base_2.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.04s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 1,
+          "summary": "12 failed in 0.04s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_string_completions_use_option_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_completion_space.py::test_r6_option_rejects_non_boolean"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-completion-without-space/stability/fail_on_base_3.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.04s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 1; 12 failed; 12 failed in 0.04s",
+        "exit 1; 12 failed; 12 failed in 0.04s",
+        "exit 1; 12 failed; 12 failed in 0.04s"
+      ]
+    },
+    "pass_with_patch": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.80s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-completion-without-space/stability/pass_with_patch_1.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.80s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.75s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-completion-without-space/stability/pass_with_patch_2.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.75s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.96s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-completion-without-space/stability/pass_with_patch_3.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.96s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.80s",
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.75s",
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.96s"
+      ]
+    },
+    "stopped": "",
+    "less": "/usr/bin/less"
+  },
+  "leakage": {
+    "passed": true,
+    "instruction": {
+      "test_filenames": [],
+      "test_code": [],
+      "reference_beyond_interface": [],
+      "example_assert_lines": [
+        {
+          "line": 25,
+          "text": "assert BashComplete(cli, {}, \"tool\", \"_TOOL_COMPLETE\").format_completion(item) == \"nospace:plain,src/\""
+        },
+        {
+          "line": 34,
+          "text": "assert result.output == \"nospace:plain,--path\\n\""
+        }
+      ]
+    },
+    "dockerfile": {
+      "path": "tasks/click-completion-without-space/environment/Dockerfile",
+      "build_context_files": [
+        "Dockerfile"
+      ],
+      "copies_tests_or_solution": false,
+      "hits": []
+    },
+    "evidence": "tasks/click-completion-without-space/environment/Dockerfile has no COPY or ADD. It installs git and less, clones pallets/click, checks out cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, and pip-installs that checkout with pytest==9.0.2. environment/ contains only ['Dockerfile'], so tests/ and solution/ are outside the build context. instruction.md does not name a test file, import pytest, or include a private helper from solution.patch. Assert lines are in the Examples section and state the public behaviour."
+  }
+}

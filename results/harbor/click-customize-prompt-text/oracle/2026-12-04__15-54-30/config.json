@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results\\harbor\\click-customize-prompt-text\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-customize-prompt-text"
+        }
+    ]
+}

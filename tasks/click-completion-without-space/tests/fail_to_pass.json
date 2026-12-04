@@ -1,0 +1,14 @@
+[
+  "tests/test_completion_space.py::test_r1_default_add_space_keeps_historical_format",
+  "tests/test_completion_space.py::test_r1_false_prefixes_type_for_every_shell",
+  "tests/test_completion_space.py::test_r2_option_flag_completion_omits_space",
+  "tests/test_completion_space.py::test_r2_default_option_flag_still_uses_plain",
+  "tests/test_completion_space.py::test_r3_string_completions_use_option_flag",
+  "tests/test_completion_space.py::test_r3_completion_items_keep_their_own_flag",
+  "tests/test_completion_space.py::test_r4_help_is_kept_when_space_is_suppressed",
+  "tests/test_completion_space.py::test_r4_hidden_skipped_and_multiple_still_completes",
+  "tests/test_completion_space.py::test_r5_bash_and_zsh_source_request_no_space",
+  "tests/test_completion_space.py::test_r5_fish_and_powershell_source_recognize_prefix",
+  "tests/test_completion_space.py::test_r6_completion_item_rejects_non_boolean",
+  "tests/test_completion_space.py::test_r6_option_rejects_non_boolean"
+]

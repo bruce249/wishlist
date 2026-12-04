@@ -1,0 +1,357 @@
+{
+  "task_id": "click-invoke-parent-options",
+  "upstream_absent": {
+    "passed": true,
+    "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "main_subject": "Python 3.11 cleanups (#3921)",
+    "feature_tests": 12,
+    "failed": 12,
+    "failed_tests": [
+      "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback",
+      "tests/test_parent_invoke.py::test_r1_parent_context_is_the_group",
+      "tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default",
+      "tests/test_parent_invoke.py::test_r2_string_parent_args_are_split",
+      "tests/test_parent_invoke.py::test_r3_parent_envvar_is_used",
+      "tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value",
+      "tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error",
+      "tests/test_parent_invoke.py::test_r4_missing_required_parent_option",
+      "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent",
+      "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group",
+      "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error",
+      "tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+    ],
+    "passed_tests": [],
+    "merged_prs_mentioning_issue": [],
+    "detail": "12 of 12 feature tests failed on origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search returned no merged pull request."
+  },
+  "mutation": {
+    "passed": true,
+    "total": 17,
+    "killed": 15,
+    "survived": 1,
+    "equivalent": 1,
+    "kill_rate": 0.9375,
+    "target": 0.85,
+    "mutants_path": "results/mutation/click-invoke-parent-options/mutants.json"
+  },
+  "stability": {
+    "passed": true,
+    "image": "click-invoke-parent-options__zmqecig__env-main:latest",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "pytest": "9.0.2",
+    "repeats": 3,
+    "feature_tests": 12,
+    "fail_on_base": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 1,
+          "summary": "12 failed in 0.03s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_context_is_the_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_string_parent_args_are_split"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_parent_envvar_is_used"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_missing_required_parent_option"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-invoke-parent-options/stability/fail_on_base_1.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.03s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 1,
+          "summary": "12 failed in 0.03s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_context_is_the_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_string_parent_args_are_split"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_parent_envvar_is_used"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_missing_required_parent_option"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-invoke-parent-options/stability/fail_on_base_2.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.03s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 1,
+          "summary": "12 failed in 0.03s",
+          "counts": {
+            "failed": 12
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_args_reach_the_group_callback"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r1_parent_context_is_the_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_omitted_parent_args_use_the_default"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r2_string_parent_args_are_split"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_parent_envvar_is_used"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r3_standalone_mode_still_returns_the_value"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_unknown_parent_option_is_a_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r4_missing_required_parent_option"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_args_require_a_parent"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r5_parent_must_be_a_group"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_unregistered_command_raises_usage_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_parent_invoke.py::test_r6_first_sorted_name_is_used"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-invoke-parent-options/stability/fail_on_base_3.txt",
+          "outcome": "exit 1; 12 failed; 12 failed in 0.03s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 1; 12 failed; 12 failed in 0.03s",
+        "exit 1; 12 failed; 12 failed in 0.03s",
+        "exit 1; 12 failed; 12 failed in 0.03s"
+      ]
+    },
+    "pass_with_patch": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-invoke-parent-options/stability/pass_with_patch_1.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-invoke-parent-options/stability/pass_with_patch_2.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 0,
+          "summary": "2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.14s",
+          "counts": {
+            "passed": 2446,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-invoke-parent-options/stability/pass_with_patch_3.txt",
+          "outcome": "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.14s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s",
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s",
+        "exit 0; 2446 passed; 24 skipped; 1 xfailed; 31000 deselected; 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.14s"
+      ]
+    },
+    "stopped": "",
+    "less": "/usr/bin/less"
+  },
+  "leakage": {
+    "passed": true,
+    "instruction": {
+      "test_filenames": [],
+      "test_code": [],
+      "reference_beyond_interface": [],
+      "example_assert_lines": [
+        {
+          "line": 41,
+          "text": "assert result.exit_code == 0"
+        },
+        {
+          "line": 42,
+          "text": "assert result.output == \"file.cfg:file.cfg:Ada\\n\""
+        }
+      ]
+    },
+    "dockerfile": {
+      "path": "tasks/click-invoke-parent-options/environment/Dockerfile",
+      "build_context_files": [
+        "Dockerfile"
+      ],
+      "copies_tests_or_solution": false,
+      "hits": []
+    },
+    "evidence": "tasks/click-invoke-parent-options/environment/Dockerfile has no COPY or ADD. It installs git and less, clones pallets/click, checks out cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, and pip-installs that checkout with pytest==9.0.2. environment/ contains only ['Dockerfile'], so tests/ and solution/ are outside the build context. instruction.md does not name a test file, import pytest, or include a private helper from solution.patch. Assert lines are in the Examples section and state the public behaviour."
+  }
+}

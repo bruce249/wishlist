@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\tasks\\click-provide-public-api-for"
+    },
+    "trial_name": "click-provide-public-api-for__n4SoEMN",
+    "trials_dir": "d:\\GITHUB Projects\\Innodata Hack\\wishlist\\results\\harbor\\click-provide-public-api-for\\nop\\2026-12-04__14-47-42",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "78731c9a-2a4c-43b6-ae8d-00b9299a3cd5"
+}

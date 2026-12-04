@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-04__15-53-39",
+    "jobs_dir": "results\\harbor\\click-customize-prompt-text\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-customize-prompt-text"
+        }
+    ]
+}

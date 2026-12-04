@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__16-07-19",
+    "jobs_dir": "results\\harbor\\click-completion-without-space\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-completion-without-space"
+        }
+    ]
+}

@@ -1,0 +1,409 @@
+{
+  "task_id": "click-customize-prompt-text",
+  "upstream_absent": {
+    "passed": true,
+    "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "main_subject": "Python 3.11 cleanups (#3921)",
+    "feature_tests": 15,
+    "failed": 15,
+    "failed_tests": [
+      "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt",
+      "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten",
+      "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments",
+      "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded",
+      "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder",
+      "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded",
+      "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder",
+      "tests/test_prompt_builder.py::test_r4_envvar_skips_builder",
+      "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error",
+      "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error",
+      "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text",
+      "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed",
+      "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn",
+      "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn",
+      "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn"
+    ],
+    "passed_tests": [],
+    "merged_prs_mentioning_issue": [],
+    "log": "results/gates/click-customize-prompt-text/upstream_pytest.txt",
+    "detail": "15 of 15 feature tests failed on 08b803cf32ceb2ae6a772c62d5da42757a897d44 (Python 3.11 cleanups (#3921)). gh search found no merged pull request mentioning 2875."
+  },
+  "mutation": {
+    "passed": true,
+    "total": 20,
+    "killed": 18,
+    "survived": 1,
+    "equivalent": 1,
+    "kill_rate": 0.9474,
+    "target": 0.85,
+    "mutants_path": "results/mutation/click-customize-prompt-text/mutants.json"
+  },
+  "stability": {
+    "passed": true,
+    "image": "click-customize-prompt-text__t4xbwoq__env-main:latest",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "pytest": "9.0.2",
+    "repeats": 3,
+    "feature_tests": 15,
+    "fail_on_base": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 1,
+          "summary": "15 failed in 0.04s",
+          "counts": {
+            "failed": 15
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-customize-prompt-text/stability/fail_on_base_1.txt",
+          "outcome": "exit 1; 15 failed; 15 failed in 0.04s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 1,
+          "summary": "15 failed in 0.04s",
+          "counts": {
+            "failed": 15
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-customize-prompt-text/stability/fail_on_base_2.txt",
+          "outcome": "exit 1; 15 failed; 15 failed in 0.04s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 1,
+          "summary": "15 failed in 0.05s",
+          "counts": {
+            "failed": 15
+          },
+          "nodes": [
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_the_prompt"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r1_builder_string_is_not_rewritten"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_prompt_passes_six_arguments"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r2_show_default_and_choice_type_are_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_prompt_uses_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r3_option_show_choices_false_is_forwarded"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_cli_value_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r4_envvar_skips_builder"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_int_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r5_confirm_none_return_raises_type_error"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_confirmation_second_call_uses_repeat_text"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r6_custom_confirmation_text_is_passed"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_false_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_true_default_passes_yn"
+            },
+            {
+              "outcome": "FAILED",
+              "nodeid": "tests/test_prompt_builder.py::test_r7_confirm_none_default_passes_yn"
+            }
+          ],
+          "extras": [],
+          "log": "results/gates/click-customize-prompt-text/stability/fail_on_base_3.txt",
+          "outcome": "exit 1; 15 failed; 15 failed in 0.05s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 1; 15 failed; 15 failed in 0.04s",
+        "exit 1; 15 failed; 15 failed in 0.04s",
+        "exit 1; 15 failed; 15 failed in 0.05s"
+      ]
+    },
+    "pass_with_patch": {
+      "passed": true,
+      "identical": true,
+      "runs": [
+        {
+          "repeat": 1,
+          "exit_code": 0,
+          "summary": "2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+          "counts": {
+            "passed": 2449,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-customize-prompt-text/stability/pass_with_patch_1.txt",
+          "outcome": "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 2,
+          "exit_code": 0,
+          "summary": "2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.46s",
+          "counts": {
+            "passed": 2449,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-customize-prompt-text/stability/pass_with_patch_2.txt",
+          "outcome": "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.46s",
+          "valid": true,
+          "detail": ""
+        },
+        {
+          "repeat": 3,
+          "exit_code": 0,
+          "summary": "2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.86s",
+          "counts": {
+            "passed": 2449,
+            "skipped": 24,
+            "deselected": 31000,
+            "xfailed": 1
+          },
+          "nodes": [],
+          "extras": [
+            "SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.",
+            "SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.",
+            "SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths",
+            "SKIPPED [1] tests/test_testing.py:628: Windows-only test",
+            "XFAIL tests/test_chain.py::test_group_chaining"
+          ],
+          "log": "results/gates/click-customize-prompt-text/stability/pass_with_patch_3.txt",
+          "outcome": "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.86s",
+          "valid": true,
+          "detail": ""
+        }
+      ],
+      "outcomes": [
+        "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+        "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.46s",
+        "exit 0; 2449 passed; 24 skipped; 1 xfailed; 31000 deselected; 2449 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.86s"
+      ]
+    },
+    "stopped": "",
+    "less": "/usr/bin/less"
+  },
+  "leakage": {
+    "passed": true,
+    "instruction": {
+      "test_filenames": [],
+      "test_code": [],
+      "reference_beyond_interface": [],
+      "example_assert_lines": [
+        {
+          "line": 37,
+          "text": "assert \"ASK\" in result.output"
+        },
+        {
+          "line": 38,
+          "text": "assert \"Name: \" not in result.output"
+        },
+        {
+          "line": 39,
+          "text": "assert \"Sam\" in result.output"
+        },
+        {
+          "line": 47,
+          "text": "assert \"ASK\" in result.output"
+        },
+        {
+          "line": 48,
+          "text": "assert \"(red, blue)\" not in result.output"
+        }
+      ]
+    },
+    "dockerfile": {
+      "path": "tasks/click-customize-prompt-text/environment/Dockerfile",
+      "build_context_files": [
+        "Dockerfile"
+      ],
+      "copies_tests_or_solution": false,
+      "hits": []
+    },
+    "evidence": "tasks/click-customize-prompt-text/environment/Dockerfile has no COPY or ADD. It installs git and less, clones pallets/click, checks out cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, and pip-installs that checkout with pytest==9.0.2. environment/ contains only ['Dockerfile'], so tests/ and solution/ are outside the build context. instruction.md does not name a test file, import pytest, or include a private helper from solution.patch. Assert lines are in the Examples section and state the public behaviour."
+  }
+}
